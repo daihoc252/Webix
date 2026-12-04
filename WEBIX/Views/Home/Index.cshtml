@@ -1,38 +1,67 @@
-﻿@model List<WEBIX.Models.Product>
+﻿@using WEBIX.Models
+@model List<Product>
 @{
-    ViewData["Title"] = "Webix - Template Website";
+    ViewData["Title"] = "Template";
+    var categories = (List<Category>)ViewBag.Categories;
+    int? currentCat = ViewBag.CategoryId as int?;
+    string? q = ViewBag.Q as string;
 }
 
-<div class="p-5 mb-4 bg-dark text-white rounded-3">
-    <h1 class="fw-bold">Template website đẹp, sẵn sàng sử dụng</h1>
-    <p class="fs-5 mb-0">Landing page, shop, portfolio, blog, admin. Mua một lần, dùng mãi mãi.</p>
-</div>
+<div class="wx-page">
+    <!-- Ô tìm kiếm -->
+    <form method="get" asp-action="Index" class="wx-search">
+        <i class="bi bi-search"></i>
+        <input type="text" name="q" value="@q" placeholder="Tìm kiếm template..." autocomplete="off" />
+        @if (currentCat.HasValue)
+        {
+            <input type="hidden" name="categoryId" value="@currentCat" />
+        }
+    </form>
 
-<h3 class="mb-3">Template mới nhất</h3>
+    <div class="wx-layout">
+        <!-- Cột lọc bên trái -->
+        <aside class="wx-sidebar">
+            <div class="wx-sidebar-title">LOẠI</div>
+            <a asp-action="Index" asp-route-q="@q"
+               class="wx-pill @(currentCat == null ? "active" : "")">Tất cả</a>
+            @foreach (var c in categories)
+            {
+                <a asp-action="Index" asp-route-q="@q" asp-route-categoryId="@c.Id"
+                   class="wx-pill @(currentCat == c.Id ? "active" : "")">@c.Name</a>
+            }
+        </aside>
 
-<div class="row">
-    @foreach (var p in Model)
-    {
-        <div class="col-sm-6 col-lg-3 mb-4">
-            <div class="card h-100 shadow-sm">
-                <img src="@p.Image" class="card-img-top" alt="@p.Name" style="height:180px;object-fit:cover" />
-                <div class="card-body d-flex flex-column">
-                    <span class="badge bg-secondary align-self-start mb-2">@p.Category?.Name</span>
-                    <h5 class="card-title mb-1">@p.Name</h5>
-                    <p class="small text-muted mb-1">@p.Technology</p>
-                    <p class="card-text small">@p.Description</p>
-                    <div class="mt-auto">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="fw-bold text-danger fs-5">@p.Price.ToString("N0") đ</span>
-                            <small class="text-muted">Đã bán @p.Sold</small>
+        <!-- Danh sách card -->
+        <section class="wx-content">
+            <p class="wx-count">@Model.Count kết quả</p>
+
+            @if (Model.Count == 0)
+            {
+                <p class="wx-empty">Không tìm thấy template phù hợp.</p>
+            }
+
+            <div class="wx-grid">
+                @foreach (var p in Model)
+                {
+                    <article class="wx-card">
+                        <div class="wx-thumb">
+                            <span class="wx-tag"><i class="bi bi-tag"></i> @(p.Category?.Name ?? "Template")</span>
+                            <img src="@p.Image" alt="@p.Name" loading="lazy" />
                         </div>
-                        <div class="d-flex gap-2">
-                            <a href="@p.DemoUrl" target="_blank" class="btn btn-outline-primary btn-sm w-50">Xem demo</a>
-                            <a href="#" class="btn btn-primary btn-sm w-50">Mua ngay</a>
+                        <div class="wx-body">
+                            <h3 class="wx-title">@p.Name</h3>
+                            <p class="wx-desc">@p.Description</p>
+                            <div class="wx-meta">@p.Technology · Đã bán @p.Sold</div>
+                            <div class="wx-actions">
+                                <a href="@p.DemoUrl" target="_blank" class="wx-btn wx-btn-ghost">
+                                    <i class="bi bi-eye"></i> Xem demo
+                                </a>
+                                <a href="#" class="wx-btn wx-btn-primary">Mua @p.Price.ToString("N0") đ</a>
+                            </div>
                         </div>
-                    </div>
-                </div>
+                    </article>
+                }
             </div>
-        </div>
-    }
+        </section>
+    </div>
 </div>
