@@ -6,3 +6,7 @@ packages/
 *.suo
 *.cache
 *.log
+
+# Biến môi trường riêng từng máy (chuỗi kết nối DB...) — không đưa lên GitHub
+.env
+!.env.example

@@ -5,13 +5,21 @@ using Microsoft.EntityFrameworkCore;
 using WEBIX.Models;
 using WEBIX.Security;
 
+// Đọc file .env (chuỗi kết nối DB...) thành biến môi trường.
+// Phải gọi TRƯỚC CreateBuilder để builder.Configuration đọc được các biến này.
+// TraversePath: tự tìm .env ở thư mục hiện tại hoặc các thư mục cha.
+DotNetEnv.Env.TraversePath().Load();
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<WebixdbContext>(options =>
 {
-    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+    // Lấy từ biến môi trường ConnectionStrings__DefaultConnection (trong file .env)
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+        ?? throw new InvalidOperationException(
+            "Chưa có chuỗi kết nối database. Hãy copy WEBIX/.env.example thành WEBIX/.env rồi sửa Server cho đúng máy.");
     options.UseSqlServer(connectionString);
 });
 
