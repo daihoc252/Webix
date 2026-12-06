@@ -1,0 +1,979 @@
+﻿/* ============================================
+   WEBIX — ADMIN/ADMIN.CSS
+   Khung trang quản trị (Areas/Admin/Views/Shared/_Layout.cshtml)
+   và các thành phần dùng trong mọi trang Admin.
+   Dùng biến màu khai báo trong site.css.
+
+   01 Khung · 02 Sidebar · 03 Topbar · 04 Thông báo · 05 Thẻ thống kê
+   06 Panel · 07 Bảng · 08 Form · 09 Chi tiết / Xóa · 10 Responsive
+============================================ */
+
+
+/* 01. KHUNG */
+
+.wx-admin {
+    --side-w: 248px;
+    --topbar-h: 64px;
+}
+
+.wx-admin-main {
+    margin-left: var(--side-w);
+    min-height: 100vh;
+}
+
+.wx-admin-content {
+    padding: 28px 32px 60px;
+    max-width: 1400px;
+}
+
+
+/* 02. SIDEBAR */
+
+.wx-side {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1100;
+    width: var(--side-w);
+    display: flex;
+    flex-direction: column;
+    background: #0D0D0D;
+    border-right: 1px solid var(--border);
+}
+
+.wx-side-brand {
+    height: var(--topbar-h);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 22px;
+    border-bottom: 1px solid var(--border);
+    color: var(--white);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+    .wx-side-brand span {
+        color: var(--accent);
+    }
+
+    .wx-side-brand small {
+        margin-left: 4px;
+        padding: 2px 7px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .5px;
+    }
+
+.wx-side-nav {
+    flex: 1;
+    padding: 14px 12px;
+    overflow-y: auto;
+}
+
+.wx-side-label {
+    margin: 18px 10px 8px;
+    color: var(--subtle);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+    .wx-side-label:first-child {
+        margin-top: 4px;
+    }
+
+.wx-side-nav a,
+.wx-side-soon {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 12px;
+    border-radius: var(--radius-md);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+    .wx-side-nav a i,
+    .wx-side-soon i {
+        font-size: 16px;
+    }
+
+    .wx-side-nav a:hover {
+        color: var(--white);
+        background: var(--panel);
+    }
+
+    .wx-side-nav a.active {
+        color: var(--black);
+        background: var(--white);
+        font-weight: 600;
+    }
+
+.wx-side-soon {
+    color: #555;
+    cursor: default;
+}
+
+    .wx-side-soon em {
+        margin-left: auto;
+        font-style: normal;
+        font-size: 10px;
+        color: #555;
+    }
+
+.wx-side-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+}
+
+    .wx-side-user div {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .wx-side-user strong {
+        display: block;
+        color: var(--white);
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .wx-side-user small {
+        color: var(--subtle);
+        font-size: 11px;
+    }
+
+    .wx-side-user form {
+        margin: 0;
+    }
+
+    .wx-side-user button {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: none;
+        color: var(--muted);
+    }
+
+        .wx-side-user button:hover {
+            color: var(--white);
+            border-color: var(--border-hover);
+        }
+
+.wx-avatar {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--black);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.wx-side-backdrop {
+    display: none;
+}
+
+
+/* 03. TOPBAR */
+
+.wx-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: var(--topbar-h);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 32px;
+    background: rgba(17,17,17,.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+}
+
+.wx-menu-btn {
+    display: none;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--white);
+    font-size: 20px;
+}
+
+.wx-topbar-title {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+    .wx-topbar-title span {
+        color: var(--subtle);
+    }
+
+    .wx-topbar-title i {
+        color: var(--subtle);
+        font-size: 10px;
+    }
+
+    .wx-topbar-title strong {
+        color: var(--white);
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+.wx-topbar-actions {
+    display: flex;
+    gap: 8px;
+}
+
+    .wx-topbar-actions .wx-btn {
+        flex: none;
+    }
+
+
+/* 04. THÔNG BÁO */
+
+.wx-flash {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    padding: 12px 14px;
+    border: 1px solid rgba(139,175,150,.35);
+    border-radius: var(--radius-md);
+    background: rgba(139,175,150,.08);
+    color: var(--success);
+    font-size: 13px;
+    transition: opacity .3s ease;
+}
+
+    .wx-flash button {
+        margin-left: auto;
+        border: 0;
+        background: none;
+        color: inherit;
+        font-size: 18px;
+        line-height: 1;
+    }
+
+
+/* 05. THẺ THỐNG KÊ */
+
+.wx-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.wx-kpi {
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+}
+
+.wx-kpi-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+    .wx-kpi-head i {
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        border-radius: var(--radius-md);
+        background: var(--bg);
+        color: var(--white);
+        font-size: 15px;
+    }
+
+.wx-kpi-value {
+    display: block;
+    margin-top: 12px;
+    color: var(--white);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+}
+
+.wx-kpi small {
+    color: var(--subtle);
+    font-size: 11px;
+}
+
+
+/* 06. PANEL */
+
+.wx-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 16px;
+}
+
+.wx-panel-stack {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+}
+
+.wx-panel {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    overflow: hidden;
+}
+
+.wx-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+    .wx-panel-head h2 {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0;
+        margin: 0;
+    }
+
+    .wx-panel-head a {
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+        .wx-panel-head a:hover {
+            color: var(--white);
+        }
+
+.wx-panel-body {
+    padding: 20px;
+}
+
+/* Thanh tỉ lệ theo danh mục */
+.wx-bars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+}
+
+    .wx-bars li > div:first-child {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 6px;
+        font-size: 12px;
+        color: var(--muted);
+    }
+
+    .wx-bars strong {
+        color: var(--white);
+        font-weight: 600;
+    }
+
+.wx-bar {
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    overflow: hidden;
+}
+
+    .wx-bar span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--white);
+    }
+
+
+/* 07. BẢNG */
+
+.wx-toolbar-admin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.wx-table-search {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+    max-width: 360px;
+}
+
+    .wx-table-search i {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--subtle);
+    }
+
+    .wx-table-search .form-control {
+        min-height: 38px;
+        padding-left: 36px;
+        font-size: 12px;
+    }
+
+.wx-toolbar-admin .form-select {
+    width: auto;
+    min-height: 38px;
+    font-size: 12px;
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23a3a3a3' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.wx-toolbar-count {
+    margin-left: auto;
+    color: var(--subtle);
+    font-size: 12px;
+}
+
+.wx-table-wrap {
+    overflow-x: auto;
+}
+
+.wx-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+    .wx-table th {
+        padding: 12px 20px;
+        border-bottom: 1px solid var(--border);
+        color: var(--subtle);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .wx-table td {
+        padding: 12px 20px;
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+        vertical-align: middle;
+    }
+
+    .wx-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .wx-table tbody tr:hover td {
+        background: rgba(255,255,255,.02);
+    }
+
+    .wx-table .num {
+        text-align: right;
+        white-space: nowrap;
+    }
+
+.wx-prod {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
+}
+
+.wx-prod-thumb {
+    width: 56px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: var(--radius-sm);
+    background: #222;
+    overflow: hidden;
+}
+
+    .wx-prod-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.wx-prod strong {
+    display: block;
+    color: var(--white);
+    font-weight: 600;
+}
+
+.wx-prod small {
+    color: var(--subtle);
+    font-size: 11px;
+}
+
+.wx-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.wx-row-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+    .wx-row-actions a {
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        border-radius: var(--radius-md);
+        color: var(--subtle);
+    }
+
+        .wx-row-actions a:hover {
+            color: var(--white);
+            background: var(--panel-hover);
+        }
+
+        .wx-row-actions a.danger:hover {
+            color: var(--danger);
+        }
+
+.wx-table-empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--subtle);
+    font-size: 13px;
+}
+
+
+/* 08. FORM */
+
+.wx-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 16px;
+    align-items: start;
+}
+
+.wx-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
+}
+
+    .wx-fields .full {
+        grid-column: 1 / -1;
+    }
+
+    .wx-fields textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .wx-fields .text-danger {
+        display: block;
+        margin-top: 6px;
+        font-size: 12px;
+    }
+
+.wx-hint {
+    display: block;
+    margin-top: 6px;
+    color: var(--subtle);
+    font-size: 11px;
+}
+
+.wx-image-preview {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    color: var(--subtle);
+    font-size: 12px;
+    text-align: center;
+}
+
+    .wx-image-preview img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.wx-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+    .wx-form-actions .wx-btn {
+        flex: none;
+        padding: 0 22px;
+    }
+
+.wx-btn-danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: var(--black);
+}
+
+    .wx-btn-danger:hover {
+        background: #b96f6f;
+        border-color: #b96f6f;
+        color: var(--black);
+    }
+
+
+/* 09. CHI TIẾT / XÓA */
+
+.wx-detail-list {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    margin: 0;
+}
+
+    .wx-detail-list dt,
+    .wx-detail-list dd {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .wx-detail-list dt {
+        color: var(--subtle);
+        font-weight: 500;
+    }
+
+    .wx-detail-list dd {
+        color: var(--white);
+        word-break: break-word;
+    }
+
+        .wx-detail-list dt:nth-last-of-type(1),
+        .wx-detail-list dd:last-child {
+            border-bottom: 0;
+        }
+
+.wx-danger-note {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border: 1px solid rgba(207,133,133,.35);
+    border-radius: var(--radius-md);
+    background: rgba(207,133,133,.08);
+    color: var(--danger);
+    font-size: 13px;
+}
+
+    .wx-danger-note i {
+        font-size: 18px;
+    }
+
+
+/* 09b. NHÂN VIÊN & PHÂN QUYỀN */
+
+/* Thẻ vai trò ở đầu trang Nhân viên */
+.wx-role-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.wx-role-card {
+    padding: 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.wx-role-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+    .wx-role-card-head i {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        color: var(--white);
+    }
+
+    .wx-role-card-head strong {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--white);
+    }
+
+.wx-role-card h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.wx-role-card p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--subtle);
+}
+
+/* Badge vai trò: Admin gốc nổi bật nhất */
+.wx-badge i {
+    margin-right: 3px;
+}
+
+.wx-role-superadmin {
+    background: var(--white);
+    border-color: var(--white);
+    color: var(--black);
+}
+
+.wx-role-manager {
+    color: var(--white);
+    border-color: var(--border-hover);
+}
+
+/* Trạng thái hoạt động / khóa */
+.wx-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+    .wx-status::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--success);
+    }
+
+    .wx-status.off {
+        color: var(--subtle);
+    }
+
+        .wx-status.off::before {
+            background: var(--danger);
+        }
+
+/* Nút dạng form trong cột thao tác (khóa, thu hồi quyền) */
+.wx-row-actions form {
+    margin: 0;
+}
+
+.wx-row-actions button {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: var(--radius-md);
+    color: var(--subtle);
+}
+
+    .wx-row-actions button:hover {
+        color: var(--white);
+        background: var(--panel-hover);
+    }
+
+    .wx-row-actions button.danger:hover {
+        color: var(--danger);
+    }
+
+/* Chọn vai trò trong form nhân viên */
+.wx-role-options {
+    display: grid;
+    gap: 10px;
+}
+
+.wx-role-option,
+.wx-switch {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+}
+
+    .wx-role-option:hover,
+    .wx-switch:hover {
+        border-color: var(--border-hover);
+    }
+
+    .wx-role-option:has(input:checked) {
+        border-color: var(--white);
+        background: var(--panel-hover);
+    }
+
+    .wx-role-option input,
+    .wx-switch input {
+        margin-top: 3px;
+        accent-color: var(--white);
+        flex-shrink: 0;
+    }
+
+    .wx-role-option strong,
+    .wx-switch strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--white);
+    }
+
+    .wx-role-option small,
+    .wx-switch small {
+        display: block;
+        margin-top: 3px;
+        font-size: 11px;
+        line-height: 1.5;
+        color: var(--subtle);
+    }
+
+.wx-switch {
+    width: 100%;
+}
+
+
+/* 10. RESPONSIVE */
+
+@media (max-width: 1200px) {
+    .wx-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wx-panels,
+    .wx-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .wx-admin-main {
+        margin-left: 0;
+    }
+
+    .wx-side {
+        transform: translateX(-100%);
+        transition: transform .3s ease;
+    }
+
+    .wx-admin.side-open .wx-side {
+        transform: translateX(0);
+    }
+
+    .wx-admin.side-open .wx-side-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+        background: rgba(0,0,0,.6);
+    }
+
+    .wx-menu-btn {
+        display: grid;
+    }
+
+    .wx-topbar {
+        padding: 0 18px;
+    }
+
+    .wx-admin-content {
+        padding: 20px 18px 48px;
+    }
+}
+
+@media (max-width: 600px) {
+    .wx-kpis,
+    .wx-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .wx-topbar-actions .wx-btn span {
+        display: none;
+    }
+
+    .wx-detail-list {
+        grid-template-columns: 1fr;
+    }
+
+        .wx-detail-list dt {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+    .wx-toolbar-count {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 1100px) {
+    .wx-role-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .wx-role-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -2,14 +2,17 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using WEBIX.Models;
+using WEBIX.Security;
 
 namespace WEBIX.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Policy = AppPolicies.Staff)]   // mọi nhân viên (Admin gốc, Quản lý, Dev, Tư vấn) mới vào được
     public class ProductsController : Controller
     {
         private readonly WebixdbContext _context;
@@ -22,8 +25,9 @@ namespace WEBIX.Areas.Admin.Controllers
         // GET: Admin/Products
         public async Task<IActionResult> Index()
         {
-            var webixdbContext = _context.Products.Include(p => p.Category);
-            return View(await webixdbContext.ToListAsync());
+            var products = _context.Products.Include(p => p.Category).OrderByDescending(p => p.Id);
+            ViewBag.Categories = await _context.Categories.OrderBy(c => c.Name).ToListAsync();
+            return View(await products.ToListAsync());
         }
 
         // GET: Admin/Products/Details/5
@@ -46,9 +50,10 @@ namespace WEBIX.Areas.Admin.Controllers
         }
 
         // GET: Admin/Products/Create
+        [Authorize(Policy = AppPolicies.EditProducts)]
         public IActionResult Create()
         {
-            ViewData["CategoryId"] = new SelectList(_context.Categories, "Id", "Id");
+            ViewData["CategoryId"] = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name");
             return View();
         }
 
@@ -57,19 +62,22 @@ namespace WEBIX.Areas.Admin.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Policy = AppPolicies.EditProducts)]
         public async Task<IActionResult> Create([Bind("Id,Name,Price,Image,Description,DemoUrl,Technology,Sold,CategoryId")] Product product)
         {
             if (ModelState.IsValid)
             {
                 _context.Add(product);
                 await _context.SaveChangesAsync();
+                TempData["Success"] = $"Đã thêm template \"{product.Name}\".";
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["CategoryId"] = new SelectList(_context.Categories, "Id", "Id", product.CategoryId);
+            ViewData["CategoryId"] = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name", product.CategoryId);
             return View(product);
         }
 
         // GET: Admin/Products/Edit/5
+        [Authorize(Policy = AppPolicies.EditProducts)]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -82,7 +90,7 @@ namespace WEBIX.Areas.Admin.Controllers
             {
                 return NotFound();
             }
-            ViewData["CategoryId"] = new SelectList(_context.Categories, "Id", "Id", product.CategoryId);
+            ViewData["CategoryId"] = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name", product.CategoryId);
             return View(product);
         }
 
@@ -91,6 +99,7 @@ namespace WEBIX.Areas.Admin.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Policy = AppPolicies.EditProducts)]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Price,Image,Description,DemoUrl,Technology,Sold,CategoryId")] Product product)
         {
             if (id != product.Id)
@@ -116,13 +125,15 @@ namespace WEBIX.Areas.Admin.Controllers
                         throw;
                     }
                 }
+                TempData["Success"] = $"Đã cập nhật template \"{product.Name}\".";
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["CategoryId"] = new SelectList(_context.Categories, "Id", "Id", product.CategoryId);
+            ViewData["CategoryId"] = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name", product.CategoryId);
             return View(product);
         }
 
         // GET: Admin/Products/Delete/5
+        [Authorize(Policy = AppPolicies.DeleteProducts)]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -144,12 +155,14 @@ namespace WEBIX.Areas.Admin.Controllers
         // POST: Admin/Products/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Policy = AppPolicies.DeleteProducts)]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var product = await _context.Products.FindAsync(id);
             if (product != null)
             {
                 _context.Products.Remove(product);
+                TempData["Success"] = $"Đã xóa template \"{product.Name}\".";
             }
 
             await _context.SaveChangesAsync();

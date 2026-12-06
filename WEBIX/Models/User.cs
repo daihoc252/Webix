@@ -22,4 +22,11 @@ public partial class User
     public string? Fullname { get; set; }
 
     public bool IsAdmin { get; set; }
+
+    // Vai trò: SuperAdmin / Manager / Dev / Sales / Customer (xem Security/AppRoles.cs)
+    [StringLength(30)]
+    public string Role { get; set; } = "Customer";
+
+    // false = tài khoản bị khóa, không đăng nhập được
+    public bool IsActive { get; set; } = true;
 }

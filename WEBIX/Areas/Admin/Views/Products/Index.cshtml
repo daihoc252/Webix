@@ -1,77 +1,100 @@
 ﻿@model IEnumerable<WEBIX.Models.Product>
-
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Sản phẩm";
+    var vi = new System.Globalization.CultureInfo("vi-VN");
+    var categories = ViewBag.Categories as List<WEBIX.Models.Category> ?? new();
+    // Quyền của tài khoản đang đăng nhập → ẩn/hiện nút Thêm, Sửa, Xóa
+    bool canEdit = User.CanEditProducts();
+    bool canDelete = User.CanDeleteProducts();
 }
 
-<h1>Index</h1>
-
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Price)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Image)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Description)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DemoUrl)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Technology)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Sold)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Category)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Price)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Image)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Description)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DemoUrl)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Technology)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Sold)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Category.Id)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
+@section Actions {
+    @if (canEdit)
+    {
+        <a asp-action="Create" class="wx-btn wx-btn-primary wx-btn-sm">
+            <i class="bi bi-plus-lg"></i> <span>Thêm template</span>
+        </a>
+    }
 }
-    </tbody>
-</table>
+
+<section class="wx-panel">
+    <div class="wx-toolbar-admin">
+        <div class="wx-table-search">
+            <i class="bi bi-search"></i>
+            <input type="search" class="form-control" placeholder="Tìm theo tên, công nghệ..." data-table-search="#productTable" aria-label="Tìm sản phẩm" />
+        </div>
+        <select class="form-select" data-table-filter="#productTable" data-filter-key="category" aria-label="Lọc theo danh mục">
+            <option value="">Tất cả danh mục</option>
+            @foreach (var c in categories)
+            {
+                <option value="@c.Name">@c.Name</option>
+            }
+        </select>
+        <span class="wx-toolbar-count" data-table-count="#productTable"></span>
+    </div>
+
+    <div class="wx-table-wrap">
+        <table class="wx-table" id="productTable" data-filter-table>
+            <thead>
+                <tr>
+                    <th>Template</th>
+                    <th>Danh mục</th>
+                    <th class="num">Giá</th>
+                    <th class="num">Đã bán</th>
+                    <th>Demo</th>
+                    <th class="num">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr data-search="@p.Name @p.Technology @p.Description" data-category="@(p.Category?.Name ?? "")">
+                        <td>
+                            <a class="wx-prod" asp-action="@(canEdit ? "Edit" : "Details")" asp-route-id="@p.Id">
+                                <span class="wx-prod-thumb">
+                                    @if (!string.IsNullOrEmpty(p.Image))
+                                    {
+                                        <img src="@p.Image" alt="" loading="lazy" />
+                                    }
+                                </span>
+                                <span>
+                                    <strong>@p.Name</strong>
+                                    <small>WX-@p.Id.ToString("D4") · @(p.Technology ?? "—")</small>
+                                </span>
+                            </a>
+                        </td>
+                        <td><span class="wx-badge">@(p.Category?.Name ?? "Chưa phân loại")</span></td>
+                        <td class="num text-white">@p.Price.ToString("N0", vi) đ</td>
+                        <td class="num">@p.Sold</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(p.DemoUrl) && p.DemoUrl != "#")
+                            {
+                                <a href="@p.DemoUrl" target="_blank" rel="noopener" class="text-muted"><i class="bi bi-link-45deg"></i> Mở</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">—</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="wx-row-actions">
+                                <a asp-action="Details" asp-route-id="@p.Id" title="Xem" aria-label="Xem @p.Name"><i class="bi bi-eye"></i></a>
+                                @if (canEdit)
+                                {
+                                    <a asp-action="Edit" asp-route-id="@p.Id" title="Sửa" aria-label="Sửa @p.Name"><i class="bi bi-pencil"></i></a>
+                                }
+                                @if (canDelete)
+                                {
+                                    <a asp-action="Delete" asp-route-id="@p.Id" title="Xóa" aria-label="Xóa @p.Name" class="danger"><i class="bi bi-trash"></i></a>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+                <tr class="wx-table-empty-row" hidden>
+                    <td colspan="6" class="wx-table-empty">Không có template nào khớp.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

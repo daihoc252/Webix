@@ -1,0 +1,242 @@
+@model WEBIX.ViewModel.ProductDetailViewModel
+@{
+    var p = Model.Product;
+    var vi = new System.Globalization.CultureInfo("vi-VN");
+    var bestSellerIds = ViewBag.BestSellerIds as List<int> ?? new List<int>();
+
+    ViewData["Title"] = p.Name;
+
+    // Hai loại giấy phép: giá thương mại = 3 lần giá cá nhân
+    decimal personalPrice = p.Price;
+    decimal commercialPrice = p.Price * 3;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/components/template-card.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/product-detail.css" asp-append-version="true" />
+}
+
+<div class="wx-container wx-detail">
+
+    @* ============ 1. BREADCRUMB ============ *@
+    <nav class="wx-breadcrumb" aria-label="Đường dẫn">
+        <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+        <i class="bi bi-chevron-right"></i>
+        @if (p.Category != null)
+        {
+            <a asp-controller="Home" asp-action="Index" asp-route-categoryId="@p.CategoryId" asp-fragment="products">@p.Category.Name</a>
+            <i class="bi bi-chevron-right"></i>
+        }
+        <span aria-current="page">@p.Name</span>
+    </nav>
+
+    <div class="wx-detail-grid">
+
+        @* ============ 2. CỘT TRÁI: XEM TRƯỚC + THÔNG TIN ============ *@
+        <div class="wx-detail-main">
+
+            <div class="wx-preview">
+                <div class="wx-preview-bar">
+                    <div class="wx-dots"><span></span><span></span><span></span></div>
+                    <div class="wx-preview-url">
+                        <i class="bi bi-lock"></i>
+                        @(string.IsNullOrEmpty(p.DemoUrl) || p.DemoUrl == "#" ? $"demo.webix.vn/{p.Id}" : p.DemoUrl)
+                    </div>
+                    <div class="wx-device" role="group" aria-label="Kích thước xem trước">
+                        <button type="button" data-device="desktop" class="active" aria-label="Máy tính"><i class="bi bi-display"></i></button>
+                        <button type="button" data-device="tablet" aria-label="Máy tính bảng"><i class="bi bi-tablet"></i></button>
+                        <button type="button" data-device="mobile" aria-label="Điện thoại"><i class="bi bi-phone"></i></button>
+                    </div>
+                </div>
+
+                <div class="wx-preview-stage">
+                    <div class="wx-preview-screen" id="previewScreen" data-fallback>
+                        <span class="wx-thumb-fallback">@p.Name</span>
+                        @if (!string.IsNullOrEmpty(p.Image))
+                        {
+                            <img src="@p.Image" alt="Ảnh xem trước @p.Name" />
+                        }
+                    </div>
+                </div>
+            </div>
+
+            @* --- Tabs thông tin --- *@
+            <div class="wx-tabs" role="tablist" aria-label="Thông tin template">
+                <button type="button" role="tab" id="tab-desc" aria-controls="panel-desc" aria-selected="true" class="active">Mô tả</button>
+                <button type="button" role="tab" id="tab-features" aria-controls="panel-features" aria-selected="false">Tính năng</button>
+                <button type="button" role="tab" id="tab-specs" aria-controls="panel-specs" aria-selected="false">Thông số</button>
+                <button type="button" role="tab" id="tab-support" aria-controls="panel-support" aria-selected="false">Hỗ trợ</button>
+            </div>
+
+            <section class="wx-tab-panel active" role="tabpanel" id="panel-desc" aria-labelledby="tab-desc">
+                <h2>Giới thiệu</h2>
+                <p>@(string.IsNullOrWhiteSpace(p.Description) ? "Template chưa có mô tả." : p.Description)</p>
+                <p>
+                    <strong>@p.Name</strong> được thiết kế theo phong cách hiện đại, tối ưu cho tốc độ tải trang
+                    và trải nghiệm trên mọi thiết bị. Bạn chỉ cần thay nội dung, hình ảnh và màu sắc là có thể
+                    đưa website lên mạng ngay.
+                </p>
+            </section>
+
+            <section class="wx-tab-panel" role="tabpanel" id="panel-features" aria-labelledby="tab-features" hidden>
+                <h2>Tính năng nổi bật</h2>
+                <ul class="wx-checklist">
+                    <li><i class="bi bi-check2"></i> Responsive trên điện thoại, máy tính bảng và desktop</li>
+                    <li><i class="bi bi-check2"></i> Code HTML/CSS chuẩn, có chú thích từng phần</li>
+                    <li><i class="bi bi-check2"></i> Dễ đổi màu chủ đạo bằng biến CSS</li>
+                    <li><i class="bi bi-check2"></i> Tối ưu SEO cơ bản: thẻ meta, heading, alt ảnh</li>
+                    <li><i class="bi bi-check2"></i> Tương thích Chrome, Edge, Firefox, Safari</li>
+                    <li><i class="bi bi-check2"></i> Kèm tài liệu hướng dẫn cài đặt</li>
+                </ul>
+            </section>
+
+            <section class="wx-tab-panel" role="tabpanel" id="panel-specs" aria-labelledby="tab-specs" hidden>
+                <h2>Thông số</h2>
+                <dl class="wx-specs">
+                    <div><dt>Danh mục</dt><dd>@(p.Category?.Name ?? "Chưa phân loại")</dd></div>
+                    <div><dt>Công nghệ</dt><dd>@(p.Technology ?? "HTML/CSS")</dd></div>
+                    <div><dt>Mã template</dt><dd>WX-@p.Id.ToString("D4")</dd></div>
+                    <div><dt>Đã bán</dt><dd>@p.Sold lượt</dd></div>
+                    <div><dt>Responsive</dt><dd>Có</dd></div>
+                    <div><dt>Định dạng tải về</dt><dd>.zip</dd></div>
+                </dl>
+            </section>
+
+            <section class="wx-tab-panel" role="tabpanel" id="panel-support" aria-labelledby="tab-support" hidden>
+                <h2>Hỗ trợ</h2>
+                <p>Mỗi giấy phép đi kèm 6 tháng hỗ trợ kỹ thuật qua email và cập nhật miễn phí trọn đời.</p>
+                <p>
+                    Cần chỉnh sửa theo yêu cầu?
+                    <a asp-controller="Home" asp-action="Contact" class="wx-text-link">Liên hệ đội ngũ WEBIX <i class="bi bi-arrow-right"></i></a>
+                </p>
+            </section>
+        </div>
+
+        @* ============ 3. CỘT PHẢI: MUA HÀNG ============ *@
+        <aside class="wx-buy" aria-label="Mua template">
+            <div class="wx-buy-tags">
+                @if (p.Category != null)
+                {
+                    <span class="wx-chip-sm"><i class="bi bi-tag"></i> @p.Category.Name</span>
+                }
+                @if (Model.IsBestSeller)
+                {
+                    <span class="wx-chip-sm wx-chip-hot"><i class="bi bi-fire"></i> Bán chạy</span>
+                }
+            </div>
+
+            <h1 class="wx-buy-title">@p.Name</h1>
+            <p class="wx-buy-meta">
+                <span><i class="bi bi-bag-check"></i> @p.Sold lượt mua</span>
+                <span><i class="bi bi-arrow-repeat"></i> Cập nhật miễn phí</span>
+            </p>
+
+            @if (Model.Technologies.Any())
+            {
+                <div class="wx-tech">
+                    @foreach (var t in Model.Technologies)
+                    {
+                        <span>@t</span>
+                    }
+                </div>
+            }
+
+            <form asp-controller="Cart" asp-action="Add" method="post" class="wx-buy-form">
+                <input type="hidden" name="id" value="@p.Id" />
+
+                <fieldset class="wx-license">
+                    <legend>Giấy phép</legend>
+
+                    <label class="wx-license-option">
+                        <input type="radio" name="license" value="personal" checked data-price="@personalPrice.ToString("0")" />
+                        <span class="wx-license-box">
+                            <span>
+                                <strong>Cá nhân</strong>
+                                <small>Dùng cho 1 website của bạn</small>
+                            </span>
+                            <b>@personalPrice.ToString("N0", vi) đ</b>
+                        </span>
+                    </label>
+
+                    <label class="wx-license-option">
+                        <input type="radio" name="license" value="commercial" data-price="@commercialPrice.ToString("0")" />
+                        <span class="wx-license-box">
+                            <span>
+                                <strong>Thương mại</strong>
+                                <small>Dùng cho website của khách hàng</small>
+                            </span>
+                            <b>@commercialPrice.ToString("N0", vi) đ</b>
+                        </span>
+                    </label>
+                </fieldset>
+
+                <div class="wx-total">
+                    <span>Tổng cộng</span>
+                    <strong id="totalPrice">@personalPrice.ToString("N0", vi) đ</strong>
+                </div>
+
+                <div class="wx-buy-actions">
+                    <button type="submit" class="wx-btn wx-btn-primary">
+                        <i class="bi bi-bag-plus"></i> Thêm vào giỏ hàng
+                    </button>
+                    <button type="submit" name="buyNow" value="true" class="wx-btn wx-btn-ghost">
+                        Mua ngay
+                    </button>
+                </div>
+            </form>
+
+            <div class="wx-buy-secondary">
+                <a href="@(string.IsNullOrEmpty(p.DemoUrl) ? "#" : p.DemoUrl)" target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right"></i> Xem demo
+                </a>
+                <button type="button" class="wx-wish wx-wish-inline" data-id="@p.Id" aria-label="Thêm vào yêu thích">
+                    <i class="bi bi-heart"></i> <span data-wish-label>Yêu thích</span>
+                </button>
+                <button type="button" id="shareBtn">
+                    <i class="bi bi-link-45deg"></i> <span>Chia sẻ</span>
+                </button>
+            </div>
+
+            <ul class="wx-buy-include">
+                <li><i class="bi bi-file-earmark-zip"></i> Mã nguồn đầy đủ</li>
+                <li><i class="bi bi-journal-text"></i> Tài liệu hướng dẫn</li>
+                <li><i class="bi bi-headset"></i> Hỗ trợ 6 tháng</li>
+                <li><i class="bi bi-shield-check"></i> Hoàn tiền trong 7 ngày</li>
+            </ul>
+        </aside>
+    </div>
+
+    @* ============ 4. TEMPLATE TƯƠNG TỰ ============ *@
+    @if (Model.Related.Any())
+    {
+        <section class="wx-related">
+            <div class="wx-related-head">
+                <h2>Template tương tự</h2>
+                <a asp-controller="Home" asp-action="Index" asp-route-categoryId="@p.CategoryId" asp-fragment="products" class="wx-text-link">
+                    Xem thêm <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="wx-grid">
+                @foreach (var r in Model.Related)
+                {
+                    <partial name="_TemplateCard" model="r" view-data='new ViewDataDictionary(ViewData) { ["BestSeller"] = bestSellerIds.Contains(r.Id) }' />
+                }
+            </div>
+        </section>
+    }
+</div>
+
+@* Thanh mua nhanh dính đáy màn hình trên điện thoại *@
+<div class="wx-mobile-buy">
+    <div>
+        <small>@p.Name</small>
+        <strong>@personalPrice.ToString("N0", vi) đ</strong>
+    </div>
+    <a href="#" class="wx-btn wx-btn-primary wx-btn-sm" data-scroll-buy>Mua ngay</a>
+</div>
+
+@section Scripts {
+    <script src="~/js/components/template-card.js" asp-append-version="true"></script>
+    <script src="~/js/pages/product-detail.js" asp-append-version="true"></script>
+}

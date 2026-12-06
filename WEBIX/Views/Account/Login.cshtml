@@ -1,47 +1,52 @@
-@model WEBIX.ViewModel.LoginViewModel
+﻿@model WEBIX.ViewModel.LoginViewModel
 
 @{
     ViewData["Title"] = "Đăng nhập";
 }
 
-<div class="row justify-content-center my-5">
-    <div class="col-md-6 col-lg-5">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h2 class="text-center mb-4"><i class="bi bi-box-arrow-in-right"></i> Đăng nhập</h2>
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/account.css" asp-append-version="true" />
+}
 
-                @if (TempData["Success"] != null)
-                {
-                    <div class="alert alert-success">@TempData["Success"]</div>
-                }
+<div class="wx-auth">
+    <div class="wx-auth-card">
+        <h1 class="wx-auth-title">Đăng nhập</h1>
+        <p class="wx-auth-sub">Chào mừng trở lại WEBIX.</p>
 
-                <form asp-action="Login" method="post">
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        @if (TempData["Success"] != null)
+        {
+            <div class="wx-auth-alert"><i class="bi bi-check-circle"></i> @TempData["Success"]</div>
+        }
 
-                    <div class="mb-3">
-                        <label asp-for="Email" class="form-label"></label>
-                        <input asp-for="Email" class="form-control" placeholder="email@example.com" />
-                        <span asp-validation-for="Email" class="text-danger"></span>
-                    </div>
+        <form asp-action="Login" asp-route-returnUrl="@Context.Request.Query["ReturnUrl"]" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-                    <div class="mb-3">
-                        <label asp-for="Password" class="form-label"></label>
-                        <input asp-for="Password" class="form-control" />
-                        <span asp-validation-for="Password" class="text-danger"></span>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
-                </form>
-
-                <p class="text-center mt-3 mb-0">
-                    Chưa có tài khoản?
-                    <a asp-action="Register">Đăng ký</a>
-                </p>
+            <div class="wx-field">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" placeholder="email@example.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
             </div>
-        </div>
+
+            <div class="wx-field">
+                <label asp-for="Password" class="form-label"></label>
+                <div class="wx-password">
+                    <input asp-for="Password" class="form-control" />
+                    <button type="button" class="wx-toggle-pass" aria-label="Hiện mật khẩu"><i class="bi bi-eye"></i></button>
+                </div>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="wx-btn wx-btn-primary">Đăng nhập</button>
+        </form>
+
+        <p class="wx-auth-switch">
+            Chưa có tài khoản?
+            <a asp-action="Register">Đăng ký</a>
+        </p>
     </div>
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/pages/account.js" asp-append-version="true"></script>
 }

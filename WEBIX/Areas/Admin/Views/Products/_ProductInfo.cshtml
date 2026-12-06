@@ -1,0 +1,47 @@
+@model WEBIX.Models.Product
+@* Bảng thông tin template, dùng chung cho Details.cshtml và Delete.cshtml *@
+@{
+    var vi = new System.Globalization.CultureInfo("vi-VN");
+}
+
+<div class="wx-form-grid">
+    <section class="wx-panel">
+        <div class="wx-panel-head"><h2>Thông tin</h2></div>
+        <div class="wx-panel-body">
+            <dl class="wx-detail-list">
+                <dt>Mã</dt>
+                <dd>WX-@Model.Id.ToString("D4")</dd>
+                <dt>Tên</dt>
+                <dd>@Model.Name</dd>
+                <dt>Danh mục</dt>
+                <dd>@(Model.Category?.Name ?? "Chưa phân loại")</dd>
+                <dt>Giá</dt>
+                <dd>@Model.Price.ToString("N0", vi) đ</dd>
+                <dt>Đã bán</dt>
+                <dd>@Model.Sold</dd>
+                <dt>Công nghệ</dt>
+                <dd>@(Model.Technology ?? "—")</dd>
+                <dt>Link demo</dt>
+                <dd>@(string.IsNullOrEmpty(Model.DemoUrl) ? "—" : Model.DemoUrl)</dd>
+                <dt>Mô tả</dt>
+                <dd>@(Model.Description ?? "—")</dd>
+            </dl>
+        </div>
+    </section>
+
+    <section class="wx-panel">
+        <div class="wx-panel-head"><h2>Ảnh đại diện</h2></div>
+        <div class="wx-panel-body">
+            <div class="wx-image-preview">
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <img src="@Model.Image" alt="@Model.Name" />
+                }
+                else
+                {
+                    <span>Chưa có ảnh</span>
+                }
+            </div>
+        </div>
+    </section>
+</div>

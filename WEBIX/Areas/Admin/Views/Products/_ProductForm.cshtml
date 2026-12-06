@@ -1,0 +1,79 @@
+@model WEBIX.Models.Product
+@*
+    Form dùng chung cho Create.cshtml và Edit.cshtml.
+    ViewData["SubmitText"]: chữ trên nút lưu.
+*@
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<div class="wx-form-grid">
+
+    <section class="wx-panel">
+        <div class="wx-panel-head"><h2>Thông tin template</h2></div>
+        <div class="wx-panel-body">
+            <div class="wx-fields">
+                <div class="full">
+                    <label asp-for="Name" class="form-label">Tên template *</label>
+                    <input asp-for="Name" class="form-control" placeholder="VD: Startup Landing" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Price" class="form-label">Giá (đ) *</label>
+                    <input asp-for="Price" type="number" min="0" step="1000" class="form-control" placeholder="199000" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+
+                <div>
+                    <label asp-for="CategoryId" class="form-label">Danh mục</label>
+                    <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId">
+                        <option value="">— Chưa phân loại —</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Technology" class="form-label">Công nghệ</label>
+                    <input asp-for="Technology" class="form-control" placeholder="VD: HTML/CSS + Bootstrap 5" />
+                    <small class="wx-hint">Ngăn cách bằng dấu + hoặc dấu phẩy.</small>
+                </div>
+
+                <div>
+                    <label asp-for="Sold" class="form-label">Đã bán</label>
+                    <input asp-for="Sold" type="number" min="0" class="form-control" />
+                    <span asp-validation-for="Sold" class="text-danger"></span>
+                </div>
+
+                <div class="full">
+                    <label asp-for="DemoUrl" class="form-label">Link demo</label>
+                    <input asp-for="DemoUrl" class="form-control" placeholder="https://..." />
+                    <span asp-validation-for="DemoUrl" class="text-danger"></span>
+                </div>
+
+                <div class="full">
+                    <label asp-for="Description" class="form-label">Mô tả</label>
+                    <textarea asp-for="Description" class="form-control" rows="5" placeholder="Giới thiệu ngắn về template..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="wx-panel">
+        <div class="wx-panel-head"><h2>Ảnh đại diện</h2></div>
+        <div class="wx-panel-body">
+            <div class="wx-image-preview" id="imagePreview">
+                <span><i class="bi bi-image" style="font-size:22px"></i><br />Dán link ảnh để xem trước</span>
+            </div>
+            <label asp-for="Image" class="form-label mt-3">Link ảnh</label>
+            <input asp-for="Image" class="form-control" placeholder="https://..." data-image-preview="#imagePreview" />
+            <span asp-validation-for="Image" class="text-danger"></span>
+            <small class="wx-hint">Tỉ lệ đẹp nhất: 16:10, ví dụ 800 × 500.</small>
+        </div>
+    </section>
+</div>
+
+<div class="wx-form-actions">
+    <button type="submit" class="wx-btn wx-btn-primary"><i class="bi bi-check2"></i> @(ViewData["SubmitText"] ?? "Lưu")</button>
+    <a asp-action="Index" class="wx-btn wx-btn-ghost">Hủy</a>
+</div>

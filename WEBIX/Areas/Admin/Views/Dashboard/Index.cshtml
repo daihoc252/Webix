@@ -1,0 +1,140 @@
+﻿@model WEBIX.ViewModel.Admin.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var vi = new System.Globalization.CultureInfo("vi-VN");
+    int maxSold = Model.CategoryStats.Any() ? Math.Max(1, Model.CategoryStats.Max(c => c.Sold)) : 1;
+}
+
+@section Actions {
+    @if (User.CanEditProducts())
+    {
+        <a asp-controller="Products" asp-action="Create" class="wx-btn wx-btn-primary wx-btn-sm">
+            <i class="bi bi-plus-lg"></i> <span>Thêm template</span>
+        </a>
+    }
+}
+
+@* ============ 1. THẺ THỐNG KÊ ============ *@
+<section class="wx-kpis" aria-label="Thống kê">
+    <div class="wx-kpi">
+        <div class="wx-kpi-head">Template <i class="bi bi-box-seam"></i></div>
+        <strong class="wx-kpi-value">@Model.TotalProducts</strong>
+        <small>trong @Model.TotalCategories danh mục</small>
+    </div>
+    <div class="wx-kpi">
+        <div class="wx-kpi-head">Lượt bán <i class="bi bi-bag-check"></i></div>
+        <strong class="wx-kpi-value">@Model.TotalSold.ToString("N0", vi)</strong>
+        <small>tổng cộng mọi template</small>
+    </div>
+    <div class="wx-kpi">
+        <div class="wx-kpi-head">Doanh thu ước tính <i class="bi bi-cash-stack"></i></div>
+        <strong class="wx-kpi-value">@Model.EstimatedRevenue.ToString("N0", vi) đ</strong>
+        <small>= giá × lượt bán (giấy phép cá nhân)</small>
+    </div>
+    <div class="wx-kpi">
+        <div class="wx-kpi-head">Người dùng <i class="bi bi-people"></i></div>
+        <strong class="wx-kpi-value">@Model.TotalUsers</strong>
+        <small>@Model.TotalAdmins nhân viên</small>
+    </div>
+</section>
+
+<div class="wx-panels">
+
+    @* ============ 2. TOP BÁN CHẠY ============ *@
+    <section class="wx-panel">
+        <div class="wx-panel-head">
+            <h2>Top 5 bán chạy</h2>
+            <a asp-controller="Products" asp-action="Index">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="wx-table-wrap">
+            <table class="wx-table">
+                <thead>
+                    <tr>
+                        <th>Template</th>
+                        <th>Danh mục</th>
+                        <th class="num">Giá</th>
+                        <th class="num">Đã bán</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.TopProducts)
+                    {
+                        <tr>
+                            <td>
+                                <a class="wx-prod" asp-controller="Products" asp-action="@(User.CanEditProducts() ? "Edit" : "Details")" asp-route-id="@p.Id">
+                                    <span class="wx-prod-thumb">
+                                        @if (!string.IsNullOrEmpty(p.Image))
+                                        {
+                                            <img src="@p.Image" alt="" loading="lazy" />
+                                        }
+                                    </span>
+                                    <span>
+                                        <strong>@p.Name</strong>
+                                        <small>@p.Technology</small>
+                                    </span>
+                                </a>
+                            </td>
+                            <td><span class="wx-badge">@(p.Category?.Name ?? "—")</span></td>
+                            <td class="num">@p.Price.ToString("N0", vi) đ</td>
+                            <td class="num"><strong class="text-white">@p.Sold</strong></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="wx-panel-stack">
+
+        @* ============ 3. THEO DANH MỤC ============ *@
+        <section class="wx-panel">
+            <div class="wx-panel-head">
+                <h2>Lượt bán theo danh mục</h2>
+            </div>
+            <div class="wx-panel-body">
+                <ul class="wx-bars">
+                    @foreach (var c in Model.CategoryStats)
+                    {
+                        <li>
+                            <div>
+                                <span>@c.Name <small class="text-muted">· @c.Products template</small></span>
+                                <strong>@c.Sold</strong>
+                            </div>
+                            <div class="wx-bar"><span style="width:@((c.Sold * 100 / maxSold))%"></span></div>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </section>
+
+        @* ============ 4. NGƯỜI DÙNG MỚI ============ *@
+        <section class="wx-panel">
+            <div class="wx-panel-head">
+                <h2>Người dùng mới</h2>
+            </div>
+            <div class="wx-table-wrap">
+                <table class="wx-table">
+                    <tbody>
+                        @foreach (var u in Model.NewestUsers)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="wx-prod" style="min-width:0">
+                                        <span class="wx-avatar">@((u.Fullname ?? u.Email).Substring(0, 1).ToUpper())</span>
+                                        <span>
+                                            <strong>@(u.Fullname ?? "(chưa có tên)")</strong>
+                                            <small>@u.Email</small>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="num">
+                                    <span class="wx-badge">@(u.IsAdmin ? "Admin" : "Khách hàng")</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>

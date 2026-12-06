@@ -1,0 +1,54 @@
+@model WEBIX.Models.Product
+@{
+    // Card của một template. Dùng lại ở phần "Bán chạy" và lưới sản phẩm.
+    bool isBestSeller = ViewData["BestSeller"] as bool? ?? false;
+    string price = Model.Price.ToString("N0", new System.Globalization.CultureInfo("vi-VN"));
+}
+
+<article class="wx-card" data-id="@Model.Id">
+    <a class="wx-thumb" asp-controller="Product" asp-action="Detail" asp-route-id="@Model.Id">
+        <span class="wx-tag"><i class="bi bi-tag"></i> @(Model.Category?.Name ?? "Template")</span>
+        @if (isBestSeller)
+        {
+            <span class="wx-badge-hot"><i class="bi bi-fire"></i> Bán chạy</span>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.Image))
+        {
+            <img src="@Model.Image" alt="@Model.Name" loading="lazy" />
+        }
+        <span class="wx-thumb-fallback">@Model.Name</span>
+    </a>
+
+    <button type="button" class="wx-wish" aria-label="Thêm vào yêu thích" data-id="@Model.Id">
+        <i class="bi bi-heart"></i>
+    </button>
+
+    <div class="wx-body">
+        <div class="wx-card-head">
+            <h3 class="wx-title">
+                <a asp-controller="Product" asp-action="Detail" asp-route-id="@Model.Id">@Model.Name</a>
+            </h3>
+            <span class="wx-price">@price đ</span>
+        </div>
+
+        <p class="wx-desc">@Model.Description</p>
+
+        <div class="wx-meta">
+            @if (!string.IsNullOrEmpty(Model.Technology))
+            {
+                <span><i class="bi bi-code-slash"></i> @Model.Technology</span>
+            }
+            <span><i class="bi bi-bag-check"></i> @Model.Sold đã bán</span>
+        </div>
+
+        <div class="wx-actions">
+            <a href="@(string.IsNullOrEmpty(Model.DemoUrl) ? "#" : Model.DemoUrl)" target="_blank" rel="noopener" class="wx-btn wx-btn-ghost">
+                <i class="bi bi-eye"></i> Demo
+            </a>
+            <a asp-controller="Cart" asp-action="Add" asp-route-id="@Model.Id" class="wx-btn wx-btn-primary">
+                <i class="bi bi-bag-plus"></i> Thêm vào giỏ
+            </a>
+        </div>
+    </div>
+</article>

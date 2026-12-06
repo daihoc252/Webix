@@ -1,9 +1,10 @@
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WEBIX.Models;
+using WEBIX.Security;
 using WEBIX.ViewModel;
 
 namespace WEBIX.Controllers
@@ -29,7 +30,7 @@ namespace WEBIX.Controllers
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Login(LoginViewModel model)
+        public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl)
         {
             if (!ModelState.IsValid)
             {
@@ -50,18 +51,37 @@ namespace WEBIX.Controllers
                 return View(model);
             }
 
+            if (!user.IsActive)
+            {
+                ModelState.AddModelError("Email", "Tài khoản này đã bị khóa. Vui lòng liên hệ quản trị viên.");
+                return View(model);
+            }
+
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.Name, user.Fullname ?? user.Email),
                 new Claim(ClaimTypes.Email, user.Email),
                 new Claim("UserId", user.Id.ToString()),
-                new Claim("IsAdmin", user.IsAdmin.ToString())
+                // Vai trò dùng cho phân quyền: [Authorize(Policy = ...)] / User.IsInRole(...)
+                new Claim(ClaimTypes.Role, user.Role)
             };
 
             var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             var principal = new ClaimsPrincipal(identity);
 
             await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+
+            // Quay lại trang đang định vào (ví dụ /Admin) nếu là link nội bộ
+            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+            {
+                return Redirect(returnUrl);
+            }
+
+            // Nhân viên vào thẳng trang quản trị, khách hàng về trang chủ
+            if (AppRoles.IsStaff(user.Role))
+            {
+                return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
+            }
 
             return RedirectToAction("Index", "Home");
         }
@@ -98,7 +118,9 @@ namespace WEBIX.Controllers
                 Fullname = model.Fullname.Trim(),
                 Email = email,
                 Password = model.Password.Trim(),
-                IsAdmin = false
+                IsAdmin = false,
+                Role = AppRoles.Customer,
+                IsActive = true
             };
 
             _context.Users.Add(user);
@@ -118,9 +140,12 @@ namespace WEBIX.Controllers
             return RedirectToAction("Index", "Home");
         }
 
+        // GET: /Account/AccessDenied
+        // Đã đăng nhập nhưng không đủ quyền (ví dụ tài khoản thường vào /Admin)
         public IActionResult AccessDenied()
         {
-            return Content("Bạn không có quyền truy cập trang này.");
+            Response.StatusCode = 403;
+            return View();
         }
     }
 }

@@ -1,0 +1,90 @@
+@model WEBIX.ViewModel.Admin.StaffFormViewModel
+@*
+    Form dùng chung cho Thêm và Sửa nhân viên (StaffController trả về View("Form", model)).
+*@
+@{
+    ViewData["Title"] = Model.IsEdit ? "Sửa: " + Model.Fullname : "Thêm nhân viên";
+    ViewData["Section"] = "Nhân viên";
+}
+
+<form asp-action="@(Model.IsEdit ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="wx-form-grid">
+
+        @* ---- Thông tin đăng nhập ---- *@
+        <section class="wx-panel">
+            <div class="wx-panel-head"><h2>Thông tin tài khoản</h2></div>
+            <div class="wx-panel-body">
+                <div class="wx-fields">
+                    <div class="full">
+                        <label asp-for="Fullname" class="form-label">Họ tên *</label>
+                        <input asp-for="Fullname" class="form-control" placeholder="VD: Nguyễn Văn A" />
+                        <span asp-validation-for="Fullname" class="text-danger"></span>
+                    </div>
+
+                    <div class="full">
+                        <label asp-for="Email" class="form-label">Email đăng nhập *</label>
+                        <input asp-for="Email" class="form-control" placeholder="nhanvien@webix.vn" autocomplete="off" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="Password" class="form-label">@(Model.IsEdit ? "Mật khẩu mới" : "Mật khẩu *")</label>
+                        <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                        @if (Model.IsEdit)
+                        {
+                            <small class="wx-hint">Để trống nếu không đổi mật khẩu.</small>
+                        }
+                    </div>
+
+                    <div>
+                        <label asp-for="ConfirmPassword" class="form-label">Nhập lại mật khẩu</label>
+                        <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        @* ---- Vai trò và trạng thái ---- *@
+        <section class="wx-panel">
+            <div class="wx-panel-head"><h2>Vai trò</h2></div>
+            <div class="wx-panel-body">
+                <div class="wx-role-options" role="radiogroup" aria-label="Vai trò">
+                    @foreach (var role in AppRoles.AssignableStaff)
+                    {
+                        <label class="wx-role-option">
+                            <input type="radio" asp-for="Role" value="@role" />
+                            <span>
+                                <strong>@AppRoles.DisplayName(role)</strong>
+                                <small>@AppRoles.Description(role)</small>
+                            </span>
+                        </label>
+                    }
+                </div>
+                <span asp-validation-for="Role" class="text-danger d-block mt-2"></span>
+
+                <label class="wx-switch mt-4">
+                    <input type="checkbox" asp-for="IsActive" />
+                    <span>
+                        <strong>Cho phép đăng nhập</strong>
+                        <small>Tắt để khóa tài khoản, nhân viên bị đăng xuất ngay.</small>
+                    </span>
+                </label>
+            </div>
+        </section>
+    </div>
+
+    <div class="wx-form-actions">
+        <button type="submit" class="wx-btn wx-btn-primary">
+            <i class="bi bi-check2"></i> @(Model.IsEdit ? "Lưu thay đổi" : "Tạo tài khoản")
+        </button>
+        <a asp-action="Index" class="wx-btn wx-btn-ghost">Hủy</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

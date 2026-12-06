@@ -1,0 +1,126 @@
+@model IEnumerable<WEBIX.Models.User>
+@{
+    ViewData["Title"] = "Nhân viên";
+    var roles = new[] { AppRoles.SuperAdmin, AppRoles.Manager, AppRoles.Dev, AppRoles.Sales };
+    string RoleIcon(string role) => role switch
+    {
+        AppRoles.SuperAdmin => "bi-shield-lock",
+        AppRoles.Manager => "bi-briefcase",
+        AppRoles.Dev => "bi-code-slash",
+        _ => "bi-headset"
+    };
+}
+
+@section Actions {
+    <a asp-action="Create" class="wx-btn wx-btn-primary wx-btn-sm">
+        <i class="bi bi-person-plus"></i> <span>Thêm nhân viên</span>
+    </a>
+}
+
+@* ============ 1. CÁC VAI TRÒ VÀ QUYỀN HẠN ============ *@
+<section class="wx-role-grid" aria-label="Vai trò và quyền hạn">
+    @foreach (var role in roles)
+    {
+        <div class="wx-role-card">
+            <div class="wx-role-card-head">
+                <i class="bi @RoleIcon(role)"></i>
+                <strong>@Model.Count(u => u.Role == role)</strong>
+            </div>
+            <h3>@AppRoles.DisplayName(role)</h3>
+            <p>@AppRoles.Description(role)</p>
+        </div>
+    }
+</section>
+
+@* ============ 2. DANH SÁCH NHÂN VIÊN ============ *@
+<section class="wx-panel">
+    <div class="wx-toolbar-admin">
+        <div class="wx-table-search">
+            <i class="bi bi-search"></i>
+            <input type="search" class="form-control" placeholder="Tìm theo tên, email..." data-table-search="#staffTable" aria-label="Tìm nhân viên" />
+        </div>
+        <select class="form-select" data-table-filter="#staffTable" data-filter-key="role" aria-label="Lọc theo vai trò">
+            <option value="">Tất cả vai trò</option>
+            @foreach (var role in roles)
+            {
+                <option value="@role">@AppRoles.DisplayName(role)</option>
+            }
+        </select>
+        <span class="wx-toolbar-count" data-table-count="#staffTable" data-count-label="nhân viên"></span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="wx-table" id="staffTable" data-filter-table>
+            <thead>
+                <tr>
+                    <th>Nhân viên</th>
+                    <th>Vai trò</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    bool isRoot = u.Role == AppRoles.SuperAdmin;
+                    <tr data-search="@u.Fullname @u.Email" data-role="@u.Role">
+                        <td>
+                            <div class="wx-prod">
+                                <span class="wx-avatar">@((u.Fullname ?? u.Email).Substring(0, 1).ToUpper())</span>
+                                <span>
+                                    <strong>@u.Fullname</strong>
+                                    <small>@u.Email</small>
+                                </span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="wx-badge wx-role-@u.Role.ToLower()">
+                                <i class="bi @RoleIcon(u.Role)"></i> @AppRoles.DisplayName(u.Role)
+                            </span>
+                        </td>
+                        <td>
+                            @if (u.IsActive)
+                            {
+                                <span class="wx-status on">Đang hoạt động</span>
+                            }
+                            else
+                            {
+                                <span class="wx-status off">Đã khóa</span>
+                            }
+                        </td>
+                        <td>
+                            @if (isRoot)
+                            {
+                                <div class="wx-row-actions"><span class="wx-hint m-0">Tài khoản gốc</span></div>
+                            }
+                            else
+                            {
+                                <div class="wx-row-actions">
+                                    <a asp-action="Edit" asp-route-id="@u.Id" title="Sửa" aria-label="Sửa @u.Fullname"><i class="bi bi-pencil"></i></a>
+
+                                    <form asp-action="ToggleActive" asp-route-id="@u.Id" method="post">
+                                        <button type="submit"
+                                                title="@(u.IsActive ? "Khóa tài khoản" : "Mở khóa")"
+                                                aria-label="@(u.IsActive ? "Khóa" : "Mở khóa") @u.Fullname">
+                                            <i class="bi @(u.IsActive ? "bi-lock" : "bi-unlock")"></i>
+                                        </button>
+                                    </form>
+
+                                    <form asp-action="Demote" asp-route-id="@u.Id" method="post"
+                                          data-confirm="Thu hồi quyền nhân viên của @u.Fullname? Tài khoản sẽ thành tài khoản khách hàng.">
+                                        <button type="submit" class="danger" title="Thu hồi quyền" aria-label="Thu hồi quyền @u.Fullname">
+                                            <i class="bi bi-person-dash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            }
+                        </td>
+                    </tr>
+                }
+                <tr class="wx-table-empty-row" hidden>
+                    <td colspan="4" class="wx-table-empty">Không tìm thấy nhân viên phù hợp.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

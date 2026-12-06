@@ -1,0 +1,684 @@
+/* ============================================
+   WEBIX — PAGES/PRODUCT-DETAIL.CSS
+   Chỉ dùng cho: Views/Product/Detail.cshtml
+   01 Breadcrumb · 02 Bố cục · 03 Xem trước · 04 Tabs
+   05 Khung mua hàng · 06 Template tương tự · 07 Thanh mua mobile · 08 Responsive
+============================================ */
+
+
+/* 01. BREADCRUMB */
+
+.wx-detail {
+    padding: 32px 0 0;
+}
+
+.wx-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    font-size: 12px;
+    color: var(--subtle);
+}
+
+    .wx-breadcrumb a {
+        color: var(--muted);
+    }
+
+        .wx-breadcrumb a:hover {
+            color: var(--white);
+        }
+
+    .wx-breadcrumb i {
+        font-size: 10px;
+    }
+
+    .wx-breadcrumb span {
+        color: var(--white);
+    }
+
+
+/* 02. BỐ CỤC 2 CỘT */
+
+.wx-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 40px;
+    align-items: start;
+}
+
+
+/* 03. XEM TRƯỚC (khung trình duyệt giả) */
+
+.wx-preview {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    overflow: hidden;
+}
+
+.wx-preview-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.wx-dots {
+    display: flex;
+    gap: 6px;
+}
+
+    .wx-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #333;
+    }
+
+.wx-preview-url {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    color: var(--subtle);
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+    .wx-preview-url i {
+        margin-right: 4px;
+    }
+
+.wx-device {
+    display: flex;
+    gap: 2px;
+}
+
+    .wx-device button {
+        width: 32px;
+        height: 30px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: none;
+        color: var(--subtle);
+    }
+
+        .wx-device button:hover {
+            color: var(--white);
+        }
+
+        .wx-device button.active {
+            background: var(--panel-hover);
+            color: var(--white);
+        }
+
+.wx-preview-stage {
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+    background:
+        radial-gradient(ellipse 60% 60% at 50% 0%, rgba(255,255,255,.04), transparent 70%),
+        #141414;
+}
+
+.wx-preview-screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: linear-gradient(135deg, #1d1d1d, #141414);
+    box-shadow: 0 20px 50px rgba(0,0,0,.45);
+    transition: width .45s cubic-bezier(.2,.7,.3,1), aspect-ratio .45s ease;
+}
+
+    .wx-preview-screen img {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+    }
+
+    .wx-preview-screen.is-tablet {
+        width: 62%;
+        aspect-ratio: 3 / 4;
+    }
+
+    .wx-preview-screen.is-mobile {
+        width: 34%;
+        aspect-ratio: 9 / 18;
+        border-radius: 18px;
+    }
+
+
+/* 04. TABS */
+
+.wx-tabs {
+    display: flex;
+    gap: 4px;
+    margin: 36px 0 0;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+}
+
+    .wx-tabs button {
+        position: relative;
+        padding: 12px 16px;
+        border: 0;
+        background: none;
+        color: var(--subtle);
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+        .wx-tabs button:hover {
+            color: var(--white);
+        }
+
+        .wx-tabs button.active {
+            color: var(--white);
+        }
+
+            .wx-tabs button.active::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: -1px;
+                height: 2px;
+                background: var(--white);
+            }
+
+.wx-tab-panel {
+    padding: 28px 0 0;
+    max-width: 720px;
+}
+
+    .wx-tab-panel h2 {
+        font-size: 18px;
+        margin-bottom: 14px;
+    }
+
+    .wx-tab-panel p {
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 14px;
+    }
+
+        .wx-tab-panel p strong {
+            color: var(--white);
+        }
+
+.wx-checklist {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+}
+
+    .wx-checklist li {
+        display: flex;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .wx-checklist i {
+        color: var(--success);
+    }
+
+.wx-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin: 0;
+}
+
+    .wx-specs div {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+    }
+
+        .wx-specs div:nth-child(odd) {
+            border-right: 1px solid var(--border);
+        }
+
+        .wx-specs div:nth-last-child(-n+2) {
+            border-bottom: 0;
+        }
+
+    .wx-specs dt {
+        color: var(--subtle);
+        font-weight: 400;
+    }
+
+    .wx-specs dd {
+        margin: 0;
+        color: var(--white);
+        text-align: right;
+    }
+
+.wx-text-link {
+    color: var(--white);
+    font-weight: 600;
+}
+
+    .wx-text-link:hover {
+        color: var(--accent);
+    }
+
+
+/* 05. KHUNG MUA HÀNG */
+
+.wx-buy {
+    position: sticky;
+    top: calc(var(--nav-height) + 24px);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+}
+
+.wx-buy-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.wx-chip-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.wx-chip-hot {
+    background: var(--white);
+    border-color: var(--white);
+    color: var(--black);
+}
+
+.wx-buy-title {
+    font-size: 28px;
+    letter-spacing: -.04em;
+    margin-bottom: 10px;
+}
+
+.wx-buy-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 12px;
+    color: var(--subtle);
+    margin-bottom: 16px;
+}
+
+    .wx-buy-meta i {
+        margin-right: 4px;
+    }
+
+.wx-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 22px;
+}
+
+    .wx-tech span {
+        padding: 3px 10px;
+        border-radius: var(--radius-pill);
+        background: var(--bg);
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+/* Giấy phép */
+
+.wx-license {
+    border: 0;
+    margin: 0 0 18px;
+    padding: 0;
+}
+
+    .wx-license legend {
+        float: none;
+        width: auto;
+        margin-bottom: 10px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+.wx-license-option {
+    display: block;
+    cursor: pointer;
+}
+
+    .wx-license-option + .wx-license-option {
+        margin-top: 8px;
+    }
+
+    .wx-license-option input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+.wx-license-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+}
+
+    .wx-license-box strong {
+        display: block;
+        color: var(--white);
+        font-size: 13px;
+    }
+
+    .wx-license-box small {
+        color: var(--subtle);
+        font-size: 11px;
+    }
+
+    .wx-license-box b {
+        color: var(--white);
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+.wx-license-option:hover .wx-license-box {
+    border-color: var(--border-hover);
+}
+
+.wx-license-option input:checked + .wx-license-box {
+    border-color: var(--white);
+    background: rgba(255,255,255,.03);
+    box-shadow: inset 0 0 0 1px var(--white);
+}
+
+.wx-license-option input:focus-visible + .wx-license-box {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.wx-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    margin-bottom: 16px;
+}
+
+    .wx-total span {
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .wx-total strong {
+        color: var(--white);
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -.03em;
+    }
+
+.wx-buy-actions {
+    display: grid;
+    gap: 8px;
+}
+
+    .wx-buy-actions .wx-btn {
+        min-height: 48px;
+        font-size: 13px;
+    }
+
+.wx-buy-secondary {
+    display: flex;
+    justify-content: space-between;
+    margin: 18px 0 0;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--border);
+}
+
+    .wx-buy-secondary a,
+    .wx-buy-secondary button {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+        .wx-buy-secondary a:hover,
+        .wx-buy-secondary button:hover {
+            color: var(--white);
+        }
+
+/* Nút yêu thích dạng chữ (ghi đè kiểu tròn trên card) */
+.wx-wish.wx-wish-inline {
+    position: static;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    backdrop-filter: none;
+}
+
+    .wx-wish.wx-wish-inline:hover {
+        transform: none;
+    }
+
+    .wx-wish.wx-wish-inline.active {
+        color: var(--danger);
+    }
+
+.wx-buy-include {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+    .wx-buy-include li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--subtle);
+        font-size: 11px;
+    }
+
+    .wx-buy-include i {
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+
+/* 06. TEMPLATE TƯƠNG TỰ */
+
+.wx-related {
+    margin-top: 80px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+}
+
+.wx-related-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+    .wx-related-head h2 {
+        font-size: 24px;
+    }
+
+    .wx-related-head .wx-text-link {
+        font-size: 13px;
+    }
+
+/* Luôn 3 cột để không bị lẻ 1 thẻ; màn hình nhỏ thì vuốt ngang */
+@media (max-width: 1100px) {
+    .wx-related .wx-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 760px) {
+    .wx-related .wx-grid {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 78%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 8px;
+    }
+
+        .wx-related .wx-card {
+            scroll-snap-align: start;
+        }
+}
+
+
+/* 07. THANH MUA NHANH TRÊN MOBILE */
+
+.wx-mobile-buy {
+    display: none;
+}
+
+
+/* 08. RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .wx-detail-grid {
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 28px;
+    }
+}
+
+@media (max-width: 900px) {
+    .wx-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wx-buy {
+        position: static;
+    }
+}
+
+@media (max-width: 760px) {
+    .wx-detail {
+        width: calc(100% - 36px);
+        padding-top: 20px;
+    }
+
+    .wx-preview-stage {
+        padding: 14px;
+    }
+
+    .wx-device,
+    .wx-dots {
+        display: none;
+    }
+
+    .wx-checklist,
+    .wx-specs {
+        grid-template-columns: 1fr;
+    }
+
+        .wx-specs div:nth-child(odd) {
+            border-right: 0;
+        }
+
+        .wx-specs div:nth-last-child(2) {
+            border-bottom: 1px solid var(--border);
+        }
+
+    .wx-buy {
+        padding: 22px 18px;
+    }
+
+    .wx-related {
+        margin-top: 56px;
+    }
+
+    .wx-mobile-buy {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 900;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 12px 18px;
+        background: rgba(17,17,17,.96);
+        border-top: 1px solid var(--border);
+        backdrop-filter: blur(12px);
+        transform: translateY(100%);
+        transition: transform .3s ease;
+    }
+
+        .wx-mobile-buy.show {
+            transform: translateY(0);
+        }
+
+        .wx-mobile-buy div {
+            min-width: 0;
+        }
+
+        .wx-mobile-buy small {
+            display: block;
+            color: var(--subtle);
+            font-size: 11px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .wx-mobile-buy strong {
+            color: var(--white);
+            font-size: 16px;
+        }
+
+    .wx-footer {
+        padding-bottom: 90px;
+    }
+}

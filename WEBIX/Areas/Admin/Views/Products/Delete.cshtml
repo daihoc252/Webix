@@ -1,69 +1,21 @@
 ﻿@model WEBIX.Models.Product
-
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Xóa: " + Model.Name;
+    ViewData["Section"] = "Sản phẩm";
 }
 
-<h1>Delete</h1>
-
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>Product</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Price)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Price)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Image)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Image)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Description)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Description)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DemoUrl)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.DemoUrl)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Technology)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Technology)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Sold)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Sold)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Category)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Category.Id)
-        </dd>
-    </dl>
-    
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
+<div class="wx-danger-note" role="alert">
+    <i class="bi bi-exclamation-triangle"></i>
+    <div>
+        <strong>Bạn chắc chắn muốn xóa template này?</strong><br />
+        Template sẽ bị xóa vĩnh viễn khỏi database và không khôi phục được.
+    </div>
 </div>
+
+<partial name="_ProductInfo" model="Model" />
+
+<form asp-action="Delete" method="post" class="wx-form-actions">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="wx-btn wx-btn-danger"><i class="bi bi-trash"></i> Xóa vĩnh viễn</button>
+    <a asp-action="Index" class="wx-btn wx-btn-ghost">Hủy</a>
+</form>

@@ -1,66 +1,23 @@
 ﻿@model WEBIX.Models.Product
-
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = Model.Name;
+    ViewData["Section"] = "Sản phẩm";
 }
 
-<h1>Details</h1>
+@section Actions {
+    <a asp-area="" asp-controller="Product" asp-action="Detail" asp-route-id="@Model.Id" target="_blank" class="wx-btn wx-btn-ghost wx-btn-sm">
+        <i class="bi bi-box-arrow-up-right"></i> <span>Xem trên web</span>
+    </a>
+    @if (User.CanEditProducts())
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="wx-btn wx-btn-primary wx-btn-sm">
+            <i class="bi bi-pencil"></i> <span>Sửa</span>
+        </a>
+    }
+}
 
-<div>
-    <h4>Product</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Price)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Price)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Image)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Image)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Description)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Description)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DemoUrl)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.DemoUrl)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Technology)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Technology)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Sold)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Sold)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Category)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Category.Id)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+<partial name="_ProductInfo" model="Model" />
+
+<div class="wx-form-actions">
+    <a asp-action="Index" class="wx-btn wx-btn-ghost"><i class="bi bi-arrow-left"></i> Quay lại danh sách</a>
 </div>

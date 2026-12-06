@@ -1,0 +1,123 @@
+/* ============================================
+   WEBIX — PAGES/ACCOUNT.CSS
+   Chỉ dùng cho: Views/Account/Login.cshtml, Views/Account/Register.cshtml
+============================================ */
+
+
+/* 01. KHUNG FORM */
+
+.wx-auth {
+    width: min(440px, calc(100% - 36px));
+    margin: 72px auto 0;
+}
+
+.wx-auth-card {
+    padding: 40px 36px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.wx-auth-title {
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.wx-auth-sub {
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+
+/* 02. Ô NHẬP */
+
+.wx-field {
+    margin-bottom: 18px;
+}
+
+.wx-password {
+    position: relative;
+}
+
+    .wx-password .form-control {
+        padding-right: 46px;
+    }
+
+.wx-toggle-pass {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    background: none;
+    border: 0;
+    color: var(--subtle);
+    font-size: 16px;
+}
+
+    .wx-toggle-pass:hover {
+        color: var(--white);
+    }
+
+.wx-field .text-danger {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+.wx-auth .validation-summary-errors ul {
+    margin: 0 0 16px;
+    padding-left: 18px;
+    font-size: 12px;
+}
+
+
+/* 03. NÚT VÀ THÔNG BÁO */
+
+.wx-auth .wx-btn {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.wx-auth-alert {
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    border: 1px solid rgba(139,175,150,.35);
+    border-radius: var(--radius-sm);
+    background: rgba(139,175,150,.08);
+    color: var(--success);
+    font-size: 13px;
+}
+
+.wx-auth-switch {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 13px;
+}
+
+    .wx-auth-switch a {
+        color: var(--white);
+        font-weight: 600;
+    }
+
+        .wx-auth-switch a:hover {
+            color: var(--accent);
+        }
+
+
+/* 04. RESPONSIVE */
+
+@media (max-width: 480px) {
+    .wx-auth {
+        margin-top: 36px;
+    }
+
+    .wx-auth-card {
+        padding: 28px 20px;
+    }
+}

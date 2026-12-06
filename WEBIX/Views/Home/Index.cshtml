@@ -1,67 +1,290 @@
-﻿@using WEBIX.Models
-@model List<Product>
+﻿@model WEBIX.ViewModel.HomeIndexViewModel
 @{
-    ViewData["Title"] = "Template";
-    var categories = (List<Category>)ViewBag.Categories;
-    int? currentCat = ViewBag.CategoryId as int?;
-    string? q = ViewBag.Q as string;
+    ViewData["Title"] = "Template website";
+
+    var sortOptions = new Dictionary<string, string>
+    {
+        ["popular"] = "Bán chạy nhất",
+        ["newest"] = "Mới nhất",
+        ["price-asc"] = "Giá: thấp → cao",
+        ["price-desc"] = "Giá: cao → thấp",
+        ["name"] = "Tên A → Z"
+    };
+
+    string sortLabel = sortOptions.TryGetValue(Model.Sort, out var s) ? s : sortOptions["popular"];
+    bool showLanding = !Model.IsFiltering && Model.Page == 1;
 }
 
-<div class="wx-page">
-    <!-- Ô tìm kiếm -->
-    <form method="get" asp-action="Index" class="wx-search">
-        <i class="bi bi-search"></i>
-        <input type="text" name="q" value="@q" placeholder="Tìm kiếm template..." autocomplete="off" />
-        @if (currentCat.HasValue)
-        {
-            <input type="hidden" name="categoryId" value="@currentCat" />
-        }
-    </form>
+@section Styles {
+    <link rel="stylesheet" href="~/css/components/template-card.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/home.css" asp-append-version="true" />
+}
 
-    <div class="wx-layout">
-        <!-- Cột lọc bên trái -->
-        <aside class="wx-sidebar">
-            <div class="wx-sidebar-title">LOẠI</div>
-            <a asp-action="Index" asp-route-q="@q"
-               class="wx-pill @(currentCat == null ? "active" : "")">Tất cả</a>
-            @foreach (var c in categories)
-            {
-                <a asp-action="Index" asp-route-q="@q" asp-route-categoryId="@c.Id"
-                   class="wx-pill @(currentCat == c.Id ? "active" : "")">@c.Name</a>
-            }
-        </aside>
+@* ============ 1. HERO ============ *@
+@if (showLanding)
+{
+    <section class="wx-hero">
+        <div class="wx-container wx-hero-inner">
+            <span class="wx-eyebrow"><i class="bi bi-stars"></i> Marketplace template website</span>
 
-        <!-- Danh sách card -->
-        <section class="wx-content">
-            <p class="wx-count">@Model.Count kết quả</p>
+            <h1 class="wx-hero-title">
+                Website đẹp,<br />
+                <span>ra mắt trong một ngày.</span>
+            </h1>
 
-            @if (Model.Count == 0)
-            {
-                <p class="wx-empty">Không tìm thấy template phù hợp.</p>
-            }
+            <p class="wx-hero-sub">
+                Template HTML, Bootstrap và React được thiết kế sẵn: landing page, cửa hàng,
+                portfolio, blog, trang quản trị. Mua một lần, dùng mãi mãi.
+            </p>
 
-            <div class="wx-grid">
-                @foreach (var p in Model)
+            <form method="get" asp-action="Index" asp-fragment="products" class="wx-search wx-search-hero" role="search">
+                <i class="bi bi-search"></i>
+                <input type="search" name="q" value="@Model.Q" placeholder="Bạn đang tìm template gì?" autocomplete="off" aria-label="Tìm kiếm template" />
+                <button type="submit" class="wx-btn wx-btn-primary wx-btn-sm">Tìm kiếm</button>
+            </form>
+
+            <div class="wx-quick">
+                <span>Phổ biến:</span>
+                @foreach (var c in Model.Categories.Take(4))
                 {
-                    <article class="wx-card">
-                        <div class="wx-thumb">
-                            <span class="wx-tag"><i class="bi bi-tag"></i> @(p.Category?.Name ?? "Template")</span>
-                            <img src="@p.Image" alt="@p.Name" loading="lazy" />
-                        </div>
-                        <div class="wx-body">
-                            <h3 class="wx-title">@p.Name</h3>
-                            <p class="wx-desc">@p.Description</p>
-                            <div class="wx-meta">@p.Technology · Đã bán @p.Sold</div>
-                            <div class="wx-actions">
-                                <a href="@p.DemoUrl" target="_blank" class="wx-btn wx-btn-ghost">
-                                    <i class="bi bi-eye"></i> Xem demo
-                                </a>
-                                <a href="#" class="wx-btn wx-btn-primary">Mua @p.Price.ToString("N0") đ</a>
-                            </div>
-                        </div>
-                    </article>
+                    <a asp-action="Index" asp-route-categoryId="@c.Id" asp-fragment="products">@c.Name</a>
                 }
             </div>
+
+            <dl class="wx-stats">
+                <div><dt>@Model.TotalTemplates</dt><dd>Template</dd></div>
+                <div><dt>@Model.TotalSold.ToString("N0")+</dt><dd>Lượt mua</dd></div>
+                <div><dt>@Model.Categories.Count</dt><dd>Danh mục</dd></div>
+                <div><dt>24/7</dt><dd>Hỗ trợ</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    @* ============ 2. BÁN CHẠY ============ *@
+    @if (Model.Featured.Any())
+    {
+        <section class="wx-section">
+            <div class="wx-container">
+                <div class="wx-section-head">
+                    <div>
+                        <span class="wx-eyebrow">Nổi bật</span>
+                        <h2>Bán chạy nhất tuần này</h2>
+                    </div>
+                    <a href="#products" class="wx-link-more">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+                </div>
+
+                <div class="wx-grid wx-grid-featured">
+                    @foreach (var p in Model.Featured)
+                    {
+                        <partial name="_TemplateCard" model="p" view-data='new ViewDataDictionary(ViewData) { ["BestSeller"] = true }' />
+                    }
+                </div>
+            </div>
         </section>
+    }
+}
+
+@* ============ 3. DANH SÁCH TEMPLATE ============ *@
+<section class="wx-section" id="products">
+    <div class="wx-container">
+
+        @if (!showLanding)
+        {
+            <form method="get" asp-action="Index" asp-fragment="products" class="wx-search" role="search">
+                <i class="bi bi-search"></i>
+                <input type="search" name="q" value="@Model.Q" placeholder="Tìm kiếm template..." autocomplete="off" aria-label="Tìm kiếm template" />
+                @if (Model.CategoryId.HasValue)
+                {
+                    <input type="hidden" name="categoryId" value="@Model.CategoryId" />
+                }
+                <input type="hidden" name="sort" value="@Model.Sort" />
+                <span class="wx-search-hint">/</span>
+            </form>
+        }
+
+        <div class="wx-section-head">
+            <div>
+                <span class="wx-eyebrow">Thư viện</span>
+                <h2>@(Model.CurrentCategoryName ?? "Tất cả template")</h2>
+            </div>
+        </div>
+
+        <div class="wx-layout">
+
+            @* --- Cột lọc --- *@
+            <aside class="wx-sidebar" aria-label="Danh mục">
+                <div class="wx-sidebar-title">DANH MỤC</div>
+                <a asp-action="Index" asp-route-q="@Model.Q" asp-route-sort="@Model.Sort" asp-fragment="products"
+                   class="wx-pill @(Model.CategoryId == null ? "active" : "")">
+                    Tất cả <span>@Model.TotalTemplates</span>
+                </a>
+                @foreach (var c in Model.Categories)
+                {
+                    <a asp-action="Index" asp-route-q="@Model.Q" asp-route-categoryId="@c.Id" asp-route-sort="@Model.Sort" asp-fragment="products"
+                       class="wx-pill @(Model.CategoryId == c.Id ? "active" : "")">
+                        @c.Name <span>@c.Count</span>
+                    </a>
+                }
+
+                <div class="wx-sidebar-box">
+                    <i class="bi bi-headset"></i>
+                    <strong>Cần template riêng?</strong>
+                    <p>Đội ngũ WEBIX thiết kế theo yêu cầu.</p>
+                    <a asp-controller="Home" asp-action="Contact">Liên hệ <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </aside>
+
+            <div class="wx-content">
+
+                @* --- Thanh công cụ --- *@
+                <div class="wx-toolbar">
+                    <div class="wx-toolbar-left">
+                        <p class="wx-count"><strong>@Model.TotalResults</strong> template</p>
+
+                        @if (!string.IsNullOrWhiteSpace(Model.Q))
+                        {
+                            <a class="wx-chip" asp-action="Index" asp-route-categoryId="@Model.CategoryId" asp-route-sort="@Model.Sort" asp-fragment="products">
+                                “@Model.Q” <i class="bi bi-x"></i>
+                            </a>
+                        }
+                        @if (Model.CurrentCategoryName != null)
+                        {
+                            <a class="wx-chip" asp-action="Index" asp-route-q="@Model.Q" asp-route-sort="@Model.Sort" asp-fragment="products">
+                                @Model.CurrentCategoryName <i class="bi bi-x"></i>
+                            </a>
+                        }
+                    </div>
+
+                    <div class="wx-toolbar-right">
+                        <form method="get" asp-action="Index" asp-fragment="products" class="wx-sort">
+                            <input type="hidden" name="q" value="@Model.Q" />
+                            @if (Model.CategoryId.HasValue)
+                            {
+                                <input type="hidden" name="categoryId" value="@Model.CategoryId" />
+                            }
+                            <label for="sort" class="visually-hidden">Sắp xếp</label>
+                            <select id="sort" name="sort" class="form-select">
+                                @foreach (var opt in sortOptions)
+                                {
+                                    <option value="@opt.Key" selected="@(opt.Key == Model.Sort)">@opt.Value</option>
+                                }
+                            </select>
+                            <noscript><button type="submit" class="wx-btn wx-btn-ghost wx-btn-sm">Áp dụng</button></noscript>
+                        </form>
+
+                        <div class="wx-view-toggle" role="group" aria-label="Kiểu hiển thị">
+                            <button type="button" data-view="grid" class="active" aria-label="Dạng lưới"><i class="bi bi-grid-3x3-gap"></i></button>
+                            <button type="button" data-view="list" aria-label="Dạng danh sách"><i class="bi bi-list-ul"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                @* --- Lưới template --- *@
+                @if (!Model.Products.Any())
+                {
+                    <div class="wx-empty">
+                        <i class="bi bi-search"></i>
+                        <h3>Không tìm thấy template phù hợp</h3>
+                        <p>Thử từ khóa khác hoặc xem tất cả template.</p>
+                        <a asp-action="Index" asp-fragment="products" class="wx-btn wx-btn-ghost wx-btn-sm">Xóa bộ lọc</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="wx-grid" id="productGrid">
+                        @foreach (var p in Model.Products)
+                        {
+                            <partial name="_TemplateCard" model="p" view-data='new ViewDataDictionary(ViewData) { ["BestSeller"] = Model.BestSellerIds.Contains(p.Id) }' />
+                        }
+                    </div>
+                }
+
+                @* --- Phân trang --- *@
+                @if (Model.TotalPages > 1)
+                {
+                    <nav class="wx-pagination" aria-label="Phân trang">
+                        <a class="@(Model.Page == 1 ? "disabled" : "")" aria-label="Trang trước"
+                           asp-action="Index" asp-route-q="@Model.Q" asp-route-categoryId="@Model.CategoryId" asp-route-sort="@Model.Sort" asp-route-page="@(Model.Page - 1)" asp-fragment="products">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                        @for (int i = 1; i <= Model.TotalPages; i++)
+                        {
+                            <a class="@(i == Model.Page ? "active" : "")"
+                               asp-action="Index" asp-route-q="@Model.Q" asp-route-categoryId="@Model.CategoryId" asp-route-sort="@Model.Sort" asp-route-page="@i" asp-fragment="products">@i</a>
+                        }
+                        <a class="@(Model.Page == Model.TotalPages ? "disabled" : "")" aria-label="Trang sau"
+                           asp-action="Index" asp-route-q="@Model.Q" asp-route-categoryId="@Model.CategoryId" asp-route-sort="@Model.Sort" asp-route-page="@(Model.Page + 1)" asp-fragment="products">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </nav>
+                }
+            </div>
+        </div>
     </div>
-</div>
+</section>
+
+@* ============ 4. LÝ DO CHỌN WEBIX ============ *@
+@if (showLanding)
+{
+    <section class="wx-section" id="about">
+        <div class="wx-container">
+            <div class="wx-section-head">
+                <div>
+                    <span class="wx-eyebrow">Vì sao chọn WEBIX</span>
+                    <h2>Mọi thứ bạn cần để ra mắt nhanh</h2>
+                </div>
+            </div>
+
+            <div class="wx-features">
+                <div class="wx-feature">
+                    <i class="bi bi-phone"></i>
+                    <h3>Responsive 100%</h3>
+                    <p>Hiển thị chuẩn trên điện thoại, máy tính bảng và desktop.</p>
+                </div>
+                <div class="wx-feature">
+                    <i class="bi bi-code-square"></i>
+                    <h3>Code sạch, dễ sửa</h3>
+                    <p>Cấu trúc rõ ràng, có chú thích, dễ đổi màu và nội dung.</p>
+                </div>
+                <div class="wx-feature">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <h3>Cập nhật miễn phí</h3>
+                    <p>Nhận mọi bản cập nhật của template đã mua, không tốn thêm phí.</p>
+                </div>
+                <div class="wx-feature">
+                    <i class="bi bi-shield-check"></i>
+                    <h3>Hoàn tiền 7 ngày</h3>
+                    <p>Không hài lòng? Hoàn tiền trong 7 ngày, không cần lý do.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* ============ 5. KÊU GỌI HÀNH ĐỘNG ============ *@
+    <section class="wx-section">
+        <div class="wx-container">
+            <div class="wx-cta">
+                <div>
+                    <h2>Sẵn sàng xây website tiếp theo?</h2>
+                    <p>Tạo tài khoản miễn phí để lưu template yêu thích và theo dõi đơn hàng.</p>
+                </div>
+                <div class="wx-cta-actions">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a href="#products" class="wx-btn wx-btn-primary">Khám phá template</a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Register" class="wx-btn wx-btn-primary">Tạo tài khoản</a>
+                        <a href="#products" class="wx-btn wx-btn-ghost">Xem template</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@section Scripts {
+    <script src="~/js/components/template-card.js" asp-append-version="true"></script>
+    <script src="~/js/pages/home.js" asp-append-version="true"></script>
+}
