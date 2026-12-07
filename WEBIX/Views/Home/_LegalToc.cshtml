@@ -1,0 +1,15 @@
+@model ValueTuple<string, string>[]
+@* Model: (id của section, tiêu đề). Mục lục dính bên trái của trang Điều khoản / Chính sách bảo mật. js/pages/legal.js tô sáng mục đang đọc. *@
+<nav class="wx-legal-toc" aria-label="Mục lục">
+    <span class="wx-eyebrow">Mục lục</span>
+    <ol>
+        @foreach (var item in Model)
+        {
+            <li><a href="#@item.Item1" data-legal-link="@item.Item1">@item.Item2</a></li>
+        }
+    </ol>
+    <div class="wx-legal-switch">
+        <a asp-controller="Home" asp-action="Terms" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Terms" ? "active" : "")">Điều khoản dịch vụ</a>
+        <a asp-controller="Home" asp-action="Privacy" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Privacy" ? "active" : "")">Chính sách bảo mật</a>
+    </div>
+</nav>

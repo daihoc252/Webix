@@ -66,7 +66,7 @@
                     <tr data-search="@u.Fullname @u.Email" data-role="@u.Role">
                         <td>
                             <div class="wx-prod">
-                                <span class="wx-avatar">@((u.Fullname ?? u.Email).Substring(0, 1).ToUpper())</span>
+                                @Html.Avatar(u.Avatar, u.Fullname ?? u.Email)
                                 <span>
                                     <strong>@u.Fullname</strong>
                                     <small>@u.Email</small>

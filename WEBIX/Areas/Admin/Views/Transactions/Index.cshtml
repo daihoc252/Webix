@@ -1,0 +1,125 @@
+@model List<WEBIX.Models.PaymentTransaction>
+@{
+    ViewData["Title"] = "Giao dịch";
+    var vi = new System.Globalization.CultureInfo("vi-VN");
+    var today = DateTime.Today;
+    bool ready = ViewBag.WebhookReady;
+    bool canSimulate = ViewBag.CanSimulate;
+    var pending = (IEnumerable<dynamic>)ViewBag.PendingCodes;
+
+    string ResultName(string r) => r switch
+    {
+        PaymentTransaction.Matched => "Đã khớp đơn",
+        PaymentTransaction.Underpaid => "Chuyển thiếu",
+        PaymentTransaction.AlreadyPaid => "Đơn đã trả trước",
+        _ => "Không rõ đơn"
+    };
+    string ResultCss(string r) => r == PaymentTransaction.Matched ? "wx-order-completed"
+                                : r == PaymentTransaction.NoOrder ? "wx-order-cancelled" : "wx-order-pending";
+}
+
+<section class="wx-kpis" aria-label="Thống kê giao dịch">
+    <div class="wx-kpi">
+        <div class="wx-kpi-head">Tiền vào hôm nay <i class="bi bi-arrow-down-circle"></i></div>
+        <strong class="wx-kpi-value">@Model.Where(t => t.CreatedAt >= today).Sum(t => t.Amount).ToString("N0", vi) đ</strong>
+        <small>@Model.Count(t => t.CreatedAt >= today) giao dịch</small>
+    </div>
+    <div class="wx-kpi">
+        <div class="wx-kpi-head">Tự xác nhận <i class="bi bi-lightning-charge"></i></div>
+        <strong class="wx-kpi-value">@Model.Count(t => t.Result == PaymentTransaction.Matched)</strong>
+        <small>đơn khớp mã + đủ tiền</small>
+    </div>
+    <div class="wx-kpi">
+        <div class="wx-kpi-head">Cần xem lại <i class="bi bi-exclamation-triangle"></i></div>
+        <strong class="wx-kpi-value">@Model.Count(t => t.Result != PaymentTransaction.Matched)</strong>
+        <small>thiếu tiền / sai nội dung</small>
+    </div>
+    <div class="wx-kpi">
+        <div class="wx-kpi-head">Webhook ngân hàng <i class="bi bi-plug"></i></div>
+        <strong class="wx-kpi-value">@(ready ? "Đã bật" : "Chưa cấu hình")</strong>
+        <small>@(ready ? "SePay báo tiền vào tự động" : "thêm Payment__SePayApiKey vào .env")</small>
+    </div>
+</section>
+
+<div class="wx-tx-top@(canSimulate ? " has-sim" : "")">
+<section class="wx-panel">
+    <div class="wx-panel-head"><h2><i class="bi bi-bank"></i> Cách hệ thống tự nhận tiền</h2></div>
+    <ol class="wx-panel-body wx-tx-steps">
+        <li>Khách quét mã QR ở trang thanh toán (đã điền sẵn số tiền + nội dung là mã đơn).</li>
+        <li>SePay đọc biến động số dư tài khoản ngân hàng, gọi về <code>@ViewBag.WebhookUrl</code>.</li>
+        <li>Hệ thống tìm mã đơn trong nội dung, đủ tiền → đơn chuyển <strong>Hoàn tất</strong> (hoặc <strong>Đã thanh toán</strong> nếu template chưa có link tải) và gửi mail cho khách.</li>
+    </ol>
+</section>
+
+@if (canSimulate)
+{
+    <section class="wx-panel">
+        <div class="wx-panel-head"><h2><i class="bi bi-bug"></i> Giả lập tiền vào</h2></div>
+        <form asp-action="Simulate" method="post" class="wx-panel-body wx-simulate">
+            <input name="content" class="form-control" list="pendingCodes" placeholder="Nội dung chuyển khoản, ví dụ WX2612071234" required aria-label="Nội dung chuyển khoản" />
+            <datalist id="pendingCodes">
+                @foreach (var p in pending)
+                {
+                    <option value="@p.Code">@(((decimal)p.Total).ToString("N0", vi)) đ</option>
+                }
+            </datalist>
+            <input name="amount" type="number" min="1" step="1000" class="form-control" placeholder="Số tiền" required aria-label="Số tiền" />
+            <button type="submit" class="wx-btn wx-btn-primary"><i class="bi bi-send"></i> Gửi</button>
+            <small class="wx-simulate-hint">Thử luồng tự xác nhận mà không cần chuyển tiền thật. Chỉ hiện khi chạy Development.</small>
+        </form>
+    </section>
+}
+</div>
+
+<section class="wx-panel">
+    <div class="wx-toolbar-admin">
+        <div class="wx-table-search">
+            <i class="bi bi-search"></i>
+            <input type="search" class="form-control" placeholder="Tìm mã đơn, nội dung, mã GD..." data-table-search="#txTable" aria-label="Tìm giao dịch" />
+        </div>
+        <span class="wx-toolbar-count" data-table-count="#txTable" data-count-label="giao dịch"></span>
+    </div>
+    <div class="wx-table-wrap">
+        <table class="wx-table" id="txTable" data-filter-table>
+            <thead>
+                <tr>
+                    <th>Thời gian</th>
+                    <th>Nội dung</th>
+                    <th class="num">Số tiền</th>
+                    <th>Đơn hàng</th>
+                    <th>Kết quả</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model)
+                {
+                    <tr data-search="@t.Content @t.ProviderTxnId @t.Order?.Code @t.Gateway">
+                        <td>
+                            <div class="wx-cell-stack">
+                                <strong>@((t.TransactionAt ?? t.CreatedAt).ToString("dd/MM/yyyy HH:mm"))</strong>
+                                <small>@(t.Gateway ?? t.Provider) · @t.ProviderTxnId</small>
+                            </div>
+                        </td>
+                        <td class="wx-cell-clip" title="@t.Content">@t.Content</td>
+                        <td class="num"><strong>@t.Amount.ToString("N0", vi) đ</strong></td>
+                        <td>
+                            @if (t.Order != null)
+                            {
+                                <a asp-controller="Orders" asp-action="Details" asp-route-id="@t.OrderId" class="wx-order-code"><strong>@t.Order.Code</strong>
+                                    <small>@t.Order.Total.ToString("N0", vi) đ · @OrderStatus.DisplayName(t.Order.Status)</small></a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">—</span>
+                            }
+                        </td>
+                        <td><span class="wx-badge @ResultCss(t.Result)">@ResultName(t.Result)</span></td>
+                    </tr>
+                }
+                <tr class="wx-table-empty-row" @(Model.Any() ? "hidden" : "")>
+                    <td colspan="5" class="wx-table-empty">Chưa có giao dịch nào được ngân hàng báo về.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

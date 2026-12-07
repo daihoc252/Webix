@@ -1,0 +1,286 @@
+/* ============================================
+   WEBIX — PAGES/ABOUT.CSS
+   Riêng trang Giới thiệu (Views/Home/About.cshtml).
+   Phần dùng chung (.wx-page-head, .wx-section, .wx-features, .wx-cta)
+   nằm ở css/components/sections.css.
+============================================ */
+
+
+/* 01. SỐ LIỆU */
+
+.wx-about-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: min(720px, 100%);
+    margin: 48px 0 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: rgba(24,24,24,.6);
+}
+
+    .wx-about-stats div {
+        padding: 20px 18px;
+    }
+
+        .wx-about-stats div + div {
+            border-left: 1px solid var(--border);
+        }
+
+    .wx-about-stats dt {
+        color: var(--white);
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -.03em;
+    }
+
+    .wx-about-stats dd {
+        margin: 2px 0 0;
+        color: var(--subtle);
+        font-size: 11px;
+    }
+
+
+/* 02. CÂU CHUYỆN */
+
+.wx-about-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+}
+
+    .wx-about-story h2 {
+        margin-top: 12px;
+        font-size: clamp(22px, 3vw, 32px);
+        line-height: 1.25;
+        letter-spacing: -.02em;
+    }
+
+.wx-about-story-text p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.wx-about-checks {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+}
+
+    .wx-about-checks li {
+        display: flex;
+        gap: 12px;
+        color: var(--white);
+        font-size: 14px;
+    }
+
+    .wx-about-checks i {
+        color: var(--success);
+    }
+
+
+/* 03. QUY TRÌNH 4 BƯỚC */
+
+.wx-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    counter-reset: none;
+}
+
+    .wx-steps li {
+        position: relative;
+        padding: 26px 24px;
+        border-top: 1px solid var(--border-hover);
+    }
+
+    .wx-steps span {
+        display: block;
+        margin-bottom: 18px;
+        color: var(--subtle);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .wx-steps h3 {
+        margin-bottom: 8px;
+        font-size: 16px;
+    }
+
+    .wx-steps p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    /* Bước đầu tiên nổi bật hơn */
+    .wx-steps li:first-child {
+        border-top-color: var(--white);
+    }
+
+        .wx-steps li:first-child span {
+            color: var(--white);
+        }
+
+
+/* 04. ĐỘI NGŨ */
+
+.wx-team {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.wx-team-card {
+    padding: 28px 24px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--transition), transform var(--transition);
+}
+
+    .wx-team-card:hover {
+        border-color: var(--border-hover);
+        transform: translateY(-3px);
+    }
+
+    .wx-team-card i {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--black);
+        font-size: 19px;
+    }
+
+    .wx-team-card h3 {
+        margin: 20px 0 8px;
+        font-size: 15px;
+    }
+
+    .wx-team-card p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+
+/* 05. CÂU HỎI THƯỜNG GẶP */
+
+.wx-faq-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 64px;
+    align-items: start;
+}
+
+.wx-faq-title {
+    margin: 12px 0 14px;
+    font-size: clamp(22px, 3vw, 32px);
+}
+
+.wx-faq-sub {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+    .wx-faq-sub a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--white);
+    }
+
+.wx-faq {
+    border-top: 1px solid var(--border);
+}
+
+    .wx-faq details {
+        border-bottom: 1px solid var(--border);
+    }
+
+    .wx-faq summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 22px 0;
+        color: var(--white);
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+        .wx-faq summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* Dấu + xoay thành × khi mở */
+        .wx-faq summary::after {
+            content: "+";
+            flex-shrink: 0;
+            color: var(--muted);
+            font-size: 22px;
+            font-weight: 300;
+            line-height: 1;
+            transition: transform var(--transition);
+        }
+
+    .wx-faq details[open] summary::after {
+        transform: rotate(45deg);
+    }
+
+    .wx-faq p {
+        max-width: 620px;
+        margin: 0;
+        padding: 0 0 22px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+
+/* 06. RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .wx-steps,
+    .wx-team {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .wx-about-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+        .wx-about-stats div:nth-child(3) {
+            border-left: 0;
+        }
+
+        .wx-about-stats div:nth-child(n+3) {
+            border-top: 1px solid var(--border);
+        }
+
+    .wx-about-story,
+    .wx-faq-wrap {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .wx-steps,
+    .wx-team {
+        grid-template-columns: 1fr;
+    }
+}

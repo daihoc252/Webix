@@ -1,0 +1,38 @@
+@model WEBIX.ViewModel.Admin.CategoryRow
+@{
+    ViewData["Title"] = "Xóa: " + Model.Name;
+    ViewData["Section"] = "Danh mục";
+}
+
+<div class="wx-danger-note" role="alert">
+    <i class="bi bi-exclamation-triangle"></i>
+    <div>
+        <strong>Xóa danh mục "@Model.Name"?</strong><br />
+        @if (Model.Products > 0)
+        {
+            <text>@Model.Products template đang thuộc danh mục này sẽ <strong>không bị xóa</strong>, chỉ chuyển về "Chưa phân loại".</text>
+        }
+        else
+        {
+            <text>Danh mục này chưa có template nào.</text>
+        }
+    </div>
+</div>
+
+<section class="wx-panel wx-panel-narrow">
+    <div class="wx-panel-body">
+        <dl class="wx-detail-list">
+            <dt>Tên danh mục</dt>
+            <dd>@Model.Name</dd>
+            <dt>Số template</dt>
+            <dd>@Model.Products</dd>
+            <dt>Lượt bán</dt>
+            <dd>@Model.Sold</dd>
+        </dl>
+    </div>
+</section>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="wx-form-actions">
+    <button type="submit" class="wx-btn wx-btn-danger"><i class="bi bi-trash"></i> Xóa danh mục</button>
+    <a asp-action="Index" class="wx-btn wx-btn-ghost">Hủy</a>
+</form>

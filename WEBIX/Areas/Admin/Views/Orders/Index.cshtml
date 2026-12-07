@@ -1,0 +1,96 @@
+@model List<WEBIX.Models.Order>
+@{
+    ViewData["Title"] = "Đơn hàng";
+    var vi = new System.Globalization.CultureInfo("vi-VN");
+    var now = DateTime.Now;
+    var counted = Model.Where(o => OrderStatus.IsCounted(o.Status)).ToList();
+    decimal monthRevenue = counted.Where(o => o.CreatedAt.Year == now.Year && o.CreatedAt.Month == now.Month).Sum(o => o.Total);
+}
+
+@* ============ THẺ THỐNG KÊ ============ *@
+<section class="wx-kpis" aria-label="Thống kê đơn hàng">
+    <div class="wx-kpi">
+        <div class="wx-kpi-head">Chờ thanh toán <i class="bi bi-hourglass-split"></i></div>
+        <strong class="wx-kpi-value">@Model.Count(o => o.Status == OrderStatus.Pending)</strong>
+        <small>cần xác nhận khi khách chuyển tiền</small>
+    </div>
+    <div class="wx-kpi">
+        <div class="wx-kpi-head">Chờ gửi file <i class="bi bi-send"></i></div>
+        <strong class="wx-kpi-value">@Model.Count(o => o.Status == OrderStatus.Paid)</strong>
+        <small>đã thanh toán, chưa gửi link tải</small>
+    </div>
+    <div class="wx-kpi">
+        <div class="wx-kpi-head">Doanh thu tháng @now.Month <i class="bi bi-calendar3"></i></div>
+        <strong class="wx-kpi-value">@monthRevenue.ToString("N0", vi) đ</strong>
+        <small>đơn đã thanh toán + hoàn tất</small>
+    </div>
+    <div class="wx-kpi">
+        <div class="wx-kpi-head">Tổng doanh thu <i class="bi bi-cash-stack"></i></div>
+        <strong class="wx-kpi-value">@counted.Sum(o => o.Total).ToString("N0", vi) đ</strong>
+        <small>@counted.Count / @Model.Count đơn</small>
+    </div>
+</section>
+
+<section class="wx-panel">
+    <div class="wx-toolbar-admin">
+        <div class="wx-table-search">
+            <i class="bi bi-search"></i>
+            <input type="search" class="form-control" placeholder="Tìm mã đơn, tên, email..." data-table-search="#orderTable" aria-label="Tìm đơn hàng" />
+        </div>
+        <select class="form-select" data-table-filter="#orderTable" data-filter-key="status" aria-label="Lọc theo trạng thái">
+            <option value="">Tất cả trạng thái</option>
+            @foreach (var s in OrderStatus.All)
+            {
+                <option value="@s">@OrderStatus.DisplayName(s) (@Model.Count(o => o.Status == s))</option>
+            }
+        </select>
+        <span class="wx-toolbar-count" data-table-count="#orderTable" data-count-label="đơn"></span>
+    </div>
+
+    <div class="wx-table-wrap">
+        <table class="wx-table" id="orderTable" data-filter-table>
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Template</th>
+                    <th class="num">Tổng tiền</th>
+                    <th>Thanh toán</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var o in Model)
+                {
+                    <tr data-search="@o.Code @o.CustomerName @o.CustomerEmail" data-status="@o.Status">
+                        <td>
+                            <a asp-action="Details" asp-route-id="@o.Id" class="wx-order-code">
+                                <strong>@o.Code</strong>
+                                <small>@o.CreatedAt.ToString("dd/MM/yyyy HH:mm")</small>
+                            </a>
+                        </td>
+                        <td>
+                            <div class="wx-cell-stack">
+                                <strong>@o.CustomerName</strong>
+                                <small>@o.CustomerEmail</small>
+                            </div>
+                        </td>
+                        <td class="wx-cell-clip">@string.Join(", ", o.OrderDetails.Select(d => d.ProductName))</td>
+                        <td class="num"><strong>@o.Total.ToString("N0", vi) đ</strong></td>
+                        <td>@OrderStatus.PaymentName(o.PaymentMethod)</td>
+                        <td><span class="wx-badge @OrderStatus.CssClass(o.Status)">@OrderStatus.DisplayName(o.Status)</span></td>
+                        <td>
+                            <div class="wx-row-actions">
+                                <a asp-action="Details" asp-route-id="@o.Id" title="Xử lý đơn" aria-label="Xử lý đơn @o.Code"><i class="bi bi-arrow-right-circle"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                <tr class="wx-table-empty-row" @(Model.Any() ? "hidden" : "")>
+                    <td colspan="7" class="wx-table-empty">Chưa có đơn hàng nào.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

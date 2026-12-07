@@ -1,0 +1,87 @@
+@model WEBIX.ViewModel.Admin.CategoryFormViewModel
+@{
+    ViewData["Title"] = "Danh mục";
+    var rows = ViewBag.Rows as List<WEBIX.ViewModel.Admin.CategoryRow> ?? new();
+    bool canManage = User.CanManageCategories();
+    int maxSold = rows.Any() ? Math.Max(1, rows.Max(r => r.Sold)) : 1;
+}
+
+<div class="@(canManage ? "wx-form-grid" : "")">
+
+    @* ============ DANH SÁCH ============ *@
+    <section class="wx-panel">
+        <div class="wx-toolbar-admin">
+            <div class="wx-table-search">
+                <i class="bi bi-search"></i>
+                <input type="search" class="form-control" placeholder="Tìm danh mục..." data-table-search="#categoryTable" aria-label="Tìm danh mục" />
+            </div>
+            <span class="wx-toolbar-count" data-table-count="#categoryTable" data-count-label="danh mục"></span>
+        </div>
+
+        <div class="wx-table-wrap">
+            <table class="wx-table" id="categoryTable" data-filter-table>
+                <thead>
+                    <tr>
+                        <th>Tên danh mục</th>
+                        <th class="num">Template</th>
+                        <th>Lượt bán</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in rows)
+                    {
+                        <tr data-search="@c.Name">
+                            <td><strong>@c.Name</strong></td>
+                            <td class="num">
+                                <a asp-controller="Products" asp-action="Index" asp-route-category="@c.Name" class="wx-link-count">@c.Products</a>
+                            </td>
+                            <td>
+                                <div class="wx-inline-bar">
+                                    <span style="width:@(c.Sold * 100 / maxSold)%"></span>
+                                    <em>@c.Sold</em>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="wx-row-actions">
+                                    <a asp-controller="Products" asp-action="Index" asp-route-category="@c.Name" title="Xem template" aria-label="Xem template của @c.Name"><i class="bi bi-box-seam"></i></a>
+                                    @if (canManage)
+                                    {
+                                        <a asp-action="Edit" asp-route-id="@c.Id" title="Đổi tên" aria-label="Đổi tên @c.Name"><i class="bi bi-pencil"></i></a>
+                                        <a asp-action="Delete" asp-route-id="@c.Id" title="Xóa" aria-label="Xóa @c.Name" class="danger"><i class="bi bi-trash"></i></a>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    <tr class="wx-table-empty-row" @(rows.Any() ? "hidden" : "")>
+                        <td colspan="4" class="wx-table-empty">Chưa có danh mục nào.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    @* ============ THÊM NHANH (Admin gốc, Quản lý) ============ *@
+    @if (canManage)
+    {
+        <section class="wx-panel">
+            <div class="wx-panel-head"><h2>Thêm danh mục</h2></div>
+            <div class="wx-panel-body">
+                <form asp-action="Create" method="post">
+                    <label asp-for="Name" class="form-label">Tên danh mục *</label>
+                    <input asp-for="Name" class="form-control" placeholder="VD: Nhà hàng" />
+                    <span asp-validation-for="Name" class="text-danger d-block mt-2 small"></span>
+                    <button type="submit" class="wx-btn wx-btn-primary w-100 mt-3">
+                        <i class="bi bi-plus-lg"></i> Thêm danh mục
+                    </button>
+                </form>
+                <small class="wx-hint mt-3">Danh mục hiện ở bộ lọc trang chủ và trong form thêm template.</small>
+            </div>
+        </section>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

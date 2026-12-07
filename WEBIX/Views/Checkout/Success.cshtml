@@ -1,0 +1,95 @@
+@model WEBIX.ViewModel.CustomerOrderViewModel
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+    var o = Model.Order;
+    var vi = new System.Globalization.CultureInfo("vi-VN");
+    bool paid = OrderStatus.IsCounted(o.Status);
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/components/sections.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/cart.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/checkout.css" asp-append-version="true" />
+}
+
+<section class="wx-page-head wx-shop-head wx-success-head">
+    <div class="wx-container">
+        <ol class="wx-steps" aria-label="Các bước mua hàng">
+            <li class="done"><span><i class="bi bi-check"></i></span> Giỏ hàng</li>
+            <li class="done"><span><i class="bi bi-check"></i></span> Thanh toán</li>
+            <li class="active"><span>3</span> Nhận template</li>
+        </ol>
+        <div class="wx-success-icon"><i class="bi bi-check-lg"></i></div>
+        <h1>Đặt hàng thành công</h1>
+        @if (paid)
+        {
+            <p>Mã đơn <strong>@o.Code</strong>. Đã nhận thanh toán, cảm ơn bạn!</p>
+        }
+        else if (o.Status == OrderStatus.Pending)
+        {
+            <p>Mã đơn <strong>@o.Code</strong>. Chuyển khoản theo hướng dẫn bên dưới để nhận template.</p>
+        }
+        else
+        {
+            <p>Mã đơn <strong>@o.Code</strong> — @OrderStatus.DisplayName(o.Status).ToLower().</p>
+        }
+    </div>
+</section>
+
+<section class="wx-section wx-shop-section">
+    <div class="wx-container wx-shop">
+
+        <div class="wx-checkout-main">
+            @if (o.Status == OrderStatus.Pending)
+            {
+                <partial name="_PaymentInstructions" model="Model" />
+            }
+            else if (paid)
+            {
+                @* Ngân hàng báo tiền vào → trang tự tải lại (js/pages/order.js) và hiện khung này *@
+                <section class="wx-shop-panel wx-paid-panel">
+                    <h2><i class="bi bi-patch-check"></i> Đã nhận thanh toán</h2>
+                    @if (o.Status == OrderStatus.Completed)
+                    {
+                        <p>Hệ thống đã xác nhận tiền vào. Link tải template có trong trang đơn hàng và đã được gửi tới <strong>@o.CustomerEmail</strong>.</p>
+                    }
+                    else
+                    {
+                        <p>Hệ thống đã xác nhận tiền vào. Nhân viên đang chuẩn bị file, link tải sẽ được gửi tới <strong>@o.CustomerEmail</strong> sớm nhất.</p>
+                    }
+                </section>
+            }
+
+            <div class="wx-success-actions">
+                <a asp-controller="Order" asp-action="Detail" asp-route-id="@o.Code" class="wx-btn wx-btn-primary">
+                    <i class="bi bi-receipt"></i> Xem đơn hàng
+                </a>
+                <a asp-controller="Home" asp-action="Index" class="wx-btn wx-btn-ghost">
+                    Tiếp tục mua sắm
+                </a>
+            </div>
+        </div>
+
+        <aside class="wx-summary" aria-label="Đơn hàng @o.Code">
+            <h2>Đơn @o.Code</h2>
+            <ul class="wx-summary-items">
+                @foreach (var d in o.OrderDetails)
+                {
+                    <li>
+                        <span>@d.ProductName <small>Giấy phép @License.DisplayName(d.License).ToLower()</small></span>
+                        <b>@d.Price.ToString("N0", vi) đ</b>
+                    </li>
+                }
+            </ul>
+            <dl>
+                <div><dt>Thanh toán</dt><dd>@OrderStatus.PaymentName(o.PaymentMethod)</dd></div>
+                <div><dt>Gửi file tới</dt><dd>@o.CustomerEmail</dd></div>
+                <div class="total"><dt>Tổng cộng</dt><dd>@o.Total.ToString("N0", vi) đ</dd></div>
+            </dl>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/pages/order.js" asp-append-version="true"></script>
+}

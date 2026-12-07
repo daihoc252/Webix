@@ -1,0 +1,218 @@
+/* ============================================
+   WEBIX — COMPONENTS/SECTIONS.CSS
+   Khối nội dung dùng chung cho nhiều trang (Trang chủ, Giới thiệu, Liên hệ...):
+   - .wx-eyebrow        : chữ nhỏ in hoa phía trên tiêu đề
+   - .wx-page-head      : phần đầu trang con (tiêu đề + mô tả)
+   - .wx-section        : một khối nội dung, .wx-section-head là tiêu đề khối
+   - .wx-features       : lưới 4 ô tính năng có icon
+   - .wx-cta            : khối kêu gọi hành động cuối trang
+============================================ */
+
+
+/* 01. EYEBROW */
+
+.wx-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+
+/* 02. ĐẦU TRANG CON */
+
+.wx-page-head {
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--border);
+    background:
+        radial-gradient(ellipse 60% 60% at 50% 0%, rgba(255,255,255,.05), transparent 70%),
+        var(--bg);
+}
+
+    .wx-page-head h1 {
+        max-width: 760px;
+        margin: 14px 0 16px;
+        font-size: clamp(32px, 5vw, 56px);
+        font-weight: 700;
+        letter-spacing: -.04em;
+        line-height: 1.08;
+    }
+
+        .wx-page-head h1 span {
+            color: var(--subtle);
+        }
+
+    .wx-page-head p {
+        max-width: 560px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+
+/* 03. SECTION */
+
+.wx-section {
+    padding: 72px 0 0;
+}
+
+.wx-section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+    .wx-section-head h2 {
+        margin-top: 8px;
+        font-size: clamp(22px, 3vw, 30px);
+    }
+
+.wx-link-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+    .wx-link-more:hover {
+        color: var(--white);
+    }
+
+        .wx-link-more:hover i {
+            transform: translateX(3px);
+        }
+
+    .wx-link-more i {
+        transition: transform var(--transition);
+    }
+
+
+/* 04. FEATURES */
+
+.wx-features {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.wx-feature {
+    padding: 30px 26px;
+    background: var(--panel);
+}
+
+    .wx-feature + .wx-feature {
+        border-left: 1px solid var(--border);
+    }
+
+    .wx-feature i {
+        font-size: 22px;
+        color: var(--white);
+    }
+
+    .wx-feature h3 {
+        margin: 18px 0 8px;
+        font-size: 15px;
+    }
+
+    .wx-feature p {
+        font-size: 12px;
+        line-height: 1.75;
+        margin: 0;
+    }
+
+
+/* 05. CTA */
+
+.wx-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 48px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background:
+        radial-gradient(ellipse 50% 120% at 100% 0%, rgba(255,255,255,.07), transparent 70%),
+        var(--panel);
+}
+
+    .wx-cta h2 {
+        font-size: clamp(22px, 3vw, 30px);
+        margin-bottom: 8px;
+    }
+
+    .wx-cta p {
+        margin: 0;
+        font-size: 13px;
+    }
+
+.wx-cta-actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+    .wx-cta-actions .wx-btn {
+        flex: none;
+        padding: 0 22px;
+    }
+
+
+/* 06. RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .wx-features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+        .wx-feature:nth-child(3) {
+            border-left: 0;
+        }
+
+        .wx-feature:nth-child(n+3) {
+            border-top: 1px solid var(--border);
+        }
+}
+
+@media (max-width: 760px) {
+    .wx-page-head {
+        padding: 48px 0 40px;
+    }
+
+    .wx-section {
+        padding-top: 52px;
+    }
+
+    .wx-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 32px 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .wx-features {
+        grid-template-columns: 1fr;
+    }
+
+        .wx-feature + .wx-feature {
+            border-left: 0;
+            border-top: 1px solid var(--border);
+        }
+
+    .wx-cta-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+}

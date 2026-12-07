@@ -1,0 +1,777 @@
+/* ============================================
+   WEBIX — COMPONENTS/CHAT-WIDGET.CSS
+   Ô chat góc màn hình (Views/Shared/_ChatWidget.cshtml).
+   Cùng tone đen trắng với website (biến màu ở css/site.css).
+
+   01. Biến màu + nút tròn
+   02. Khung chat + header (tab, avatar, câu chào)
+   03. Tin nhắn
+   04. Trợ lý: nút gợi ý, thẻ template
+   05. Ô nhập, emoji, ảnh
+   06. Responsive
+============================================ */
+
+
+/* 01. BIẾN MÀU + NÚT TRÒN */
+
+.wx-chat {
+    --chat-accent: var(--white);
+    --chat-accent-dark: #e5e5e5;
+    --chat-bg: var(--panel);
+    --chat-soft: var(--panel-hover);
+    --chat-line: var(--border);
+    --chat-text: var(--text);
+    --chat-muted: var(--subtle);
+    --chat-on-accent: var(--black);   /* chữ trên nền màu nhấn */
+    --chat-head: var(--bg);
+    --chat-radius: 18px;
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1050;
+    font-family: var(--font);
+}
+
+.wx-chat-toggle {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    border: 0;
+    border-radius: 50%;
+    background: var(--chat-accent);
+    color: var(--chat-on-accent);
+    font-size: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .55);
+    transition: transform .2s, background .2s;
+}
+
+    .wx-chat-toggle:hover {
+        transform: scale(1.06);
+        background: var(--chat-accent-dark);
+    }
+
+    .wx-chat-toggle i {
+        grid-area: 1 / 1;
+        transition: opacity .2s, transform .2s;
+    }
+
+.wx-chat-icon-close {
+    opacity: 0;
+    transform: rotate(-90deg);
+    font-size: 19px;
+}
+
+.wx-chat.is-open .wx-chat-icon-open {
+    opacity: 0;
+    transform: rotate(90deg);
+}
+
+.wx-chat.is-open .wx-chat-icon-close {
+    opacity: 1;
+    transform: none;
+}
+
+.wx-chat-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border: 2px solid var(--bg);
+    border-radius: 999px;
+    background: var(--danger);
+    color: var(--black);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+
+    .wx-chat-badge[hidden] {
+        display: none;
+    }
+
+
+/* 02. KHUNG CHAT + HEADER */
+
+.wx-chat-panel {
+    position: absolute;
+    right: 0;
+    bottom: 74px;
+    width: 380px;
+    height: min(620px, calc(100vh - 120px));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--chat-line);
+    border-radius: 20px;
+    background: var(--chat-bg);
+    color: var(--chat-text);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+    transform-origin: bottom right;
+    animation: wx-chat-pop .22s ease-out;
+    transition: width .25s, height .25s;
+}
+
+    .wx-chat-panel[hidden] {
+        display: none;
+    }
+
+/* Phóng to */
+.wx-chat.is-expanded .wx-chat-panel {
+    width: min(560px, calc(100vw - 48px));
+    height: calc(100vh - 120px);
+}
+
+@keyframes wx-chat-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.96);
+    }
+}
+
+.wx-chat-head {
+    position: relative;
+    flex: none;
+    padding: 14px 16px 16px;
+    border-bottom: 1px solid var(--chat-line);
+    background: var(--chat-head);
+    color: var(--text);
+    text-align: center;
+}
+
+.wx-chat-icon-btn {
+    position: absolute;
+    top: 10px;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--muted);
+    font-size: 14px;
+    opacity: .85;
+}
+
+    .wx-chat-icon-btn:hover {
+        background: var(--panel-hover);
+        opacity: 1;
+    }
+
+.wx-chat-expand {
+    left: 10px;
+}
+
+.wx-chat-close {
+    right: 10px;
+    font-size: 16px;
+}
+
+/* Tab Trợ lý / Admin */
+.wx-chat-tabs {
+    display: inline-flex;
+    gap: 6px;
+}
+
+    .wx-chat-tabs button {
+        position: relative;
+        padding: 5px 14px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--panel);
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        transition: background .15s, color .15s;
+    }
+
+        .wx-chat-tabs button:hover {
+            background: var(--panel-hover);
+        }
+
+        .wx-chat-tabs button[aria-selected="true"] {
+            background: var(--white);
+            color: var(--black);
+        }
+
+.wx-chat-tab-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--chat-head);
+    border-radius: 50%;
+    background: var(--danger);
+}
+
+    .wx-chat-tab-badge[hidden] {
+        display: none;
+    }
+
+/* Hàng avatar */
+.wx-chat-team {
+    display: flex;
+    justify-content: center;
+    margin: 12px 0 10px;
+}
+
+.wx-chat-face {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border: 3px solid var(--chat-head);
+    border-radius: 50%;
+    background: var(--panel-hover);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.wx-chat-team .wx-chat-face + .wx-chat-face {
+    margin-left: -8px;
+}
+
+/* Logo WEBIX: nền đen chữ trắng như thương hiệu */
+.wx-chat-face-logo {
+    background: var(--white);
+    color: var(--black);
+    font-size: 18px;
+}
+
+/* Nhân viên đang trực: màu nền theo tên + chấm xanh */
+.wx-chat-face-staff {
+    color: var(--black);
+}
+
+    .wx-chat-face img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .wx-chat-face-staff::after {
+        content: "";
+        position: absolute;
+        right: -2px;
+        bottom: -2px;
+        width: 12px;
+        height: 12px;
+        border: 2px solid var(--chat-head);
+        border-radius: 50%;
+        background: var(--success);
+    }
+
+.wx-chat-face-more {
+    background: var(--panel-hover);
+    color: var(--text);
+    font-size: 12px;
+}
+
+.wx-chat-tagline {
+    margin: 0;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+/* 03. TIN NHẮN */
+
+.wx-chat-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 14px 8px;
+    background: var(--chat-bg);
+    scrollbar-width: thin;
+}
+
+    .wx-chat-body[hidden] {
+        display: none;
+    }
+
+.wx-chat-messages {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.wx-chat-msg {
+    max-width: 86%;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+/* Tin của bên hỗ trợ: bên trái, có avatar nhỏ */
+.wx-chat-msg.from-staff {
+    align-self: flex-start;
+}
+
+.wx-chat-face-sm {
+    width: 30px;
+    height: 30px;
+    border-width: 2px;
+    font-size: 12px;
+}
+
+    .wx-chat-face-sm.wx-chat-face-logo {
+        font-size: 13px;
+    }
+
+    .wx-chat-face-sm.wx-chat-face-staff::after {
+        display: none;
+    }
+
+/* Ẩn avatar khi tin trước cũng của cùng người (gọn như Messenger) */
+.wx-chat-msg.is-cont .wx-chat-face-sm {
+    visibility: hidden;
+}
+
+.wx-chat-bubble {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+    .wx-chat-bubble .who {
+        margin: 0 12px 2px;
+        color: var(--chat-muted);
+        font-size: 11px;
+    }
+
+    .wx-chat-bubble p {
+        margin: 0;
+        padding: 9px 14px;
+        border-radius: var(--chat-radius);
+        background: var(--chat-soft);
+        color: var(--chat-text);
+        font-size: 14px;
+        line-height: 1.45;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+        .wx-chat-bubble p a {
+            color: var(--chat-accent);
+            font-weight: 600;
+        }
+
+    .wx-chat-bubble time {
+        margin: 2px 12px 0;
+        color: var(--chat-muted);
+        font-size: 10px;
+    }
+
+/* Tin của mình: bên phải, nền màu nhấn */
+.wx-chat-msg.from-me {
+    align-self: flex-end;
+}
+
+    .wx-chat-msg.from-me .wx-chat-bubble {
+        align-items: flex-end;
+    }
+
+        .wx-chat-msg.from-me .wx-chat-bubble p {
+            background: var(--chat-accent);
+            color: var(--chat-on-accent);
+        }
+
+/* Ảnh trong tin nhắn */
+.wx-chat-img {
+    display: block;
+    max-width: 220px;
+    margin-bottom: 4px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--chat-line);
+}
+
+    .wx-chat-img img {
+        display: block;
+        width: 100%;
+        max-height: 260px;
+        object-fit: cover;
+    }
+
+/* Tin chỉ có emoji: chữ to, không nền */
+.wx-chat-bubble p.is-emoji {
+    padding: 0 4px;
+    background: none !important;
+    font-size: 34px;
+    line-height: 1.2;
+}
+
+.wx-chat-note {
+    align-self: center;
+    margin: 6px 0;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--chat-soft);
+    color: var(--chat-muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* "Đang gõ" */
+.wx-chat-typing {
+    display: inline-flex;
+    gap: 4px;
+    margin: 8px 0 0 38px;
+    padding: 12px 14px;
+    border-radius: var(--chat-radius);
+    background: var(--chat-soft);
+}
+
+    .wx-chat-typing[hidden] {
+        display: none;
+    }
+
+    .wx-chat-typing span {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--subtle);
+        animation: wx-chat-dot 1.2s infinite;
+    }
+
+        .wx-chat-typing span:nth-child(2) {
+            animation-delay: .15s;
+        }
+
+        .wx-chat-typing span:nth-child(3) {
+            animation-delay: .3s;
+        }
+
+@keyframes wx-chat-dot {
+    0%, 60%, 100% {
+        transform: none;
+        opacity: .5;
+    }
+
+    30% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+
+/* 04. TRỢ LÝ: NÚT GỢI Ý, THẺ TEMPLATE */
+
+.wx-chat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0 4px 38px;
+}
+
+    .wx-chat-chips button {
+        padding: 6px 12px;
+        border: 1px solid var(--border-hover);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 600;
+        transition: background .15s, color .15s;
+    }
+
+        .wx-chat-chips button:hover {
+            background: var(--chat-accent);
+            color: var(--black);
+        }
+
+.wx-chat-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 2px 0 4px 38px;
+}
+
+.wx-chat-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border: 1px solid var(--chat-line);
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--chat-text);
+    text-decoration: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+    .wx-chat-card:hover {
+        border-color: var(--chat-accent);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
+        color: var(--chat-text);
+    }
+
+    .wx-chat-card img,
+    .wx-chat-card .ph {
+        width: 56px;
+        height: 42px;
+        flex: none;
+        border-radius: 8px;
+        object-fit: cover;
+        background: var(--chat-soft);
+    }
+
+    .wx-chat-card .ph {
+        display: grid;
+        place-items: center;
+        color: var(--chat-muted);
+    }
+
+    .wx-chat-card div {
+        min-width: 0;
+    }
+
+    .wx-chat-card strong {
+        display: block;
+        overflow: hidden;
+        font-size: 13px;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .wx-chat-card span {
+        color: var(--chat-accent);
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+
+/* 05. Ô NHẬP, EMOJI, ẢNH */
+
+.wx-chat-intro {
+    flex: none;
+    display: grid;
+    gap: 6px;
+    padding: 10px 14px 0;
+    border-top: 1px solid var(--chat-line);
+}
+
+    .wx-chat-intro[hidden] {
+        display: none;
+    }
+
+    .wx-chat-intro input {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid var(--chat-line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--chat-text);
+        font-size: 13px;
+    }
+
+        .wx-chat-intro input:focus {
+            outline: none;
+            border-color: var(--chat-accent);
+        }
+
+.wx-chat-error {
+    flex: none;
+    margin: 6px 14px 0;
+    color: var(--danger);
+    font-size: 12px;
+}
+
+    .wx-chat-error[hidden] {
+        display: none;
+    }
+
+.wx-chat-compose {
+    position: relative;
+    flex: none;
+    margin: 10px 12px 12px;
+    padding: 10px 12px 6px;
+    border: 1px solid var(--chat-line);
+    border-radius: 16px;
+    background: var(--bg);
+    transition: border-color .15s, box-shadow .15s;
+}
+
+    .wx-chat-compose:focus-within {
+        border-color: var(--chat-accent);
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, .06);
+    }
+
+    .wx-chat-compose textarea {
+        width: 100%;
+        max-height: 120px;
+        padding: 2px;
+        border: 0;
+        background: none;
+        color: var(--chat-text);
+        font-size: 14px;
+        line-height: 1.45;
+        resize: none;
+    }
+
+        .wx-chat-compose textarea:focus {
+            outline: none;
+        }
+
+        .wx-chat-compose textarea::placeholder {
+            color: var(--subtle);
+        }
+
+.wx-chat-tools {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-top: 4px;
+}
+
+.wx-chat-tool,
+.wx-chat-send {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--muted);
+    font-size: 17px;
+    transition: background .15s, color .15s;
+}
+
+    .wx-chat-tool:hover,
+    .wx-chat-tool[aria-expanded="true"] {
+        background: var(--chat-soft);
+        color: var(--chat-accent);
+    }
+
+    .wx-chat-tool:disabled {
+        opacity: .35;
+        background: none;
+        color: var(--muted);
+        cursor: not-allowed;
+    }
+
+.wx-chat-send {
+    margin-left: auto;
+    color: var(--chat-accent);
+}
+
+    .wx-chat-send:hover {
+        background: var(--chat-soft);
+    }
+
+    .wx-chat-send:disabled {
+        color: var(--border-hover);
+        background: none;
+    }
+
+/* Ảnh chuẩn bị gửi */
+.wx-chat-preview {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+    .wx-chat-preview[hidden] {
+        display: none;
+    }
+
+    .wx-chat-preview img {
+        display: block;
+        width: 72px;
+        height: 72px;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+
+    .wx-chat-preview button {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        width: 22px;
+        height: 22px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        border: 2px solid var(--bg);
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--black);
+        font-size: 14px;
+    }
+
+.wx-chat-compose.is-uploading .wx-chat-preview img {
+    opacity: .5;
+}
+
+/* Bảng emoji */
+.wx-chat-emoji {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 8px);
+    width: 100%;
+    max-height: 210px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--chat-line);
+    border-radius: 14px;
+    background: var(--panel);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+}
+
+    .wx-chat-emoji[hidden] {
+        display: none;
+    }
+
+    .wx-chat-emoji button {
+        aspect-ratio: 1;
+        border: 0;
+        border-radius: 8px;
+        background: none;
+        font-size: 22px;
+        line-height: 1;
+    }
+
+        .wx-chat-emoji button:hover {
+            background: var(--chat-soft);
+        }
+
+
+/* 06. RESPONSIVE: điện thoại → khung chat gần full màn hình */
+
+@media (max-width: 480px) {
+    .wx-chat {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .wx-chat-panel,
+    .wx-chat.is-expanded .wx-chat-panel {
+        position: fixed;
+        inset: 8px 8px 84px;
+        width: auto;
+        height: auto;
+    }
+
+    .wx-chat-expand {
+        display: none;
+    }
+}

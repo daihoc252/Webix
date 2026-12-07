@@ -1,0 +1,129 @@
+﻿@model WEBIX.ViewModel.AccountProfileViewModel
+@{
+    ViewData["Title"] = "Tài khoản của tôi";
+    var success = TempData["Success"] as string;
+    var error = TempData["Error"] as string;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/components/sections.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/profile.css" asp-append-version="true" />
+}
+
+<section class="wx-page-head wx-page-head-sm">
+    <div class="wx-container">
+        <span class="wx-eyebrow"><i class="bi bi-person"></i> Tài khoản</span>
+        <h1>Tài khoản của tôi</h1>
+    </div>
+</section>
+
+<section class="wx-section wx-section-tight">
+    <div class="wx-container">
+
+        @if (success != null)
+        {
+            <p class="wx-profile-flash ok" role="status"><i class="bi bi-check-circle"></i> @success</p>
+        }
+        @if (error != null)
+        {
+            <p class="wx-profile-flash err" role="alert"><i class="bi bi-exclamation-circle"></i> @error</p>
+        }
+
+        <div class="wx-profile">
+
+            @* ============ CỘT TRÁI: ẢNH ĐẠI DIỆN ============ *@
+            <aside class="wx-profile-card">
+                <div class="wx-profile-avatar-wrap" data-avatar-preview>
+                    @Html.Avatar(Model.Avatar, Model.Name, "wx-profile-avatar")
+                    <label for="avatarFile" class="wx-profile-avatar-edit" title="Đổi ảnh đại diện">
+                        <i class="bi bi-camera-fill"></i>
+                        <span class="visually-hidden">Đổi ảnh đại diện</span>
+                    </label>
+                </div>
+
+                <h2>@Model.Name</h2>
+                <p class="wx-profile-email">@Model.Email</p>
+
+                @* Chọn ảnh là tự gửi form (js/pages/profile.js) *@
+                <form asp-action="Avatar" method="post" enctype="multipart/form-data" data-avatar-form>
+                    <input type="file" id="avatarFile" name="avatar" accept="image/jpeg,image/png,image/gif,image/webp" hidden data-avatar-input />
+                    <label for="avatarFile" class="wx-btn wx-btn-primary wx-btn-sm">
+                        <i class="bi bi-upload"></i> @(Model.Avatar == null ? "Tải ảnh lên" : "Đổi ảnh")
+                    </label>
+                </form>
+
+                @if (Model.Avatar != null)
+                {
+                    <form asp-action="RemoveAvatar" method="post">
+                        <button type="submit" class="wx-link-btn wx-profile-remove">Gỡ ảnh</button>
+                    </form>
+                }
+                <p class="wx-profile-hint">JPG, PNG, GIF hoặc WEBP, tối đa 2 MB. Ảnh vuông nhìn đẹp nhất.</p>
+
+                <dl class="wx-profile-stats">
+                    <div>
+                        <dt>Đơn hàng</dt>
+                        <dd>@Model.OrderCount</dd>
+                        <a asp-controller="Order" asp-action="Index" class="wx-profile-orders">Xem đơn hàng <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </dl>
+            </aside>
+
+            @* ============ CỘT PHẢI: THÔNG TIN + MẬT KHẨU ============ *@
+            <div class="wx-profile-forms">
+                <section class="wx-profile-panel">
+                    <h2>Thông tin cá nhân</h2>
+                    <form asp-action="UpdateInfo" method="post">
+                        <div class="wx-profile-field">
+                            <label asp-for="Info.Fullname" class="form-label"></label>
+                            <input asp-for="Info.Fullname" class="form-control" autocomplete="name" />
+                            <span asp-validation-for="Info.Fullname" class="text-danger"></span>
+                        </div>
+                        <div class="wx-profile-field">
+                            <label class="form-label" for="email">Email đăng nhập</label>
+                            <input id="email" class="form-control" value="@Model.Email" disabled />
+                        </div>
+                        <button type="submit" class="wx-btn wx-btn-primary"><i class="bi bi-check2"></i> Lưu thông tin</button>
+                    </form>
+                </section>
+
+                <section class="wx-profile-panel">
+                    <h2>@(Model.HasPassword ? "Đổi mật khẩu" : "Đặt mật khẩu")</h2>
+                    <form asp-action="ChangePassword" method="post">
+                        @if (Model.HasPassword)
+                        {
+                            <div class="wx-profile-field">
+                                <label asp-for="Password.CurrentPassword" class="form-label"></label>
+                                <input asp-for="Password.CurrentPassword" class="form-control" autocomplete="current-password" />
+                                <span asp-validation-for="Password.CurrentPassword" class="text-danger"></span>
+                            </div>
+                        }
+                        else
+                        {
+                            @* Tài khoản tạo bằng Google: chưa có mật khẩu, đặt thêm để đăng nhập được bằng email *@
+                            <p class="wx-profile-note"><i class="bi bi-google"></i> Bạn đang đăng nhập bằng Google. Đặt mật khẩu để đăng nhập được cả bằng email.</p>
+                        }
+                        <div class="wx-profile-row">
+                            <div class="wx-profile-field">
+                                <label asp-for="Password.NewPassword" class="form-label"></label>
+                                <input asp-for="Password.NewPassword" class="form-control" autocomplete="new-password" />
+                                <span asp-validation-for="Password.NewPassword" class="text-danger"></span>
+                            </div>
+                            <div class="wx-profile-field">
+                                <label asp-for="Password.ConfirmPassword" class="form-label"></label>
+                                <input asp-for="Password.ConfirmPassword" class="form-control" autocomplete="new-password" />
+                                <span asp-validation-for="Password.ConfirmPassword" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <button type="submit" class="wx-btn wx-btn-ghost"><i class="bi bi-key"></i> @(Model.HasPassword ? "Đổi mật khẩu" : "Đặt mật khẩu")</button>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/pages/profile.js" asp-append-version="true"></script>
+}

@@ -1,6 +1,6 @@
 // ============================================
 // WEBIX — PAGES/ACCOUNT.JS
-// Chỉ dùng cho: Views/Account/Login.cshtml, Views/Account/Register.cshtml
+// Dùng cho: Views/Account/Login, Register, ForgotPassword, ResetPassword
 // ============================================
 
 document.addEventListener("DOMContentLoaded", function () {

@@ -1,0 +1,140 @@
+@model WEBIX.ViewModel.Admin.CustomerDetailViewModel
+@{
+    var c = Model.Customer;
+    var vi = new System.Globalization.CultureInfo("vi-VN");
+    ViewData["Title"] = c.Fullname ?? c.Email;
+    ViewData["Section"] = "Khách hàng";
+}
+
+<div class="wx-form-grid">
+
+    @* ============ CỘT TRÁI: THÔNG TIN + ĐƠN HÀNG ============ *@
+    <div class="wx-panel-stack">
+        <section class="wx-panel">
+            <div class="wx-panel-head"><h2>Thông tin khách hàng</h2></div>
+            <div class="wx-panel-body">
+                <dl class="wx-detail-list">
+                    <dt>Họ tên</dt>
+                    <dd>@c.Fullname</dd>
+                    <dt>Email</dt>
+                    <dd>@c.Email</dd>
+                    <dt>Trạng thái</dt>
+                    <dd>
+                        @if (c.IsActive)
+                        {
+                            <span class="wx-status on">Đang hoạt động</span>
+                        }
+                        else
+                        {
+                            <span class="wx-status off">Đã khóa</span>
+                        }
+                    </dd>
+                    <dt>Số đơn</dt>
+                    <dd>@Model.Orders.Count</dd>
+                    <dt>Đã chi</dt>
+                    <dd><strong>@Model.Spent.ToString("N0", vi) đ</strong></dd>
+                </dl>
+            </div>
+        </section>
+
+        <section class="wx-panel">
+            <div class="wx-panel-head"><h2>Lịch sử đơn hàng</h2></div>
+            <div class="wx-table-wrap">
+                <table class="wx-table">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Ngày đặt</th>
+                            <th>Template</th>
+                            <th class="num">Tổng tiền</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var o in Model.Orders)
+                        {
+                            <tr>
+                                <td>
+                                    @if (User.CanManageOrders())
+                                    {
+                                        <a asp-controller="Orders" asp-action="Details" asp-route-id="@o.Id"><strong>@o.Code</strong></a>
+                                    }
+                                    else
+                                    {
+                                        <strong>@o.Code</strong>
+                                    }
+                                </td>
+                                <td>@o.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>@string.Join(", ", o.OrderDetails.Select(d => d.ProductName))</td>
+                                <td class="num">@o.Total.ToString("N0", vi) đ</td>
+                                <td><span class="wx-badge @OrderStatus.CssClass(o.Status)">@OrderStatus.DisplayName(o.Status)</span></td>
+                            </tr>
+                        }
+                        @if (!Model.Orders.Any())
+                        {
+                            <tr><td colspan="5" class="wx-table-empty">Khách này chưa đặt đơn nào.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    @* ============ CỘT PHẢI: THAO TÁC ============ *@
+    <div class="wx-panel-stack">
+        @if (User.CanManageCustomers())
+        {
+            <section class="wx-panel">
+                <div class="wx-panel-head"><h2>Tài khoản</h2></div>
+                <div class="wx-panel-body">
+                    <form asp-action="ToggleActive" asp-route-id="@c.Id" method="post"
+                          data-confirm="@(c.IsActive ? "Khóa tài khoản này? Khách sẽ không đăng nhập được." : "Mở khóa tài khoản này?")">
+                        <button type="submit" class="wx-btn @(c.IsActive ? "wx-btn-ghost" : "wx-btn-primary") w-100">
+                            <i class="bi @(c.IsActive ? "bi-lock" : "bi-unlock")"></i>
+                            @(c.IsActive ? "Khóa tài khoản" : "Mở khóa tài khoản")
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="wx-panel">
+                <div class="wx-panel-head"><h2>Đặt lại mật khẩu</h2></div>
+                <div class="wx-panel-body">
+                    <form asp-action="ResetPassword" asp-route-id="@c.Id" method="post">
+                        <label asp-for="ResetPassword.NewPassword" class="form-label"></label>
+                        <input asp-for="ResetPassword.NewPassword" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="ResetPassword.NewPassword" class="text-danger d-block mt-2 small"></span>
+                        <button type="submit" class="wx-btn wx-btn-ghost w-100 mt-3"><i class="bi bi-key"></i> Đặt mật khẩu mới</button>
+                    </form>
+                    <small class="wx-hint mt-2">Dùng khi khách quên mật khẩu và liên hệ hỗ trợ.</small>
+                </div>
+            </section>
+        }
+
+        @if (User.CanManageStaff())
+        {
+            <section class="wx-panel">
+                <div class="wx-panel-head"><h2>Cấp quyền nhân viên</h2></div>
+                <div class="wx-panel-body">
+                    <form asp-action="Promote" asp-route-id="@c.Id" method="post"
+                          data-confirm="Cấp quyền nhân viên cho @(c.Fullname)? Tài khoản sẽ vào được trang quản trị.">
+                        <select name="role" class="form-select" aria-label="Vai trò">
+                            @foreach (var role in AppRoles.AssignableStaff)
+                            {
+                                <option value="@role">@AppRoles.DisplayName(role)</option>
+                            }
+                        </select>
+                        <button type="submit" class="wx-btn wx-btn-ghost w-100 mt-3"><i class="bi bi-person-badge"></i> Cấp quyền</button>
+                    </form>
+                    <small class="wx-hint mt-2">Chỉ Admin gốc thấy mục này.</small>
+                </div>
+            </section>
+        }
+
+        <a asp-action="Index" class="wx-btn wx-btn-ghost"><i class="bi bi-arrow-left"></i> Quay lại danh sách</a>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

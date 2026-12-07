@@ -25,6 +25,15 @@ namespace WEBIX.Security
         /// <summary>Được xóa sản phẩm.</summary>
         public static readonly string[] ProductDeleters = { SuperAdmin, Manager };
 
+        /// <summary>Được thêm/sửa/xóa danh mục.</summary>
+        public static readonly string[] CategoryManagers = { SuperAdmin, Manager };
+
+        /// <summary>Được xem khách hàng và đơn hàng, cập nhật trạng thái đơn.</summary>
+        public static readonly string[] SalesTeam = { SuperAdmin, Manager, Sales };
+
+        /// <summary>Được khóa/mở khóa, đặt lại mật khẩu khách hàng.</summary>
+        public static readonly string[] CustomerManagers = { SuperAdmin, Manager };
+
         public static bool IsStaff(string? role) => role != null && Staff.Contains(role);
 
         /// <summary>Tên tiếng Việt để hiển thị.</summary>
@@ -41,9 +50,9 @@ namespace WEBIX.Security
         public static string Description(string? role) => role switch
         {
             SuperAdmin => "Toàn quyền, tạo và khóa tài khoản nhân viên",
-            Manager => "Thêm, sửa, xóa sản phẩm",
+            Manager => "Sản phẩm, danh mục, đơn hàng, khách hàng",
             Dev => "Thêm và sửa template, không được xóa",
-            Sales => "Xem dashboard và sản phẩm để tư vấn khách",
+            Sales => "Xử lý đơn hàng, xem khách hàng và sản phẩm",
             _ => "Mua hàng trên website"
         };
     }
@@ -57,6 +66,10 @@ namespace WEBIX.Security
         public const string Staff = "Staff";                   // vào trang quản trị
         public const string EditProducts = "EditProducts";     // thêm/sửa sản phẩm
         public const string DeleteProducts = "DeleteProducts"; // xóa sản phẩm
+        public const string ManageCategories = "ManageCategories"; // thêm/sửa/xóa danh mục
+        public const string ViewCustomers = "ViewCustomers";   // xem khách hàng
+        public const string ManageCustomers = "ManageCustomers"; // khóa, đặt lại mật khẩu khách
+        public const string ManageOrders = "ManageOrders";     // xem + cập nhật đơn hàng
         public const string ManageStaff = "ManageStaff";       // quản lý tài khoản nhân viên
     }
 
@@ -77,6 +90,18 @@ namespace WEBIX.Security
 
         public static bool CanDeleteProducts(this ClaimsPrincipal user) =>
             AppRoles.ProductDeleters.Any(user.IsInRole);
+
+        public static bool CanManageCategories(this ClaimsPrincipal user) =>
+            AppRoles.CategoryManagers.Any(user.IsInRole);
+
+        public static bool CanViewCustomers(this ClaimsPrincipal user) =>
+            AppRoles.SalesTeam.Any(user.IsInRole);
+
+        public static bool CanManageCustomers(this ClaimsPrincipal user) =>
+            AppRoles.CustomerManagers.Any(user.IsInRole);
+
+        public static bool CanManageOrders(this ClaimsPrincipal user) =>
+            AppRoles.SalesTeam.Any(user.IsInRole);
 
         public static bool CanManageStaff(this ClaimsPrincipal user) =>
             user.IsInRole(AppRoles.SuperAdmin);

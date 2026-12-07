@@ -1,0 +1,439 @@
+/* ============================================
+   WEBIX — PAGES/CART.CSS
+   Dùng chung cho các trang mua hàng:
+     Views/Cart/Index.cshtml, Views/Checkout/*.cshtml, Views/Order/*.cshtml
+   Cần thêm css/components/sections.css (đầu trang, section)
+
+   01. Đầu trang + các bước
+   02. Khung 2 cột, thông báo, trống
+   03. Danh sách giỏ hàng
+   04. Khung tóm tắt (cột phải)
+   05. Responsive
+============================================ */
+
+
+/* 01. ĐẦU TRANG + CÁC BƯỚC */
+
+.wx-shop-head {
+    padding: 40px 0 32px;
+}
+
+    .wx-shop-head h1 {
+        margin: 18px 0 0;
+        font-size: clamp(28px, 4vw, 40px);
+    }
+
+.wx-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--subtle);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+    .wx-steps li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .wx-steps span {
+        width: 22px;
+        height: 22px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--border-hover);
+        border-radius: 50%;
+        font-size: 11px;
+    }
+
+    .wx-steps .done {
+        color: var(--muted);
+    }
+
+        .wx-steps .done span {
+            border-color: var(--muted);
+        }
+
+    .wx-steps .active {
+        color: var(--white);
+    }
+
+        .wx-steps .active span {
+            border-color: var(--white);
+            background: var(--white);
+            color: var(--black);
+        }
+
+
+/* 02. KHUNG 2 CỘT, THÔNG BÁO, TRỐNG */
+
+.wx-shop-section {
+    padding-top: 36px;
+}
+
+.wx-shop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 24px;
+    align-items: start;
+}
+
+.wx-shop-flash {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    font-size: 13px;
+}
+
+    .wx-shop-flash i {
+        color: var(--success);
+    }
+
+    .wx-shop-flash.err {
+        border-color: var(--danger);
+        color: var(--danger);
+    }
+
+        .wx-shop-flash.err i {
+            color: var(--danger);
+        }
+
+.wx-shop-empty {
+    max-width: 460px;
+    margin: 24px auto 0;
+    padding: 48px 32px;
+    border: 1px dashed var(--border-hover);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+    .wx-shop-empty > i {
+        color: var(--subtle);
+        font-size: 40px;
+    }
+
+    .wx-shop-empty h2 {
+        margin: 16px 0 8px;
+        font-size: 18px;
+    }
+
+    .wx-shop-empty p {
+        margin-bottom: 24px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .wx-shop-empty .wx-btn {
+        display: inline-flex;
+    }
+
+.wx-shop-panel {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+}
+
+    .wx-shop-panel > h2 {
+        margin-bottom: 18px;
+        font-size: 16px;
+    }
+
+        .wx-shop-panel > h2 > i {
+            margin-right: 8px;
+            color: var(--muted);
+        }
+
+
+/* 03. DANH SÁCH GIỎ HÀNG */
+
+.wx-cart-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+}
+
+.wx-cart-item {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: start;
+    padding: 20px;
+}
+
+    .wx-cart-item + .wx-cart-item {
+        border-top: 1px solid var(--border);
+    }
+
+.wx-cart-thumb {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--panel-hover);
+    color: var(--subtle);
+    font-size: 24px;
+}
+
+    .wx-cart-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .4s ease;
+    }
+
+    .wx-cart-thumb:hover img {
+        transform: scale(1.04);
+    }
+
+.wx-cart-info h2 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+    .wx-cart-info h2 a:hover {
+        color: var(--muted);
+    }
+
+.wx-cart-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin: 0 0 14px;
+    color: var(--subtle);
+    font-size: 12px;
+}
+
+    .wx-cart-meta i {
+        margin-right: 3px;
+    }
+
+.wx-cart-owned {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+    .wx-cart-owned a {
+        color: var(--white);
+        text-decoration: underline;
+    }
+
+/* Nút chọn giấy phép dạng 2 ô */
+.wx-license-switch {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+}
+
+    .wx-license-switch button {
+        padding: 5px 14px;
+        border: 0;
+        border-radius: var(--radius-pill);
+        background: none;
+        color: var(--subtle);
+        font-size: 12px;
+        font-weight: 600;
+        transition: var(--transition);
+    }
+
+        .wx-license-switch button:hover {
+            color: var(--white);
+        }
+
+        .wx-license-switch button.active {
+            background: var(--white);
+            color: var(--black);
+        }
+
+.wx-cart-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.wx-cart-price {
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.wx-cart-remove {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--subtle);
+    font-size: 12px;
+}
+
+    .wx-cart-remove:hover {
+        color: var(--danger);
+    }
+
+
+/* 04. KHUNG TÓM TẮT (CỘT PHẢI) */
+
+.wx-summary {
+    position: sticky;
+    top: calc(var(--nav-height) + 20px);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+}
+
+    .wx-summary h2 {
+        margin-bottom: 18px;
+        font-size: 16px;
+    }
+
+    .wx-summary dl {
+        margin: 0 0 20px;
+    }
+
+        .wx-summary dl div {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+    .wx-summary dt {
+        color: var(--muted);
+        font-weight: 400;
+    }
+
+    .wx-summary dd {
+        margin: 0;
+        text-align: right;
+    }
+
+    .wx-summary dl .total {
+        margin-top: 8px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+    }
+
+        .wx-summary dl .total dt {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .wx-summary dl .total dd {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+/* Mỗi template trong khung tóm tắt (trang thanh toán) */
+.wx-summary-items {
+    margin: 0 0 16px;
+    padding: 0 0 16px;
+    list-style: none;
+    border-bottom: 1px solid var(--border);
+}
+
+    .wx-summary-items li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 0;
+        font-size: 13px;
+    }
+
+    .wx-summary-items small {
+        display: block;
+        color: var(--subtle);
+        font-size: 11px;
+    }
+
+    .wx-summary-items b {
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+.wx-btn-block {
+    width: 100%;
+    min-height: 46px;
+}
+
+.wx-summary-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+    .wx-summary-link:hover {
+        color: var(--white);
+    }
+
+.wx-summary-notes {
+    display: grid;
+    gap: 10px;
+    margin: 20px 0 0;
+    padding: 20px 0 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+    .wx-summary-notes i {
+        width: 18px;
+        margin-right: 6px;
+        color: var(--white);
+    }
+
+
+/* 05. RESPONSIVE */
+
+@media (max-width: 960px) {
+    .wx-shop {
+        grid-template-columns: 1fr;
+    }
+
+    .wx-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 560px) {
+    .wx-cart-item {
+        grid-template-columns: 88px minmax(0, 1fr);
+        gap: 14px;
+        padding: 16px;
+    }
+
+    .wx-cart-side {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}

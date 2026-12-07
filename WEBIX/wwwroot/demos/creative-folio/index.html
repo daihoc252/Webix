@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hà Linh — Nhà thiết kế thương hiệu</title>
+    <meta name="description" content="Creative Folio — template portfolio cho designer, HTML/CSS thuần." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+    <header class="cf-nav">
+        <a href="#" class="cf-logo">hà linh<span>®</span></a>
+        <nav>
+            <a href="#work">Dự án</a>
+            <a href="#about">Giới thiệu</a>
+            <a href="#services">Dịch vụ</a>
+            <a href="#contact" class="cf-pill">Liên hệ</a>
+        </nav>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="cf-hero">
+        <p class="cf-status"><i></i> Đang nhận dự án từ tháng 1/2027</p>
+        <h1>
+            Mình thiết kế
+            <span class="cf-chip c1">thương hiệu</span>
+            và <span class="cf-chip c2">giao diện</span>
+            cho những người làm ra thứ <em>tử tế</em>.
+        </h1>
+        <div class="cf-hero-foot">
+            <p>Nhà thiết kế độc lập tại Sài Gòn. 8 năm làm việc với startup, quán cà phê và các thương hiệu thủ công.</p>
+            <a href="#work" class="cf-arrow" aria-label="Xem dự án">↓</a>
+        </div>
+    </section>
+
+    <!-- ========== WORK (lọc bằng CSS :checked) ========== -->
+    <section class="cf-work" id="work">
+        <div class="cf-work-head">
+            <h2>Dự án chọn lọc <sup>12</sup></h2>
+            <div class="cf-filter">
+                <input type="radio" name="f" id="f-all" checked /><label for="f-all">Tất cả</label>
+                <input type="radio" name="f" id="f-brand" /><label for="f-brand">Thương hiệu</label>
+                <input type="radio" name="f" id="f-web" /><label for="f-web">Website</label>
+                <input type="radio" name="f" id="f-pack" /><label for="f-pack">Bao bì</label>
+
+                <div class="cf-grid">
+                    <a href="#" class="cf-card brand big"><figure><img src="https://picsum.photos/id/42/1200/800" alt="Bộ nhận diện Cà Phê Gác" loading="lazy" /></figure><div><h3>Cà Phê Gác</h3><span>Nhận diện thương hiệu · 2026</span></div></a>
+                    <a href="#" class="cf-card web"><figure><img src="https://picsum.photos/id/48/800/1000" alt="Website Lumio" loading="lazy" /></figure><div><h3>Lumio Studio</h3><span>Website · 2026</span></div></a>
+                    <a href="#" class="cf-card pack"><figure><img src="https://picsum.photos/id/1080/800/1000" alt="Bao bì Mật Ong Rừng" loading="lazy" /></figure><div><h3>Mật Ong Rừng U Minh</h3><span>Bao bì · 2025</span></div></a>
+                    <a href="#" class="cf-card brand"><figure><img src="https://picsum.photos/id/82/800/1000" alt="Nhận diện Tiệm Hoa Nhỏ" loading="lazy" /></figure><div><h3>Tiệm Hoa Nhỏ</h3><span>Nhận diện thương hiệu · 2025</span></div></a>
+                    <a href="#" class="cf-card web big"><figure><img src="https://picsum.photos/id/0/1200/800" alt="Ứng dụng Orbit" loading="lazy" /></figure><div><h3>Orbit — App đặt lịch</h3><span>Website & ứng dụng · 2025</span></div></a>
+                    <a href="#" class="cf-card pack"><figure><img src="https://picsum.photos/id/63/800/1000" alt="Bao bì Trà Shan" loading="lazy" /></figure><div><h3>Trà Shan Tuyết</h3><span>Bao bì · 2024</span></div></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="cf-about" id="about">
+        <img src="https://picsum.photos/id/1027/700/860" alt="Chân dung Hà Linh" loading="lazy" />
+        <div>
+            <h2>Xin chào, mình là Linh.</h2>
+            <p>Mình tin thiết kế tốt bắt đầu từ việc lắng nghe. Trước khi vẽ bất cứ thứ gì, mình dành thời gian hiểu khách hàng của bạn, câu chuyện của bạn và điều khiến bạn khác biệt.</p>
+            <p>Ngoài giờ làm việc, mình dạy thiết kế cho sinh viên năm nhất và nuôi hai con mèo tên Cam và Chanh.</p>
+            <ul class="cf-clients">
+                <li>Cà Phê Gác</li><li>Lumio</li><li>Orbit</li><li>Tiệm Hoa Nhỏ</li><li>Trà Shan</li><li>Bếp Nhà Mây</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES ========== -->
+    <section class="cf-services" id="services">
+        <h2>Mình có thể giúp gì?</h2>
+        <details open><summary><span>01</span>Nhận diện thương hiệu<i>+</i></summary><p>Logo, bảng màu, font chữ, bộ quy chuẩn thương hiệu và các ấn phẩm cơ bản. Thời gian 4–6 tuần.</p></details>
+        <details><summary><span>02</span>Thiết kế website<i>+</i></summary><p>Từ sơ đồ trang, wireframe đến giao diện hoàn chỉnh trên Figma, sẵn sàng bàn giao cho lập trình viên.</p></details>
+        <details><summary><span>03</span>Bao bì sản phẩm<i>+</i></summary><p>Thiết kế hộp, nhãn, túi; làm việc trực tiếp với xưởng in để màu sắc lên đúng như mong muốn.</p></details>
+        <details><summary><span>04</span>Tư vấn & workshop<i>+</i></summary><p>Buổi làm việc 1 ngày giúp đội của bạn tìm ra định hướng hình ảnh trước khi bắt tay vào thiết kế.</p></details>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="cf-contact" id="contact">
+        <p>Có dự án trong đầu?</p>
+        <a href="mailto:hello@halinh.studio" class="cf-mail">hello@halinh.studio</a>
+        <div class="cf-social"><a href="#">Behance</a><a href="#">Dribbble</a><a href="#">Instagram</a><a href="#">LinkedIn</a></div>
+    </section>
+
+    <footer class="cf-footer"><span>© 2026 Hà Linh Studio</span><a href="#">Lên đầu trang ↑</a></footer>
+</body>
+</html>

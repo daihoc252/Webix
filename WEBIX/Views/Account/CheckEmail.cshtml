@@ -1,0 +1,35 @@
+@model string
+@{
+    ViewData["Title"] = "Xác nhận email";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/account.css" asp-append-version="true" />
+}
+
+@* Sau khi đăng ký: nhắc khách mở mail và bấm link xác nhận (AccountController.Register) *@
+<div class="wx-auth">
+    <div class="wx-auth-card wx-auth-center">
+        <div class="wx-auth-icon"><i class="bi bi-envelope-check"></i></div>
+        <h1 class="wx-auth-title">Kiểm tra hộp thư</h1>
+        <p class="wx-auth-sub">
+            WEBIX đã gửi link xác nhận tới <strong>@Model</strong>.
+            Bấm link trong mail để kích hoạt tài khoản (link có hiệu lực 24 giờ).
+        </p>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="wx-auth-alert"><i class="bi bi-check-circle"></i> @TempData["Success"]</div>
+        }
+
+        <p class="wx-auth-note">Không thấy mail? Xem thêm mục <b>Spam / Quảng cáo</b>, hoặc gửi lại:</p>
+        <form asp-action="ResendConfirmation" method="post">
+            <input type="hidden" name="email" value="@Model" />
+            <button type="submit" class="wx-btn wx-btn-ghost"><i class="bi bi-arrow-clockwise"></i> Gửi lại mail xác nhận</button>
+        </form>
+
+        <p class="wx-auth-switch">
+            Gõ nhầm email? <a asp-action="Register">Đăng ký lại</a>
+        </p>
+    </div>
+</div>

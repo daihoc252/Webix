@@ -1,0 +1,113 @@
+@model WEBIX.ViewModel.Admin.ProfileViewModel
+@{
+    ViewData["Title"] = "Tài khoản của tôi";
+}
+
+<div class="wx-form-grid">
+
+    <div class="wx-panel-stack">
+        @* ---- Thông tin ---- *@
+        <section class="wx-panel">
+            <div class="wx-panel-head"><h2>Thông tin cá nhân</h2></div>
+            <div class="wx-panel-body">
+                <form asp-action="UpdateInfo" method="post">
+                    <div class="wx-fields">
+                        <div class="full">
+                            <label asp-for="Info.Fullname" class="form-label"></label>
+                            <input asp-for="Info.Fullname" class="form-control" />
+                            <span asp-validation-for="Info.Fullname" class="text-danger"></span>
+                        </div>
+                        <div class="full">
+                            <label class="form-label" for="email">Email đăng nhập</label>
+                            <input id="email" class="form-control" value="@Model.Email" disabled />
+                            <small class="wx-hint">Muốn đổi email, hãy nhờ Admin gốc.</small>
+                        </div>
+                    </div>
+                    <div class="wx-form-actions">
+                        <button type="submit" class="wx-btn wx-btn-primary"><i class="bi bi-check2"></i> Lưu thông tin</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        @* ---- Đổi mật khẩu ---- *@
+        <section class="wx-panel">
+            <div class="wx-panel-head"><h2>Đổi mật khẩu</h2></div>
+            <div class="wx-panel-body">
+                <form asp-action="ChangePassword" method="post">
+                    <div class="wx-fields">
+                        <div class="full">
+                            <label asp-for="Password.CurrentPassword" class="form-label"></label>
+                            <input asp-for="Password.CurrentPassword" class="form-control" autocomplete="current-password" />
+                            <span asp-validation-for="Password.CurrentPassword" class="text-danger"></span>
+                        </div>
+                        <div>
+                            <label asp-for="Password.NewPassword" class="form-label"></label>
+                            <input asp-for="Password.NewPassword" class="form-control" autocomplete="new-password" />
+                            <span asp-validation-for="Password.NewPassword" class="text-danger"></span>
+                        </div>
+                        <div>
+                            <label asp-for="Password.ConfirmPassword" class="form-label"></label>
+                            <input asp-for="Password.ConfirmPassword" class="form-control" autocomplete="new-password" />
+                            <span asp-validation-for="Password.ConfirmPassword" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="wx-form-actions">
+                        <button type="submit" class="wx-btn wx-btn-ghost"><i class="bi bi-key"></i> Đổi mật khẩu</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div class="wx-panel-stack">
+    @* ---- Ảnh đại diện: gửi tới /Account/Avatar (dùng chung với khách), xong quay lại trang này ---- *@
+    <section class="wx-panel">
+        <div class="wx-panel-head"><h2>Ảnh đại diện</h2></div>
+        <div class="wx-panel-body wx-avatar-edit">
+            <div data-avatar-preview>@Html.Avatar(Model.Avatar, Model.Info.Fullname, "wx-avatar wx-avatar-xl")</div>
+            <div>
+                <p class="wx-hint">Hiện ở menu, danh sách nhân viên và trong ô chat với khách. JPG, PNG, GIF hoặc WEBP, tối đa 2 MB.</p>
+                <div class="wx-inline-actions">
+                    <form asp-area="" asp-controller="Account" asp-action="Avatar" asp-route-returnUrl="/Admin/Profile"
+                          method="post" enctype="multipart/form-data" data-avatar-form>
+                        <input type="file" id="avatarFile" name="avatar" accept="image/jpeg,image/png,image/gif,image/webp" hidden data-avatar-input />
+                        <label for="avatarFile" class="wx-btn wx-btn-primary wx-btn-sm"><i class="bi bi-upload"></i> @(Model.Avatar == null ? "Tải ảnh lên" : "Đổi ảnh")</label>
+                    </form>
+                    @if (Model.Avatar != null)
+                    {
+                        <form asp-area="" asp-controller="Account" asp-action="RemoveAvatar" asp-route-returnUrl="/Admin/Profile" method="post">
+                            <button type="submit" class="wx-btn wx-btn-ghost wx-btn-sm">Gỡ ảnh</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* ---- Vai trò ---- *@
+    <section class="wx-panel">
+        <div class="wx-panel-head"><h2>Vai trò của bạn</h2></div>
+        <div class="wx-panel-body">
+            <span class="wx-badge wx-role-@Model.Role.ToLower() wx-badge-lg">@AppRoles.DisplayName(Model.Role)</span>
+            <p class="wx-hint mt-3">@AppRoles.Description(Model.Role)</p>
+
+            <ul class="wx-perm-list">
+                <li class="@(User.IsStaff() ? "yes" : "")">Xem dashboard, sản phẩm, danh mục</li>
+                <li class="@(User.CanEditProducts() ? "yes" : "")">Thêm, sửa template</li>
+                <li class="@(User.CanDeleteProducts() ? "yes" : "")">Xóa template</li>
+                <li class="@(User.CanManageCategories() ? "yes" : "")">Thêm, sửa, xóa danh mục</li>
+                <li class="@(User.CanManageOrders() ? "yes" : "")">Xử lý đơn hàng</li>
+                <li class="@(User.CanViewCustomers() ? "yes" : "")">Xem khách hàng</li>
+                <li class="@(User.CanManageCustomers() ? "yes" : "")">Khóa, đặt lại mật khẩu khách</li>
+                <li class="@(User.CanManageStaff() ? "yes" : "")">Quản lý tài khoản nhân viên</li>
+            </ul>
+        </div>
+    </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/pages/profile.js" asp-append-version="true"></script>
+}

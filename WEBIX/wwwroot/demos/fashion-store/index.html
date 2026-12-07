@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LUNE — Thời trang tối giản</title>
+    <meta name="description" content="Fashion Store — template cửa hàng thời trang, HTML/CSS + JavaScript thuần." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+    <header class="fs-nav">
+        <button class="fs-burger" aria-label="Mở menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
+        <nav class="fs-menu" data-menu>
+            <a href="#new">Hàng mới</a>
+            <a href="#shop">Nữ</a>
+            <a href="#lookbook">Lookbook</a>
+            <a href="#about">Về LUNE</a>
+        </nav>
+        <a href="#" class="fs-logo">LUNE</a>
+        <div class="fs-tools">
+            <a href="#" aria-label="Tài khoản">Tài khoản</a>
+            <button class="fs-bag-btn" data-bag-open>Túi (<span data-bag-count>0</span>)</button>
+        </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="fs-hero">
+        <div class="fs-hero-text">
+            <p class="fs-kicker">Thu — Đông 2026</p>
+            <h1>Mặc ít hơn,<br /><em>mặc đẹp hơn.</em></h1>
+            <p>Những thiết kế tối giản từ linen và len tự nhiên, may tại Hà Nội với số lượng giới hạn.</p>
+            <a href="#new" class="fs-btn">Xem bộ sưu tập</a>
+        </div>
+        <div class="fs-hero-img">
+            <img src="https://picsum.photos/id/64/900/1200" alt="Người mẫu mặc áo khoác len màu kem" />
+        </div>
+        <span class="fs-hero-vertical">Bộ sưu tập số 07</span>
+    </section>
+
+    <div class="fs-marquee" aria-hidden="true">
+        <div><span>Miễn phí giao hàng từ 1.000.000đ</span><span>Đổi size trong 15 ngày</span><span>May thủ công tại Hà Nội</span><span>Chất liệu tự nhiên</span><span>Miễn phí giao hàng từ 1.000.000đ</span><span>Đổi size trong 15 ngày</span><span>May thủ công tại Hà Nội</span><span>Chất liệu tự nhiên</span></div>
+    </div>
+
+    <!-- ========== SẢN PHẨM ========== -->
+    <section class="fs-section" id="new">
+        <div class="fs-head">
+            <h2>Hàng mới về</h2>
+            <div class="fs-tabs" role="tablist" aria-label="Loại sản phẩm" id="shop">
+                <button class="active" data-cat="all" role="tab" aria-selected="true">Tất cả</button>
+                <button data-cat="ao" role="tab" aria-selected="false">Áo</button>
+                <button data-cat="vay" role="tab" aria-selected="false">Váy</button>
+                <button data-cat="quan" role="tab" aria-selected="false">Quần</button>
+            </div>
+        </div>
+        <div class="fs-grid" data-grid><!-- js/main.js --></div>
+    </section>
+
+    <!-- ========== LOOKBOOK ========== -->
+    <section class="fs-lookbook" id="lookbook">
+        <figure class="lb1"><img src="https://picsum.photos/id/1005/800/1000" alt="" loading="lazy" /></figure>
+        <div class="lb-text">
+            <p class="fs-kicker">Lookbook</p>
+            <h2>Một chiếc áo,<br />bảy cách mặc.</h2>
+            <p>Phối áo sơ mi linen với chân váy, quần ống rộng hay khoác ngoài váy hai dây — tủ đồ nhỏ, nhiều lựa chọn.</p>
+            <a href="#new" class="fs-link">Mua theo lookbook →</a>
+        </div>
+        <figure class="lb2"><img src="https://picsum.photos/id/21/700/900" alt="" loading="lazy" /></figure>
+        <figure class="lb3"><img src="https://picsum.photos/id/26/700/500" alt="" loading="lazy" /></figure>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="fs-about" id="about">
+        <blockquote>“Chúng tôi may ít, may chậm, và may để bạn mặc được nhiều năm.”</blockquote>
+        <div class="fs-values">
+            <div><b>100%</b><span>vải tự nhiên</span></div>
+            <div><b>50</b><span>chiếc mỗi mẫu</span></div>
+            <div><b>12</b><span>thợ may lành nghề</span></div>
+        </div>
+    </section>
+
+    <section class="fs-news">
+        <h2>Nhận tin bộ sưu tập mới</h2>
+        <form data-news><input type="email" placeholder="Email của bạn" required aria-label="Email" /><button type="submit">Đăng ký</button></form>
+    </section>
+
+    <footer class="fs-footer">
+        <a href="#" class="fs-logo">LUNE</a>
+        <nav><a href="#">Hướng dẫn chọn size</a><a href="#">Giao hàng & đổi trả</a><a href="#">Bảo quản vải</a><a href="#">Liên hệ</a></nav>
+        <small>© 2026 LUNE Studio</small>
+    </footer>
+
+    <!-- ========== XEM NHANH ========== -->
+    <dialog class="fs-quick" data-quick aria-labelledby="qvName">
+        <button class="fs-close" data-quick-close aria-label="Đóng">×</button>
+        <div class="fs-quick-grid">
+            <img data-qv-img src="https://picsum.photos/id/1005/700/930" alt="" />
+            <div>
+                <p class="fs-kicker" data-qv-cat></p>
+                <h3 id="qvName" data-qv-name></h3>
+                <p class="fs-qv-price" data-qv-price></p>
+                <p class="fs-qv-desc">Chất liệu linen pha cotton, mềm và thoáng. Form suông, dễ phối. Giặt tay hoặc giặt máy chế độ nhẹ.</p>
+                <p class="fs-label">Màu</p>
+                <div class="fs-swatches" data-qv-colors></div>
+                <p class="fs-label">Size <a href="#" class="fs-link-sm">Bảng size</a></p>
+                <div class="fs-sizes" data-qv-sizes>
+                    <button>XS</button><button>S</button><button>M</button><button>L</button><button disabled>XL</button>
+                </div>
+                <p class="fs-hint" data-qv-hint>Chọn size để thêm vào túi</p>
+                <button class="fs-btn fs-btn-full" data-qv-add disabled>Thêm vào túi</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ========== TÚI ĐỒ ========== -->
+    <aside class="fs-bag" data-bag aria-label="Túi đồ" aria-hidden="true">
+        <div class="fs-bag-head"><h3>Túi đồ</h3><button data-bag-close aria-label="Đóng">×</button></div>
+        <ul data-bag-list></ul>
+        <p class="fs-bag-empty" data-bag-empty>Túi đồ đang trống.</p>
+        <div class="fs-bag-foot"><p>Tổng <b data-bag-total>0đ</b></p><button class="fs-btn fs-btn-full">Thanh toán</button></div>
+    </aside>
+    <div class="fs-overlay" data-overlay></div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

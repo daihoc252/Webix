@@ -1,0 +1,276 @@
+/* ============================================
+   WEBIX — PAGES/LEGAL.CSS
+   Trang Điều khoản dịch vụ (Home/Terms) + Chính sách bảo mật (Home/Privacy):
+   mục lục dính bên trái, nội dung bên phải.
+============================================ */
+
+.wx-legal-updated {
+    margin-top: 14px !important;
+    color: var(--subtle) !important;
+    font-size: 13px !important;
+}
+
+.wx-legal {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 760px);
+    gap: 64px;
+    padding-top: 56px;
+    padding-bottom: 96px;
+}
+
+
+/* 01. MỤC LỤC */
+
+.wx-legal-toc {
+    position: sticky;
+    top: calc(var(--nav-height) + 24px);
+    align-self: start;
+}
+
+    .wx-legal-toc ol {
+        margin: 14px 0 24px;
+        padding: 0;
+        list-style: none;
+        border-left: 1px solid var(--border);
+        counter-reset: toc;
+    }
+
+    .wx-legal-toc li a {
+        display: block;
+        margin-left: -1px;
+        padding: 7px 0 7px 16px;
+        border-left: 1px solid transparent;
+        color: var(--subtle);
+        font-size: 13px;
+        line-height: 1.4;
+        transition: color var(--transition), border-color var(--transition);
+    }
+
+        .wx-legal-toc li a::before {
+            counter-increment: toc;
+            content: counter(toc) ". ";
+        }
+
+        .wx-legal-toc li a:hover {
+            color: var(--white);
+        }
+
+        .wx-legal-toc li a.active {
+            border-left-color: var(--white);
+            color: var(--white);
+        }
+
+.wx-legal-switch {
+    display: grid;
+    gap: 6px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+    .wx-legal-switch a {
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+        .wx-legal-switch a.active {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+
+/* 02. NỘI DUNG */
+
+.wx-legal-body {
+    counter-reset: legal;
+}
+
+    .wx-legal-body section {
+        padding: 0 0 40px;
+        margin-bottom: 40px;
+        border-bottom: 1px solid var(--border);
+        scroll-margin-top: calc(var(--nav-height) + 24px);   /* bấm mục lục không bị menu che tiêu đề */
+    }
+
+        .wx-legal-body section:last-child {
+            border-bottom: 0;
+            margin-bottom: 0;
+        }
+
+    .wx-legal-body h2 {
+        margin: 0 0 16px;
+        font-size: 22px;
+        letter-spacing: -.02em;
+    }
+
+        .wx-legal-body h2::before {
+            counter-increment: legal;
+            content: counter(legal, decimal-leading-zero);
+            margin-right: 12px;
+            color: var(--subtle);
+            font-size: 14px;
+            font-weight: 500;
+            vertical-align: 3px;
+        }
+
+    .wx-legal-body h3 {
+        margin: 24px 0 10px;
+        font-size: 15px;
+    }
+
+    .wx-legal-body p,
+    .wx-legal-body li {
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .wx-legal-body p {
+        margin: 0 0 14px;
+    }
+
+    .wx-legal-body ul {
+        margin: 0 0 14px;
+        padding-left: 20px;
+    }
+
+    .wx-legal-body li {
+        margin-bottom: 8px;
+    }
+
+        .wx-legal-body li::marker {
+            color: var(--subtle);
+        }
+
+    .wx-legal-body strong {
+        color: var(--white);
+        font-weight: 600;
+    }
+
+    .wx-legal-body a {
+        color: var(--white);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: var(--border-hover);
+    }
+
+        .wx-legal-body a:hover {
+            text-decoration-color: var(--white);
+        }
+
+    .wx-legal-body code {
+        padding: 1px 6px;
+        border-radius: var(--radius-sm);
+        background: var(--panel-hover);
+        color: var(--white);
+        font-size: 13px;
+    }
+
+/* 2 loại giấy phép */
+.wx-legal-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0 8px;
+}
+
+    .wx-legal-cards > div {
+        padding: 18px 20px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--panel);
+    }
+
+    .wx-legal-cards h3 {
+        margin: 0 0 6px;
+    }
+
+    .wx-legal-cards p {
+        margin: 0;
+        font-size: 14px;
+    }
+
+/* Bảng "loại thông tin — nội dung" */
+.wx-legal-table {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+    .wx-legal-table > div {
+        display: grid;
+        grid-template-columns: 170px 1fr;
+        gap: 16px;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+    }
+
+        .wx-legal-table > div:last-child {
+            border-bottom: 0;
+        }
+
+    .wx-legal-table dt {
+        color: var(--white);
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .wx-legal-table dd {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+.wx-legal-body .wx-legal-contact {
+    padding: 0;
+    list-style: none;
+}
+
+    .wx-legal-contact li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .wx-legal-contact i {
+        color: var(--subtle);
+    }
+
+
+/* 03. RESPONSIVE */
+
+@media (max-width: 991px) {
+    .wx-legal {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding-top: 32px;
+    }
+
+    .wx-legal-toc {
+        position: static;
+        padding: 18px 20px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+    }
+
+        .wx-legal-toc ol {
+            columns: 2;
+            column-gap: 24px;
+        }
+}
+
+@media (max-width: 575px) {
+    .wx-legal-toc ol {
+        columns: 1;
+    }
+
+    .wx-legal-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .wx-legal-table > div {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}

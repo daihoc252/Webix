@@ -1,6 +1,144 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Chính sách bảo mật";
+    // Mục lục bên trái (id phải trùng với id của từng <section> bên dưới)
+    var toc = new (string id, string title)[]
+    {
+        ("thu-thap", "Thông tin chúng tôi thu thập"),
+        ("muc-dich", "Mục đích sử dụng"),
+        ("cookie", "Cookie & lưu trữ trên trình duyệt"),
+        ("ben-thu-ba", "Dịch vụ bên thứ ba"),
+        ("bao-ve", "Cách chúng tôi bảo vệ dữ liệu"),
+        ("thoi-gian", "Thời gian lưu trữ"),
+        ("quyen", "Quyền của bạn"),
+        ("thay-doi", "Thay đổi chính sách"),
+        ("lien-he", "Liên hệ")
+    };
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+@section Styles {
+    <link rel="stylesheet" href="~/css/components/sections.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/legal.css" asp-append-version="true" />
+}
+
+<section class="wx-page-head">
+    <div class="wx-container">
+        <span class="wx-eyebrow"><i class="bi bi-shield-check"></i> Thông tin</span>
+        <h1>Chính sách bảo mật</h1>
+        <p>WEBIX thu thập những thông tin gì, dùng để làm gì và bảo vệ chúng ra sao. Chúng tôi chỉ giữ những gì cần để bán và giao template cho bạn.</p>
+        <p class="wx-legal-updated">Cập nhật lần cuối: 07/12/2026</p>
+    </div>
+</section>
+
+<div class="wx-container wx-legal">
+    <partial name="_LegalToc" model="toc" />
+
+    <article class="wx-legal-body">
+        <section id="thu-thap">
+            <h2>Thông tin chúng tôi thu thập</h2>
+            <dl class="wx-legal-table">
+                <div>
+                    <dt>Tài khoản</dt>
+                    <dd>Họ tên, email, mật khẩu (chỉ lưu dạng mã hóa một chiều), ảnh đại diện nếu bạn tải lên.</dd>
+                </div>
+                <div>
+                    <dt>Đăng nhập Google</dt>
+                    <dd>Tên, email và mã tài khoản Google. WEBIX <strong>không</strong> nhận được mật khẩu Google của bạn.</dd>
+                </div>
+                <div>
+                    <dt>Đơn hàng</dt>
+                    <dd>Tên người nhận, email nhận file, số điện thoại và ghi chú (nếu có), template đã mua, giấy phép, số tiền.</dd>
+                </div>
+                <div>
+                    <dt>Thanh toán</dt>
+                    <dd>
+                        Thông tin giao dịch tiền vào do ngân hàng báo về: số tiền, thời gian, mã giao dịch và nội dung chuyển khoản
+                        (nội dung có thể chứa tên người chuyển). WEBIX không lưu số thẻ hay mật khẩu ngân hàng của bạn.
+                    </dd>
+                </div>
+                <div>
+                    <dt>Chat & liên hệ</dt>
+                    <dd>Tên, email bạn nhập, nội dung tin nhắn, ảnh gửi qua ô chat và thư trả lời qua email.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section id="muc-dich">
+            <h2>Mục đích sử dụng</h2>
+            <ul>
+                <li>Tạo và quản lý tài khoản, xác nhận email của bạn.</li>
+                <li>Xử lý đơn hàng, xác nhận thanh toán và gửi link tải template.</li>
+                <li>Gửi email liên quan đến đơn hàng và cuộc trò chuyện hỗ trợ (WEBIX không gửi email quảng cáo).</li>
+                <li>Trả lời câu hỏi, hỗ trợ cài đặt template.</li>
+                <li>Phát hiện và ngăn chặn gian lận, chia sẻ trái phép template.</li>
+            </ul>
+            <p>WEBIX <strong>không bán, cho thuê</strong> thông tin cá nhân của bạn cho bất kỳ ai.</p>
+        </section>
+
+        <section id="cookie">
+            <h2>Cookie & lưu trữ trên trình duyệt</h2>
+            <p>WEBIX chỉ dùng cookie cần thiết để website hoạt động, không dùng cookie quảng cáo hay theo dõi.</p>
+            <dl class="wx-legal-table">
+                <div><dt>Đăng nhập</dt><dd>Giữ trạng thái đăng nhập của bạn.</dd></div>
+                <div><dt>Giỏ hàng</dt><dd>Nhớ các template bạn đã thêm vào giỏ (cookie <code>wx-cart</code>).</dd></div>
+                <div><dt>Bảo mật biểu mẫu</dt><dd>Chống gửi biểu mẫu giả mạo từ trang web khác.</dd></div>
+                <div><dt>Yêu thích & chat</dt><dd>Danh sách template yêu thích và mã phiên chat được lưu ngay trên trình duyệt của bạn.</dd></div>
+            </dl>
+        </section>
+
+        <section id="ben-thu-ba">
+            <h2>Dịch vụ bên thứ ba</h2>
+            <p>Để vận hành, WEBIX dùng một số dịch vụ bên ngoài. Mỗi dịch vụ chỉ nhận phần thông tin cần cho việc của nó:</p>
+            <ul>
+                <li><strong>Google</strong>: đăng nhập bằng Google và gửi/nhận email qua Gmail.</li>
+                <li><strong>Ngân hàng & SePay</strong>: thông báo cho WEBIX khi có tiền chuyển vào tài khoản của cửa hàng.</li>
+                <li><strong>VietQR</strong>: tạo ảnh mã QR chuyển khoản (chứa số tài khoản cửa hàng, số tiền và mã đơn).</li>
+            </ul>
+        </section>
+
+        <section id="bao-ve">
+            <h2>Cách chúng tôi bảo vệ dữ liệu</h2>
+            <ul>
+                <li>Mật khẩu được mã hóa một chiều, kể cả nhân viên WEBIX cũng không xem được.</li>
+                <li>Link tải template có chữ ký riêng cho từng đơn và chỉ dùng được khi đơn đã hoàn tất.</li>
+                <li>File template và dữ liệu đơn hàng không đặt ở thư mục công khai.</li>
+                <li>Chỉ nhân viên được phân quyền mới xem được đơn hàng, khách hàng và tin nhắn.</li>
+            </ul>
+        </section>
+
+        <section id="thoi-gian">
+            <h2>Thời gian lưu trữ</h2>
+            <p>
+                Thông tin tài khoản được giữ đến khi bạn yêu cầu xóa. Thông tin đơn hàng và giao dịch được giữ lâu hơn
+                để đối soát thanh toán và hỗ trợ tải lại template khi bạn cần.
+            </p>
+        </section>
+
+        <section id="quyen">
+            <h2>Quyền của bạn</h2>
+            <ul>
+                <li>Xem và sửa họ tên, ảnh đại diện, mật khẩu trong trang <a asp-controller="Account" asp-action="Profile">Tài khoản của tôi</a>.</li>
+                <li>Xem lại toàn bộ đơn hàng trong <a asp-controller="Order" asp-action="Index">Đơn hàng của tôi</a>.</li>
+                <li>Yêu cầu xóa tài khoản và dữ liệu cá nhân bằng cách liên hệ WEBIX (thông tin đơn đã thanh toán có thể được giữ lại để đối soát).</li>
+            </ul>
+        </section>
+
+        <section id="thay-doi">
+            <h2>Thay đổi chính sách</h2>
+            <p>Khi chính sách thay đổi, ngày cập nhật ở đầu trang sẽ được sửa lại. Thay đổi quan trọng sẽ được thông báo qua email.</p>
+        </section>
+
+        <section id="lien-he">
+            <h2>Liên hệ</h2>
+            <p>Mọi câu hỏi về dữ liệu cá nhân, vui lòng liên hệ:</p>
+            <ul class="wx-legal-contact">
+                <li><i class="bi bi-envelope"></i> <a href="mailto:hotro@webix.vn">hotro@webix.vn</a></li>
+                <li><i class="bi bi-telephone"></i> <a href="tel:0900000000">0900 000 000</a></li>
+                <li><i class="bi bi-chat-dots"></i> <a asp-action="Contact">Trang liên hệ</a> hoặc ô chat góc màn hình</li>
+            </ul>
+        </section>
+    </article>
+</div>
+
+@section Scripts {
+    <script src="~/js/pages/legal.js" asp-append-version="true"></script>
+}

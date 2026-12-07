@@ -1,0 +1,61 @@
+@model List<WEBIX.Models.Order>
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+    var vi = new System.Globalization.CultureInfo("vi-VN");
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/components/sections.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/cart.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/order.css" asp-append-version="true" />
+}
+
+<section class="wx-page-head wx-shop-head">
+    <div class="wx-container">
+        <span class="wx-eyebrow"><i class="bi bi-receipt"></i> Tài khoản</span>
+        <h1>Đơn hàng của tôi</h1>
+    </div>
+</section>
+
+<section class="wx-section wx-shop-section">
+    <div class="wx-container">
+        @if (Model.Count == 0)
+        {
+            <div class="wx-shop-empty">
+                <i class="bi bi-receipt"></i>
+                <h2>Bạn chưa có đơn hàng nào</h2>
+                <p>Template đã mua sẽ hiện ở đây, kèm link tải khi đơn hoàn tất.</p>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="products" class="wx-btn wx-btn-primary">
+                    <i class="bi bi-grid"></i> Xem các template
+                </a>
+            </div>
+        }
+        else
+        {
+            <ul class="wx-order-list">
+                @foreach (var o in Model)
+                {
+                    var names = o.OrderDetails.Select(d => d.ProductName).ToList();
+                    <li>
+                        <a asp-action="Detail" asp-route-id="@o.Code" class="wx-order-row">
+                            <span class="wx-order-code">
+                                <strong>@o.Code</strong>
+                                <small>@o.CreatedAt.ToString("dd/MM/yyyy HH:mm")</small>
+                            </span>
+                            <span class="wx-order-items">
+                                @names.First()
+                                @if (names.Count > 1)
+                                {
+                                    <small>và @(names.Count - 1) template khác</small>
+                                }
+                            </span>
+                            <span class="wx-order-status @OrderStatus.CssClass(o.Status)">@OrderStatus.DisplayName(o.Status)</span>
+                            <strong class="wx-order-total">@o.Total.ToString("N0", vi) đ</strong>
+                            <i class="bi bi-chevron-right wx-order-go" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</section>

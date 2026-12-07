@@ -149,6 +149,23 @@
         object-position: top;
     }
 
+    /* Demo thật: iframe rộng bằng thiết bị thật, thu nhỏ bằng transform (product-detail.js) */
+    .wx-preview-frame {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        border: 0;
+        background: #fff;
+        transform-origin: 0 0;
+        opacity: 0;
+        transition: opacity .4s ease;
+    }
+
+    .wx-preview-screen.is-live .wx-preview-frame {
+        opacity: 1;
+    }
+
     .wx-preview-screen.is-tablet {
         width: 62%;
         aspect-ratio: 3 / 4;

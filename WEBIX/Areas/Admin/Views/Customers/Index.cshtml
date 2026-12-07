@@ -1,0 +1,91 @@
+@model List<WEBIX.ViewModel.Admin.CustomerRow>
+@{
+    ViewData["Title"] = "Khách hàng";
+    var vi = new System.Globalization.CultureInfo("vi-VN");
+}
+
+@* ============ THẺ THỐNG KÊ ============ *@
+<section class="wx-kpis wx-kpis-3" aria-label="Thống kê khách hàng">
+    <div class="wx-kpi">
+        <div class="wx-kpi-head">Khách hàng <i class="bi bi-people"></i></div>
+        <strong class="wx-kpi-value">@Model.Count</strong>
+        <small>@Model.Count(c => !c.IsActive) tài khoản đang bị khóa</small>
+    </div>
+    <div class="wx-kpi">
+        <div class="wx-kpi-head">Đã từng mua <i class="bi bi-bag-check"></i></div>
+        <strong class="wx-kpi-value">@Model.Count(c => c.Spent > 0)</strong>
+        <small>khách có đơn đã thanh toán</small>
+    </div>
+    <div class="wx-kpi">
+        <div class="wx-kpi-head">Chi tiêu trung bình <i class="bi bi-cash-stack"></i></div>
+        <strong class="wx-kpi-value">@((Model.Any(c => c.Spent > 0) ? Model.Where(c => c.Spent > 0).Average(c => c.Spent) : 0).ToString("N0", vi)) đ</strong>
+        <small>trên mỗi khách đã mua</small>
+    </div>
+</section>
+
+<section class="wx-panel">
+    <div class="wx-toolbar-admin">
+        <div class="wx-table-search">
+            <i class="bi bi-search"></i>
+            <input type="search" class="form-control" placeholder="Tìm theo tên, email..." data-table-search="#customerTable" aria-label="Tìm khách hàng" />
+        </div>
+        <select class="form-select" data-table-filter="#customerTable" data-filter-key="state" aria-label="Lọc theo trạng thái">
+            <option value="">Tất cả trạng thái</option>
+            <option value="active">Đang hoạt động</option>
+            <option value="locked">Đã khóa</option>
+        </select>
+        <span class="wx-toolbar-count" data-table-count="#customerTable" data-count-label="khách hàng"></span>
+    </div>
+
+    <div class="wx-table-wrap">
+        <table class="wx-table" id="customerTable" data-filter-table>
+            <thead>
+                <tr>
+                    <th>Khách hàng</th>
+                    <th class="num">Số đơn</th>
+                    <th class="num">Đã chi</th>
+                    <th>Đơn gần nhất</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr data-search="@c.Name @c.Email" data-state="@(c.IsActive ? "active" : "locked")">
+                        <td>
+                            <a class="wx-prod" asp-action="Details" asp-route-id="@c.Id">
+                                @Html.Avatar(c.Avatar, c.Name)
+                                <span>
+                                    <strong>@c.Name</strong>
+                                    <small>@c.Email</small>
+                                </span>
+                            </a>
+                        </td>
+                        <td class="num">@c.Orders</td>
+                        <td class="num"><strong>@c.Spent.ToString("N0", vi) đ</strong></td>
+                        <td>@(c.LastOrderAt?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td>
+                            @if (c.IsActive)
+                            {
+                                <span class="wx-status on">Đang hoạt động</span>
+                            }
+                            else
+                            {
+                                <span class="wx-status off">Đã khóa</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="wx-row-actions">
+                                <a asp-action="Details" asp-route-id="@c.Id" title="Xem chi tiết" aria-label="Xem @c.Name"><i class="bi bi-eye"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                <tr class="wx-table-empty-row" @(Model.Any() ? "hidden" : "")>
+                    <td colspan="6" class="wx-table-empty">Chưa có khách hàng nào.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

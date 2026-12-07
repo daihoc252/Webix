@@ -10,3 +10,9 @@ packages/
 # Biến môi trường riêng từng máy (chuỗi kết nối DB...) — không đưa lên GitHub
 .env
 !.env.example
+
+# Ảnh khách gửi qua chat
+WEBIX/wwwroot/uploads/
+
+# Mail chạy thử (.eml) + hộp thư giả lập khi chưa cấu hình Gmail
+WEBIX/App_Data/

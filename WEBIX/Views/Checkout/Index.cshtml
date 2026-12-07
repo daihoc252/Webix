@@ -1,0 +1,132 @@
+@model WEBIX.ViewModel.CheckoutViewModel
+@{
+    ViewData["Title"] = "Thanh toán";
+    var vi = new System.Globalization.CultureInfo("vi-VN");
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/components/sections.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/cart.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/checkout.css" asp-append-version="true" />
+}
+
+<section class="wx-page-head wx-shop-head">
+    <div class="wx-container">
+        <ol class="wx-steps" aria-label="Các bước mua hàng">
+            <li class="done"><span><i class="bi bi-check"></i></span> Giỏ hàng</li>
+            <li class="active"><span>2</span> Thanh toán</li>
+            <li><span>3</span> Nhận template</li>
+        </ol>
+        <h1>Thanh toán</h1>
+    </div>
+</section>
+
+<section class="wx-section wx-shop-section">
+    <div class="wx-container">
+        <form asp-action="Index" method="post" class="wx-shop" data-checkout-form novalidate>
+
+            <div class="wx-checkout-main">
+                <div asp-validation-summary="ModelOnly" class="wx-shop-flash err"></div>
+
+                @* ============ 1. THÔNG TIN NHẬN FILE ============ *@
+                <section class="wx-shop-panel">
+                    <h2><span class="wx-step-no">1</span> Thông tin nhận template</h2>
+                    <div class="wx-checkout-fields">
+                        <div>
+                            <label asp-for="CustomerName" class="form-label"></label>
+                            <input asp-for="CustomerName" class="form-control" autocomplete="name" />
+                            <span asp-validation-for="CustomerName" class="text-danger"></span>
+                        </div>
+                        <div>
+                            <label asp-for="Phone" class="form-label">Số điện thoại <small>(không bắt buộc)</small></label>
+                            <input asp-for="Phone" class="form-control" type="tel" autocomplete="tel" placeholder="09xx xxx xxx" />
+                            <span asp-validation-for="Phone" class="text-danger"></span>
+                        </div>
+                        <div class="full">
+                            <label asp-for="CustomerEmail" class="form-label"></label>
+                            <input asp-for="CustomerEmail" class="form-control" type="email" autocomplete="email" />
+                            <small class="wx-field-hint">Link tải template sẽ gửi tới email này.</small>
+                            <span asp-validation-for="CustomerEmail" class="text-danger"></span>
+                        </div>
+                        <div class="full">
+                            <label asp-for="Note" class="form-label">Ghi chú <small>(không bắt buộc)</small></label>
+                            <textarea asp-for="Note" class="form-control" rows="3" maxlength="500" placeholder="Ví dụ: cần xuất hóa đơn, muốn hỗ trợ cài đặt..."></textarea>
+                            <span asp-validation-for="Note" class="text-danger"></span>
+                        </div>
+                    </div>
+                </section>
+
+                @* ============ 2. PHƯƠNG THỨC THANH TOÁN ============ *@
+                <section class="wx-shop-panel">
+                    <h2><span class="wx-step-no">2</span> Phương thức thanh toán</h2>
+                    <div class="wx-pay-options" role="radiogroup" aria-label="Phương thức thanh toán">
+                        <label class="wx-pay-option">
+                            <input type="radio" asp-for="PaymentMethod" value="BankTransfer" />
+                            <span class="wx-pay-box">
+                                <i class="bi bi-bank"></i>
+                                <span>
+                                    <strong>Chuyển khoản ngân hàng</strong>
+                                    <small>Chuyển khoản qua app ngân hàng, ghi mã đơn ở nội dung</small>
+                                </span>
+                            </span>
+                        </label>
+                        <label class="wx-pay-option">
+                            <input type="radio" asp-for="PaymentMethod" value="Momo" />
+                            <span class="wx-pay-box">
+                                <i class="bi bi-wallet2"></i>
+                                <span>
+                                    <strong>Ví MoMo</strong>
+                                    <small>Chuyển tiền tới số điện thoại MoMo của WEBIX</small>
+                                </span>
+                            </span>
+                        </label>
+                    </div>
+                    <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+                    <p class="wx-pay-note">
+                        <i class="bi bi-info-circle"></i>
+                        Sau khi đặt hàng, bạn sẽ thấy số tài khoản và nội dung chuyển khoản.
+                        Nhân viên xác nhận tiền vào thì đơn chuyển sang "Đã thanh toán" và bạn nhận link tải.
+                    </p>
+                </section>
+            </div>
+
+            @* ============ TÓM TẮT ĐƠN ============ *@
+            <aside class="wx-summary" aria-label="Đơn hàng của bạn">
+                <h2>Đơn hàng của bạn</h2>
+                <ul class="wx-summary-items">
+                    @foreach (var l in Model.Lines)
+                    {
+                        <li>
+                            <span>
+                                @l.Name
+                                <small>Giấy phép @License.DisplayName(l.License).ToLower()</small>
+                            </span>
+                            <b>@l.Price.ToString("N0", vi) đ</b>
+                        </li>
+                    }
+                </ul>
+                <dl>
+                    <div class="total"><dt>Tổng cộng</dt><dd>@Model.Total.ToString("N0", vi) đ</dd></div>
+                </dl>
+
+                <label class="wx-terms">
+                    <input asp-for="AcceptTerms" />
+                    <span>Tôi đồng ý với <a asp-controller="Home" asp-action="Terms" asp-fragment="giay-phep" target="_blank">điều khoản giấy phép</a>: template cá nhân chỉ dùng cho 1 website của tôi, không bán lại file gốc.</span>
+                </label>
+                <span asp-validation-for="AcceptTerms" class="text-danger d-block mb-3"></span>
+
+                <button type="submit" class="wx-btn wx-btn-primary wx-btn-block" data-checkout-submit>
+                    <i class="bi bi-lock"></i> Đặt hàng
+                </button>
+                <a asp-controller="Cart" asp-action="Index" class="wx-summary-link">
+                    <i class="bi bi-arrow-left"></i> Quay lại giỏ hàng
+                </a>
+            </aside>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/pages/checkout.js" asp-append-version="true"></script>
+}

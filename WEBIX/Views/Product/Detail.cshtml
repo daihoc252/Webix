@@ -9,6 +9,10 @@
     // Hai loại giấy phép: giá thương mại = 3 lần giá cá nhân
     decimal personalPrice = p.Price;
     decimal commercialPrice = p.Price * 3;
+
+    // Demo nằm ngay trên web (wwwroot/demos/...) → nhúng trang demo chạy thật vào khung xem trước
+    bool liveDemo = p.DemoUrl?.StartsWith("/demos/") == true;
+    bool hasDemo = !string.IsNullOrEmpty(p.DemoUrl) && p.DemoUrl != "#";
 }
 
 @section Styles {
@@ -40,7 +44,7 @@
                     <div class="wx-dots"><span></span><span></span><span></span></div>
                     <div class="wx-preview-url">
                         <i class="bi bi-lock"></i>
-                        @(string.IsNullOrEmpty(p.DemoUrl) || p.DemoUrl == "#" ? $"demo.webix.vn/{p.Id}" : p.DemoUrl)
+                        @(hasDemo ? (liveDemo ? $"{Context.Request.Host}{p.DemoUrl}" : p.DemoUrl) : $"demo.webix.vn/{p.Id}")
                     </div>
                     <div class="wx-device" role="group" aria-label="Kích thước xem trước">
                         <button type="button" data-device="desktop" class="active" aria-label="Máy tính"><i class="bi bi-display"></i></button>
@@ -55,6 +59,11 @@
                         @if (!string.IsNullOrEmpty(p.Image))
                         {
                             <img src="@p.Image" alt="Ảnh xem trước @p.Name" />
+                        }
+                        @if (liveDemo)
+                        {
+                            @* Trang demo thật, thu nhỏ cho vừa khung (js/pages/product-detail.js tính tỉ lệ) *@
+                            <iframe class="wx-preview-frame" src="@p.DemoUrl" title="Demo @p.Name" loading="lazy" data-preview-frame></iframe>
                         }
                     </div>
                 </div>
@@ -141,7 +150,7 @@
                 </div>
             }
 
-            <form asp-controller="Cart" asp-action="Add" method="post" class="wx-buy-form">
+            <form asp-controller="Cart" asp-action="Add" method="post" class="wx-buy-form" data-cart-add>
                 <input type="hidden" name="id" value="@p.Id" />
 
                 <fieldset class="wx-license">

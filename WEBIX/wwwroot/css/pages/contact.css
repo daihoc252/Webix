@@ -1,0 +1,283 @@
+/* ============================================
+   WEBIX — PAGES/CONTACT.CSS
+   Riêng trang Liên hệ (Views/Home/Contact.cshtml).
+   Phần đầu trang (.wx-page-head) nằm ở css/components/sections.css.
+============================================ */
+
+
+/* 01. KHUNG 2 CỘT */
+
+.wx-contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 48px;
+    align-items: start;
+}
+
+
+/* 02. THÔNG TIN LIÊN HỆ */
+
+.wx-contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+}
+
+    .wx-contact-list li {
+        display: flex;
+        gap: 16px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .wx-contact-list i {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        color: var(--white);
+        font-size: 16px;
+    }
+
+    .wx-contact-list span {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--subtle);
+        font-size: 12px;
+    }
+
+    .wx-contact-list a,
+    .wx-contact-list strong {
+        color: var(--white);
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+        .wx-contact-list a:hover {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+.wx-contact-note {
+    display: flex;
+    gap: 14px;
+    margin-top: 28px;
+    padding: 18px 20px;
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+}
+
+    .wx-contact-note i {
+        color: var(--white);
+        font-size: 18px;
+    }
+
+    .wx-contact-note p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .wx-contact-note a {
+        color: var(--white);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+
+/* 03. FORM */
+
+.wx-contact-card {
+    padding: 36px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+    .wx-contact-card h2 {
+        margin-bottom: 24px;
+        font-size: 22px;
+    }
+
+/* Chủ đề dạng chip */
+.wx-topics {
+    margin: 0 0 24px;
+    padding: 0;
+    border: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+    .wx-topics legend {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+.wx-topic {
+    cursor: pointer;
+}
+
+    /* Ẩn ô tròn nhưng vẫn dùng được bằng bàn phím */
+    .wx-topic input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .wx-topic span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 14px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-pill);
+        color: var(--muted);
+        font-size: 13px;
+        transition: border-color var(--transition), background var(--transition), color var(--transition);
+    }
+
+    .wx-topic:hover span {
+        border-color: var(--border-hover);
+        color: var(--white);
+    }
+
+    .wx-topic input:checked + span {
+        background: var(--white);
+        border-color: var(--white);
+        color: var(--black);
+        font-weight: 600;
+    }
+
+    .wx-topic input:focus-visible + span {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+.wx-contact-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
+}
+
+    .wx-contact-fields .full {
+        grid-column: 1 / -1;
+    }
+
+    .wx-contact-fields label small {
+        color: var(--subtle);
+        font-weight: 400;
+    }
+
+    .wx-contact-fields textarea {
+        resize: vertical;
+        min-height: 140px;
+    }
+
+.wx-contact-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+    .wx-contact-meta small {
+        margin-left: auto;
+        color: var(--subtle);
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+        .wx-contact-meta small.is-near {
+            color: var(--danger);
+        }
+
+.wx-contact-submit {
+    margin-top: 24px;
+    padding: 0 28px;
+}
+
+    .wx-contact-submit:disabled {
+        opacity: .6;
+        cursor: wait;
+    }
+
+
+/* 04. GỬI THÀNH CÔNG */
+
+.wx-contact-success {
+    padding: 24px 0;
+    text-align: center;
+}
+
+.wx-contact-success-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--black);
+    font-size: 30px;
+}
+
+.wx-contact-success h2 {
+    margin-bottom: 10px !important;
+}
+
+.wx-contact-success p {
+    max-width: 400px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.wx-contact-success-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+    .wx-contact-success-actions .wx-btn {
+        flex: none;
+        padding: 0 22px;
+    }
+
+
+/* 05. RESPONSIVE */
+
+@media (max-width: 900px) {
+    .wx-contact {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    /* Màn hình nhỏ: form lên trước, thông tin xuống dưới */
+    .wx-contact-card {
+        order: -1;
+    }
+}
+
+@media (max-width: 560px) {
+    .wx-contact-card {
+        padding: 24px 18px;
+    }
+
+    .wx-contact-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .wx-contact-submit {
+        width: 100%;
+    }
+
+    .wx-contact-success-actions {
+        flex-direction: column;
+    }
+}

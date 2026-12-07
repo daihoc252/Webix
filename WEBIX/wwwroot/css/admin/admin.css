@@ -135,9 +135,14 @@
     border-top: 1px solid var(--border);
 }
 
-    .wx-side-user div {
+    .wx-side-user div,
+    .wx-side-user > a {
         flex: 1;
         min-width: 0;
+    }
+
+    .wx-side-user > a:hover strong {
+        text-decoration: underline;
     }
 
     .wx-side-user strong {
@@ -185,6 +190,49 @@
     color: var(--black);
     font-size: 13px;
     font-weight: 700;
+}
+
+/* Avatar có ảnh (Helpers/AvatarHtml.cs thêm class has-img) */
+.wx-avatar.has-img {
+    overflow: hidden;
+    background: var(--panel-hover);
+}
+
+    .wx-avatar.has-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+/* Trang Tài khoản của tôi: khung đổi ảnh đại diện */
+.wx-avatar-xl {
+    width: 88px;
+    height: 88px;
+    font-size: 32px;
+}
+
+.wx-avatar-edit {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+    .wx-avatar-edit .wx-hint {
+        margin: 0 0 12px;
+    }
+
+    .wx-avatar-edit label.wx-btn {
+        cursor: pointer;
+    }
+
+.wx-inline-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.wx-avatar.is-uploading img {
+    opacity: .5;
 }
 
 .wx-side-backdrop {
@@ -893,6 +941,279 @@
 }
 
 
+/* 09c. DANH MỤC, KHÁCH HÀNG, ĐƠN HÀNG, TÀI KHOẢN */
+
+/* Số đơn cần xử lý cạnh menu Đơn hàng */
+.wx-side-count {
+    margin-left: auto;
+    min-width: 20px;
+    padding: 1px 6px;
+    border-radius: var(--radius-pill);
+    background: var(--danger);
+    color: var(--black);
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Thông báo lỗi (TempData["Error"]) */
+.wx-flash-error {
+    border-color: rgba(214,138,138,.4);
+    background: rgba(214,138,138,.08);
+    color: var(--danger);
+}
+
+.wx-kpis-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wx-panel-narrow {
+    max-width: 640px;
+}
+
+/* Thanh lượt bán nhỏ trong bảng danh mục */
+.wx-inline-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 140px;
+}
+
+    .wx-inline-bar span {
+        height: 6px;
+        border-radius: var(--radius-pill);
+        background: var(--white);
+        min-width: 2px;
+    }
+
+    .wx-inline-bar em {
+        font-style: normal;
+        font-size: 12px;
+        color: var(--muted);
+    }
+
+.wx-link-count {
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Ô bảng 2 dòng (tên + email, mã đơn + ngày) */
+.wx-cell-stack strong,
+.wx-order-code strong {
+    display: block;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wx-cell-stack small,
+.wx-order-code small {
+    display: block;
+    margin-top: 2px;
+    color: var(--subtle);
+    font-size: 11px;
+}
+
+.wx-order-code:hover strong {
+    text-decoration: underline;
+}
+
+.wx-cell-clip {
+    max-width: 240px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--muted);
+}
+
+/* Badge trạng thái đơn */
+.wx-order-pending {
+    color: #d9b36c;
+    border-color: rgba(217,179,108,.4);
+}
+
+.wx-order-paid {
+    color: #8fb3d9;
+    border-color: rgba(143,179,217,.4);
+}
+
+.wx-order-completed {
+    color: var(--success);
+    border-color: rgba(139,175,150,.4);
+}
+
+.wx-order-cancelled {
+    color: var(--subtle);
+    text-decoration: line-through;
+}
+
+.wx-badge-lg {
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Chi tiết đơn */
+.wx-table tfoot td {
+    padding-top: 16px;
+    padding-bottom: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.wx-total {
+    color: var(--white);
+    font-size: 18px;
+}
+
+.wx-next-step {
+    display: flex;
+    gap: 10px;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+    .wx-next-step i {
+        color: var(--white);
+    }
+
+/* Danh sách quyền ở trang Tài khoản của tôi */
+.wx-perm-list {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+    .wx-perm-list li {
+        display: flex;
+        gap: 10px;
+        color: var(--subtle);
+        font-size: 12px;
+        text-decoration: line-through;
+    }
+
+        .wx-perm-list li::before {
+            content: "✕";
+            width: 12px;
+            color: var(--subtle);
+        }
+
+        .wx-perm-list li.yes {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+            .wx-perm-list li.yes::before {
+                content: "✓";
+                color: var(--success);
+            }
+
+
+/* Ô nhập bị khóa (ví dụ email ở trang Tài khoản của tôi) */
+.wx-admin .form-control:disabled {
+    background: var(--bg);
+    border-color: var(--border);
+    color: var(--subtle);
+    cursor: not-allowed;
+}
+
+.wx-order-code small {
+    white-space: nowrap;
+}
+
+
+/* 09d. TIN NHẮN LIÊN HỆ */
+
+/* Tin chưa xử lý: vạch trắng bên trái */
+.wx-table tr.wx-row-new td:first-child {
+    box-shadow: inset 2px 0 0 var(--white);
+}
+
+.wx-table tr.wx-row-new strong {
+    color: var(--white);
+}
+
+.wx-status.wait::before {
+    background: #d9b36c;
+}
+
+.wx-message {
+    margin: 0;
+    color: var(--white);
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;        /* giữ xuống dòng khách đã gõ */
+    overflow-wrap: anywhere;
+}
+
+.wx-detail-compact {
+    grid-template-columns: 96px minmax(0, 1fr);
+}
+
+.wx-panel-head h2 i {
+    margin-right: 6px;
+}
+
+
+/* 09e. THÔNG BÁO CHAT MỚI (js/admin/chat-notify.js) */
+
+.wx-side-count[hidden] {
+    display: none;
+}
+
+.wx-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1100;
+    width: min(340px, calc(100vw - 32px));
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--white);
+    color: var(--black);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 18px 50px rgba(0,0,0,.5);
+    animation: wx-toast-in .25s ease;
+}
+
+    .wx-toast:hover {
+        color: var(--black);
+    }
+
+    .wx-toast i {
+        font-size: 20px;
+    }
+
+    .wx-toast strong {
+        display: block;
+        font-size: 13px;
+    }
+
+    .wx-toast span {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 12px;
+        color: #444;
+    }
+
+@keyframes wx-toast-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+}
+
+
 /* 10. RESPONSIVE */
 
 @media (max-width: 1200px) {
@@ -976,4 +1297,95 @@
     .wx-role-grid {
         grid-template-columns: 1fr;
     }
+}
+
+@media (max-width: 760px) {
+    .wx-kpis-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Trang Giao dịch (Areas/Admin/Views/Transactions) ===== */
+.wx-tx-top {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+    .wx-tx-top.has-sim {
+        grid-template-columns: 1.4fr 1fr;
+    }
+
+.wx-tx-steps {
+    margin: 0;
+    padding-left: 38px;
+    display: grid;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+    .wx-tx-steps strong, .wx-tx-steps code {
+        color: var(--white);
+    }
+
+    .wx-tx-steps code {
+        word-break: break-all;
+    }
+
+.wx-simulate {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+}
+
+    .wx-simulate input[name="content"], .wx-simulate-hint {
+        grid-column: 1 / -1;
+    }
+
+.wx-simulate-hint {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+@media (max-width: 991px) {
+    .wx-tx-top.has-sim {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* File template hiện tại trong form sản phẩm (_ProductForm.cshtml) */
+.wx-file-current {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+    .wx-file-current > i {
+        font-size: 18px;
+        color: var(--white);
+    }
+
+    .wx-file-current strong {
+        color: var(--white);
+        word-break: break-all;
+    }
+
+.wx-file-remove {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    white-space: nowrap;
+    cursor: pointer;
 }

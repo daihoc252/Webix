@@ -46,9 +46,13 @@
             <a href="@(string.IsNullOrEmpty(Model.DemoUrl) ? "#" : Model.DemoUrl)" target="_blank" rel="noopener" class="wx-btn wx-btn-ghost">
                 <i class="bi bi-eye"></i> Demo
             </a>
-            <a asp-controller="Cart" asp-action="Add" asp-route-id="@Model.Id" class="wx-btn wx-btn-primary">
-                <i class="bi bi-bag-plus"></i> Thêm vào giỏ
-            </a>
+            @* Thêm vào giỏ (giấy phép cá nhân). js/site.js gửi ngầm, không tải lại trang *@
+            <form asp-controller="Cart" asp-action="Add" method="post" class="wx-card-cart" data-cart-add>
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="wx-btn wx-btn-primary">
+                    <i class="bi bi-bag-plus"></i> Thêm vào giỏ
+                </button>
+            </form>
         </div>
     </div>
 </article>

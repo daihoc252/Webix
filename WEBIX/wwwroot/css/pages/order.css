@@ -1,0 +1,295 @@
+/* ============================================
+   WEBIX — PAGES/ORDER.CSS
+   Riêng trang Đơn hàng của tôi (Views/Order/Index.cshtml, Detail.cshtml)
+   Dùng cùng css/pages/cart.css (+ checkout.css ở trang chi tiết)
+
+   01. Nhãn trạng thái
+   02. Danh sách đơn
+   03. Chi tiết đơn: tiến trình, template, hủy
+============================================ */
+
+
+/* 01. NHÃN TRẠNG THÁI (class từ Helpers/OrderStatus.cs: wx-order-pending...) */
+
+.wx-order-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid var(--border-hover);
+    border-radius: var(--radius-pill);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+    .wx-order-status::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .wx-order-status.wx-order-pending {
+        color: #D9B36C;
+        border-color: rgba(217, 179, 108, .4);
+    }
+
+    .wx-order-status.wx-order-paid {
+        color: #8F9FBF;
+        border-color: rgba(143, 159, 191, .4);
+    }
+
+    .wx-order-status.wx-order-completed {
+        color: var(--success);
+        border-color: rgba(139, 175, 150, .4);
+    }
+
+    .wx-order-status.wx-order-cancelled {
+        color: var(--subtle);
+    }
+
+.wx-shop-head h1 .wx-order-status {
+    margin-left: 10px;
+    font-size: 12px;
+}
+
+
+/* 02. DANH SÁCH ĐƠN */
+
+.wx-order-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+}
+
+    .wx-order-list li + li {
+        border-top: 1px solid var(--border);
+    }
+
+.wx-order-row {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr) 140px 130px 16px;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 20px;
+    transition: background var(--transition);
+}
+
+    .wx-order-row:hover {
+        background: var(--panel-hover);
+    }
+
+.wx-order-code strong {
+    display: block;
+    font-size: 14px;
+}
+
+.wx-order-code small,
+.wx-order-items small {
+    display: block;
+    margin-top: 2px;
+    color: var(--subtle);
+    font-size: 12px;
+}
+
+.wx-order-items {
+    overflow: hidden;
+    font-size: 13px;
+    text-overflow: ellipsis;
+}
+
+.wx-order-total {
+    font-size: 14px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.wx-order-go {
+    color: var(--subtle);
+}
+
+
+/* 03. CHI TIẾT ĐƠN */
+
+.wx-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+    .wx-back-link:hover {
+        color: var(--white);
+    }
+
+.wx-order-date {
+    margin: 8px 0 0;
+    color: var(--subtle);
+    font-size: 13px;
+}
+
+/* Tiến trình 3 bước */
+.wx-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0;
+    padding: 20px;
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+}
+
+    .wx-track li {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        color: var(--subtle);
+        font-size: 12px;
+        font-weight: 500;
+        text-align: center;
+    }
+
+        /* Đường nối giữa các bước */
+        .wx-track li + li::before {
+            content: "";
+            position: absolute;
+            top: 18px;
+            right: 50%;
+            width: 100%;
+            height: 1px;
+            background: var(--border-hover);
+            z-index: 0;
+        }
+
+    .wx-track span {
+        position: relative;
+        z-index: 1;
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--border-hover);
+        border-radius: 50%;
+        background: var(--panel);
+        font-size: 15px;
+    }
+
+    .wx-track li.done {
+        color: var(--white);
+    }
+
+        .wx-track li.done span {
+            border-color: var(--white);
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .wx-track li.done + li.done::before {
+            background: var(--white);
+        }
+
+/* Template trong đơn */
+.wx-order-lines {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+    .wx-order-lines li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 0;
+        border-top: 1px solid var(--border);
+    }
+
+        .wx-order-lines li:first-child {
+            padding-top: 0;
+            border-top: 0;
+        }
+
+    .wx-order-lines strong {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .wx-order-lines a:hover strong {
+        color: var(--muted);
+    }
+
+    .wx-order-lines small {
+        display: block;
+        margin-top: 3px;
+        color: var(--subtle);
+        font-size: 12px;
+    }
+
+.wx-order-nolink {
+    color: var(--subtle);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.wx-link-danger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--subtle);
+    font-size: 12px;
+}
+
+    .wx-link-danger:hover {
+        color: var(--danger);
+    }
+
+.wx-summary-help {
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.wx-summary dd {
+    overflow-wrap: anywhere;
+}
+
+
+@media (max-width: 860px) {
+    .wx-order-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 12px;
+    }
+
+    .wx-order-items {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .wx-order-total {
+        grid-row: 3;
+        text-align: left;
+    }
+
+    .wx-order-go {
+        display: none;
+    }
+}

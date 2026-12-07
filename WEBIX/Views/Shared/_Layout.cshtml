@@ -1,4 +1,8 @@
-﻿
+﻿@inject WEBIX.Services.WishlistStore Wishlist
+@{
+    // Mã template đã ♥ (database nếu đã đăng nhập, cookie nếu chưa) → nút ♥ + số trên icon menu
+    var wishIds = await Wishlist.IdsAsync();
+}
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -35,11 +39,17 @@
           href="~/css/layout.css"
           asp-append-version="true" />
 
+    @* Ô chat góc màn hình: chỉ cho khách (nhân viên trả lời ở /Admin/Chat) *@
+    @if (!User.IsStaff())
+    {
+        <link rel="stylesheet" href="~/css/components/chat-widget.css" asp-append-version="true" />
+    }
+
     @* CSS riêng của từng trang: khai báo bằng section Styles trong View *@
     @await RenderSectionAsync("Styles", required: false)
 </head>
 
-<body>
+<body data-wish-ids="@string.Join(",", wishIds)">
 
     <!-- NAVIGATION -->
     <header class="wx-nav">
@@ -76,16 +86,21 @@
 
                 <a asp-controller="Wishlist"
                    asp-action="Index"
-                   class="wx-icon-link"
-                   aria-label="Yêu thích">
+                   class="wx-icon-link wx-cart-link"
+                   aria-label="Yêu thích (@wishIds.Count)">
                     <i class="bi bi-heart"></i>
+                    @* Số template đã ♥: js/components/template-card.js cập nhật khi bấm ♥ *@
+                    <span class="wx-cart-count" data-wish-count @(wishIds.Count == 0 ? "hidden" : "")>@wishIds.Count</span>
                 </a>
 
+                @{ int cartCount = WEBIX.Helpers.CartCookie.Count(Context.Request); }
                 <a asp-controller="Cart"
                    asp-action="Index"
-                   class="wx-icon-link"
-                   aria-label="Giỏ hàng">
+                   class="wx-icon-link wx-cart-link"
+                   aria-label="Giỏ hàng (@cartCount)">
                     <i class="bi bi-bag"></i>
+                    @* Số template trong giỏ: js/site.js cập nhật khi thêm vào giỏ *@
+                    <span class="wx-cart-count" data-cart-count @(cartCount == 0 ? "hidden" : "")>@cartCount</span>
                 </a>
 
                 @if (User.Identity?.IsAuthenticated == true)
@@ -102,10 +117,11 @@
                         </a>
                     }
 
-                    <span class="wx-username">
-                        <i class="bi bi-person-circle"></i>
-                        @User.Identity.Name
-                    </span>
+                    @* Tên + ảnh đại diện → trang Tài khoản của tôi *@
+                    <a asp-controller="Account" asp-action="Profile" class="wx-username" title="Tài khoản của tôi">
+                        @Html.Avatar(User.GetAvatar(), User.Identity.Name, "wx-nav-avatar")
+                        <span>@User.Identity.Name</span>
+                    </a>
 
                     <form asp-controller="Account"
                           asp-action="Logout"
@@ -151,12 +167,20 @@
                         Templates
                     </a>
 
+                    <a asp-controller="Home" asp-action="About">
+                        Giới thiệu
+                    </a>
+
+                    <a asp-controller="Home" asp-action="Contact">
+                        Liên hệ
+                    </a>
+
                     <a asp-controller="Cart" asp-action="Index">
-                        Giỏ hàng
+                        Giỏ hàng @(cartCount > 0 ? $"({cartCount})" : "")
                     </a>
 
                     <a asp-controller="Wishlist" asp-action="Index">
-                        Yêu thích
+                        Yêu thích @(wishIds.Count > 0 ? $"({wishIds.Count})" : "")
                     </a>
 
                     @if (User.Identity?.IsAuthenticated == true)
@@ -167,6 +191,14 @@
                                 Quản trị
                             </a>
                         }
+
+                        <a asp-controller="Account" asp-action="Profile">
+                            Tài khoản của tôi
+                        </a>
+
+                        <a asp-controller="Order" asp-action="Index">
+                            Đơn hàng của tôi
+                        </a>
 
                         <form asp-controller="Account"
                               asp-action="Logout"
@@ -197,6 +229,12 @@
         @RenderBody()
     </main>
 
+    <!-- CHAT TRỰC TUYẾN -->
+    @if (!User.IsStaff())
+    {
+        <partial name="_ChatWidget" />
+    }
+
     <!-- FOOTER -->
     <footer class="wx-footer">
         <div class="wx-footer-inner">
@@ -219,13 +257,14 @@
                     <div>
                         <h4>Explore</h4>
                         <a href="/#products">Templates</a>
-                        <a href="/#about">About us</a>
+                        <a asp-controller="Home" asp-action="About">Giới thiệu</a>
+                        <a asp-controller="Home" asp-action="Contact">Liên hệ</a>
                     </div>
 
                     <div>
                         <h4>Information</h4>
-                        <a href="#">Terms of service</a>
-                        <a href="#">Privacy policy</a>
+                        <a asp-controller="Home" asp-action="Terms">Điều khoản dịch vụ</a>
+                        <a asp-controller="Home" asp-action="Privacy">Chính sách bảo mật</a>
                     </div>
                 </div>
 
@@ -237,12 +276,15 @@
                 </span>
 
                 <span>
-                    BUILT FOR CREATORS.
+                    WEBIX with FA STUDIO
                 </span>
             </div>
 
         </div>
     </footer>
+
+    @* Mã chống giả mạo cho các lệnh gửi bằng fetch không có form (nút ♥) *@
+    <form id="wx-af" hidden>@Html.AntiForgeryToken()</form>
 
     <!-- SCRIPTS -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
@@ -252,6 +294,13 @@
     <!-- JS dùng chung: navbar, menu mobile -->
     <script src="~/js/site.js"
             asp-append-version="true"></script>
+
+    @* Chat trực tuyến: thư viện SignalR + xử lý ô chat *@
+    @if (!User.IsStaff())
+    {
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+        <script src="~/js/components/chat-widget.js" asp-append-version="true"></script>
+    }
 
     @* JS riêng của từng trang: khai báo bằng section Scripts trong View *@
     @await RenderSectionAsync("Scripts", required: false)

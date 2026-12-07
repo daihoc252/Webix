@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@inject WEBIX.Models.WebixdbContext Db
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
@@ -25,6 +26,21 @@
     @{
         string controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
         string Active(string name) => controller == name ? "active" : "";
+
+        // Số đơn cần xử lý (chờ thanh toán + chờ gửi file) hiện cạnh menu Đơn hàng
+        int ordersToHandle = User.CanManageOrders()
+            ? Db.Orders.Count(o => o.Status == OrderStatus.Pending || o.Status == OrderStatus.Paid)
+            : 0;
+
+        // Các cuộc chat có tin của khách chưa đọc
+        var chatUnreadIds = User.CanManageOrders()
+            ? Db.ChatMessages.Where(m => !m.FromStaff && !m.IsRead).Select(m => m.ConversationId).Distinct().ToList()
+            : new List<int>();
+
+        // Số tin nhắn liên hệ chưa xử lý
+        int newMessages = User.CanManageOrders()
+            ? Db.ContactMessages.Count(m => !m.IsHandled)
+            : 0;
     }
 
     @* ============ SIDEBAR ============ *@
@@ -43,9 +59,45 @@
             <a class="@Active("Products")" asp-area="Admin" asp-controller="Products" asp-action="Index">
                 <i class="bi bi-box-seam"></i> Sản phẩm
             </a>
-            <span class="wx-side-soon"><i class="bi bi-tags"></i> Danh mục <em>Sắp có</em></span>
-            <span class="wx-side-soon"><i class="bi bi-people"></i> Khách hàng <em>Sắp có</em></span>
-            <span class="wx-side-soon"><i class="bi bi-receipt"></i> Đơn hàng <em>Sắp có</em></span>
+            <a class="@Active("Categories")" asp-area="Admin" asp-controller="Categories" asp-action="Index">
+                <i class="bi bi-tags"></i> Danh mục
+            </a>
+
+            @if (User.CanManageOrders())
+            {
+                <div class="wx-side-label">Bán hàng</div>
+                <a class="@Active("Chat")" asp-area="Admin" asp-controller="Chat" asp-action="Index">
+                    <i class="bi bi-chat-dots"></i> Chat trực tuyến
+                    <em class="wx-side-count" data-chat-side-badge data-unread-ids="@string.Join(",", chatUnreadIds)"
+                        title="Cuộc trò chuyện có tin chưa đọc" @(chatUnreadIds.Count == 0 ? "hidden" : "")>@chatUnreadIds.Count</em>
+                </a>
+                <a class="@Active("Orders")" asp-area="Admin" asp-controller="Orders" asp-action="Index">
+                    <i class="bi bi-receipt"></i> Đơn hàng
+                    @if (ordersToHandle > 0)
+                    {
+                        <em class="wx-side-count" title="Đơn chờ thanh toán / chờ gửi file">@ordersToHandle</em>
+                    }
+                </a>
+                <a class="@Active("Transactions")" asp-area="Admin" asp-controller="Transactions" asp-action="Index">
+                    <i class="bi bi-bank"></i> Giao dịch
+                </a>
+            }
+            @if (User.CanManageOrders())
+            {
+                <a class="@Active("Contacts")" asp-area="Admin" asp-controller="Contacts" asp-action="Index">
+                    <i class="bi bi-envelope"></i> Tin nhắn
+                    @if (newMessages > 0)
+                    {
+                        <em class="wx-side-count" title="Tin nhắn chưa xử lý">@newMessages</em>
+                    }
+                </a>
+            }
+            @if (User.CanViewCustomers())
+            {
+                <a class="@Active("Customers")" asp-area="Admin" asp-controller="Customers" asp-action="Index">
+                    <i class="bi bi-people"></i> Khách hàng
+                </a>
+            }
 
             @* Chỉ Admin gốc mới thấy mục quản lý tài khoản nhân viên *@
             @if (User.CanManageStaff())
@@ -57,17 +109,20 @@
             }
 
             <div class="wx-side-label">Khác</div>
+            <a class="@Active("Profile")" asp-area="Admin" asp-controller="Profile" asp-action="Index">
+                <i class="bi bi-person-circle"></i> Tài khoản của tôi
+            </a>
             <a asp-area="" asp-controller="Home" asp-action="Index" target="_blank">
                 <i class="bi bi-box-arrow-up-right"></i> Xem trang web
             </a>
         </nav>
 
         <div class="wx-side-user">
-            <span class="wx-avatar">@(User.Identity?.Name?.Substring(0, 1).ToUpper() ?? "A")</span>
-            <div>
+            @Html.Avatar(User.GetAvatar(), User.Identity?.Name)
+            <a asp-area="Admin" asp-controller="Profile" asp-action="Index" title="Tài khoản của tôi">
                 <strong>@User.Identity?.Name</strong>
                 <small>@AppRoles.DisplayName(User.GetRole())</small>
-            </div>
+            </a>
             <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
                 <button type="submit" aria-label="Đăng xuất" title="Đăng xuất"><i class="bi bi-box-arrow-right"></i></button>
             </form>
@@ -104,6 +159,14 @@
                 </div>
             }
 
+            @if (TempData["Error"] != null)
+            {
+                <div class="wx-flash wx-flash-error" role="alert">
+                    <i class="bi bi-exclamation-circle"></i> @TempData["Error"]
+                    <button type="button" data-close-flash aria-label="Đóng"><i class="bi bi-x"></i></button>
+                </div>
+            }
+
             @RenderBody()
         </main>
     </div>
@@ -113,6 +176,13 @@
 
     @* JS dùng chung trang quản trị: mở/đóng sidebar, tìm kiếm bảng, xem trước ảnh *@
     <script src="~/js/admin/admin.js" asp-append-version="true"></script>
+
+    @* Báo chat mới ở mọi trang admin (trừ trang Chat, trang đó tự xử lý) *@
+    @if (User.CanManageOrders() && controller != "Chat")
+    {
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+        <script src="~/js/admin/chat-notify.js" asp-append-version="true"></script>
+    }
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

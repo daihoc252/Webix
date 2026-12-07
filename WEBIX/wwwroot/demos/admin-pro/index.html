@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tổng quan — Admin Pro</title>
+    <meta name="description" content="Admin Pro — template trang quản trị dùng Bootstrap 5 + Chart.js." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+<div class="ap-shell">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="ap-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-label="Menu quản trị">
+        <div class="ap-logo"><span><i class="bi bi-lightning-charge-fill"></i></span> Admin<b>Pro</b>
+            <button type="button" class="btn-close d-lg-none ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Đóng"></button>
+        </div>
+        <nav class="ap-menu">
+            <p>Chính</p>
+            <a href="#" class="active"><i class="bi bi-grid-1x2"></i> Tổng quan</a>
+            <a href="#"><i class="bi bi-bag"></i> Đơn hàng <span class="badge">12</span></a>
+            <a href="#"><i class="bi bi-box-seam"></i> Sản phẩm</a>
+            <a href="#"><i class="bi bi-people"></i> Khách hàng</a>
+            <a href="#"><i class="bi bi-bar-chart-line"></i> Báo cáo</a>
+            <p>Hệ thống</p>
+            <a href="#"><i class="bi bi-chat-dots"></i> Tin nhắn <span class="badge">3</span></a>
+            <a href="#"><i class="bi bi-gear"></i> Cài đặt</a>
+        </nav>
+        <div class="ap-upgrade">
+            <b>Gói Pro</b>
+            <p>Còn 12 ngày dùng thử. Nâng cấp để mở báo cáo nâng cao.</p>
+            <a href="#" class="btn btn-sm btn-light w-100">Nâng cấp</a>
+        </div>
+    </aside>
+
+    <!-- ========== MAIN ========== -->
+    <div class="ap-main">
+        <header class="ap-topbar">
+            <button class="btn ap-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Mở menu"><i class="bi bi-list"></i></button>
+            <div class="ap-search"><i class="bi bi-search"></i><input type="search" placeholder="Tìm đơn hàng, khách hàng…" aria-label="Tìm kiếm" id="globalSearch" /><kbd>/</kbd></div>
+            <div class="ms-auto d-flex align-items-center gap-1">
+                <button class="btn ap-icon" id="themeBtn" aria-label="Đổi giao diện sáng tối"><i class="bi bi-moon"></i></button>
+                <div class="dropdown">
+                    <button class="btn ap-icon position-relative" data-bs-toggle="dropdown" aria-label="Thông báo"><i class="bi bi-bell"></i><span class="ap-dot"></span></button>
+                    <div class="dropdown-menu dropdown-menu-end ap-notify">
+                        <h6 class="dropdown-header">Thông báo</h6>
+                        <a class="dropdown-item" href="#"><i class="bi bi-bag-check text-success"></i><span>Đơn #1048 đã thanh toán<small>2 phút trước</small></span></a>
+                        <a class="dropdown-item" href="#"><i class="bi bi-person-plus text-primary"></i><span>Khách hàng mới: Lê Hoa<small>15 phút trước</small></span></a>
+                        <a class="dropdown-item" href="#"><i class="bi bi-exclamation-triangle text-warning"></i><span>Sản phẩm “Ly sứ” sắp hết hàng<small>1 giờ trước</small></span></a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="btn ap-user" data-bs-toggle="dropdown"><span>TV</span><b class="d-none d-md-inline">Trần Vy</b><i class="bi bi-chevron-down"></i></button>
+                    <ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">Hồ sơ</a></li><li><a class="dropdown-item" href="#">Cài đặt</a></li><li><hr class="dropdown-divider" /></li><li><a class="dropdown-item" href="#">Đăng xuất</a></li></ul>
+                </div>
+            </div>
+        </header>
+
+        <main class="ap-content">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                <div><h1 class="ap-h1">Chào buổi sáng, Vy 👋</h1><p class="ap-muted mb-0">Đây là tình hình cửa hàng của bạn hôm nay.</p></div>
+                <div class="d-flex gap-2">
+                    <select class="form-select form-select-sm" id="range" aria-label="Khoảng thời gian"><option value="7">7 ngày qua</option><option value="30" selected>30 ngày qua</option><option value="90">90 ngày qua</option></select>
+                    <button class="btn btn-sm ap-btn text-nowrap" id="exportBtn"><i class="bi bi-download"></i> Xuất CSV</button>
+                </div>
+            </div>
+
+            <!-- KPI -->
+            <div class="row g-3 mb-3">
+                <div class="col-sm-6 col-xl-3"><div class="ap-card ap-kpi"><div class="ap-kpi-ico" style="--c:#4f46e5"><i class="bi bi-currency-dollar"></i></div><p>Doanh thu</p><b data-kpi="revenue">248,5 tr</b><span class="up"><i class="bi bi-arrow-up-right"></i> 12,4%</span></div></div>
+                <div class="col-sm-6 col-xl-3"><div class="ap-card ap-kpi"><div class="ap-kpi-ico" style="--c:#0ea5e9"><i class="bi bi-bag"></i></div><p>Đơn hàng</p><b data-kpi="orders">1.284</b><span class="up"><i class="bi bi-arrow-up-right"></i> 8,1%</span></div></div>
+                <div class="col-sm-6 col-xl-3"><div class="ap-card ap-kpi"><div class="ap-kpi-ico" style="--c:#10b981"><i class="bi bi-people"></i></div><p>Khách mới</p><b data-kpi="customers">342</b><span class="up"><i class="bi bi-arrow-up-right"></i> 3,2%</span></div></div>
+                <div class="col-sm-6 col-xl-3"><div class="ap-card ap-kpi"><div class="ap-kpi-ico" style="--c:#f59e0b"><i class="bi bi-arrow-return-left"></i></div><p>Tỉ lệ hoàn</p><b data-kpi="refund">1,8%</b><span class="down"><i class="bi bi-arrow-down-right"></i> 0,4%</span></div></div>
+            </div>
+
+            <!-- Charts -->
+            <div class="row g-3 mb-3">
+                <div class="col-xl-8">
+                    <div class="ap-card h-100">
+                        <div class="ap-card-head"><h2>Doanh thu</h2><div class="ap-legend"><span style="--c:#4f46e5">Năm nay</span><span style="--c:#cbd5e1">Năm trước</span></div></div>
+                        <div class="ap-chart"><canvas id="revenueChart" aria-label="Biểu đồ doanh thu" role="img"></canvas></div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                    <div class="ap-card h-100">
+                        <div class="ap-card-head"><h2>Theo kênh bán</h2></div>
+                        <div class="ap-chart ap-chart-sm"><canvas id="channelChart" aria-label="Biểu đồ kênh bán" role="img"></canvas></div>
+                        <ul class="ap-channels">
+                            <li><i style="--c:#4f46e5"></i>Website<b>48%</b></li>
+                            <li><i style="--c:#0ea5e9"></i>Sàn TMĐT<b>32%</b></li>
+                            <li><i style="--c:#10b981"></i>Cửa hàng<b>14%</b></li>
+                            <li><i style="--c:#f59e0b"></i>Mạng xã hội<b>6%</b></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders + top products -->
+            <div class="row g-3">
+                <div class="col-xl-8">
+                    <div class="ap-card">
+                        <div class="ap-card-head">
+                            <h2>Đơn hàng gần đây</h2>
+                            <div class="btn-group btn-group-sm ap-seg" role="group" aria-label="Lọc trạng thái">
+                                <button class="btn active" data-status="all">Tất cả</button>
+                                <button class="btn" data-status="paid">Đã thanh toán</button>
+                                <button class="btn" data-status="pending">Chờ xử lý</button>
+                                <button class="btn" data-status="cancel">Đã hủy</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table ap-table align-middle mb-0">
+                                <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Ngày</th><th class="text-end">Tổng</th><th>Trạng thái</th></tr></thead>
+                                <tbody id="orders"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                    <div class="ap-card h-100">
+                        <div class="ap-card-head"><h2>Bán chạy</h2><a href="#" class="ap-link">Xem tất cả</a></div>
+                        <ul class="ap-top">
+                            <li><span class="ap-thumb" style="--c:#e0e7ff">☕</span><div><b>Ly sứ men lam</b><small>412 đã bán</small><div class="progress"><div class="progress-bar" style="width:92%"></div></div></div></li>
+                            <li><span class="ap-thumb" style="--c:#dcfce7">🌿</span><div><b>Chậu cây mini</b><small>338 đã bán</small><div class="progress"><div class="progress-bar" style="width:76%"></div></div></div></li>
+                            <li><span class="ap-thumb" style="--c:#fef3c7">🕯️</span><div><b>Nến thơm quế</b><small>276 đã bán</small><div class="progress"><div class="progress-bar" style="width:62%"></div></div></div></li>
+                            <li><span class="ap-thumb" style="--c:#fce7f3">🧺</span><div><b>Giỏ mây</b><small>190 đã bán</small><div class="progress"><div class="progress-bar" style="width:43%"></div></div></div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite"><div class="d-flex"><div class="toast-body" id="toastText"></div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Đóng"></button></div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

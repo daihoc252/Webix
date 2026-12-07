@@ -46,8 +46,16 @@
                 <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
             </div>
 
+            <p class="wx-auth-note"><i class="bi bi-envelope"></i> WEBIX sẽ gửi link xác nhận tới email này, hãy dùng email thật bạn đang dùng.</p>
             <button type="submit" class="wx-btn wx-btn-primary">Tạo tài khoản</button>
         </form>
+
+        <partial name="_ExternalLogin" />
+
+        <p class="wx-auth-note wx-auth-legal">
+            Khi đăng ký, bạn đồng ý với <a asp-controller="Home" asp-action="Terms" target="_blank">Điều khoản dịch vụ</a>
+            và <a asp-controller="Home" asp-action="Privacy" target="_blank">Chính sách bảo mật</a> của WEBIX.
+        </p>
 
         <p class="wx-auth-switch">
             Đã có tài khoản?

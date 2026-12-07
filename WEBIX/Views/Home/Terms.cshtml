@@ -1,0 +1,168 @@
+@{
+    ViewData["Title"] = "Điều khoản dịch vụ";
+    // Mục lục bên trái (id phải trùng với id của từng <section> bên dưới)
+    var toc = new (string id, string title)[]
+    {
+        ("chap-nhan", "Chấp nhận điều khoản"),
+        ("tai-khoan", "Tài khoản"),
+        ("giay-phep", "Giấy phép sử dụng template"),
+        ("dat-hang", "Đặt hàng & thanh toán"),
+        ("nhan-template", "Nhận template"),
+        ("hoan-tien", "Hủy đơn & hoàn tiền"),
+        ("ho-tro", "Hỗ trợ"),
+        ("trach-nhiem", "Giới hạn trách nhiệm"),
+        ("thay-doi", "Thay đổi điều khoản"),
+        ("lien-he", "Liên hệ")
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/components/sections.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/legal.css" asp-append-version="true" />
+}
+
+<section class="wx-page-head">
+    <div class="wx-container">
+        <span class="wx-eyebrow"><i class="bi bi-file-earmark-text"></i> Thông tin</span>
+        <h1>Điều khoản dịch vụ</h1>
+        <p>Quy định khi bạn tạo tài khoản, mua và sử dụng template trên WEBIX. Vui lòng đọc kỹ trước khi đặt hàng.</p>
+        <p class="wx-legal-updated">Cập nhật lần cuối: 07/12/2026</p>
+    </div>
+</section>
+
+<div class="wx-container wx-legal">
+    <partial name="_LegalToc" model="toc" />
+
+    <article class="wx-legal-body">
+        <section id="chap-nhan">
+            <h2>Chấp nhận điều khoản</h2>
+            <p>
+                Khi tạo tài khoản, đặt hàng hoặc tải template từ WEBIX, bạn đồng ý với các điều khoản trong trang này
+                và <a asp-action="Privacy">Chính sách bảo mật</a>. Nếu không đồng ý, vui lòng không sử dụng dịch vụ.
+            </p>
+        </section>
+
+        <section id="tai-khoan">
+            <h2>Tài khoản</h2>
+            <ul>
+                <li>Bạn cần đăng ký bằng <strong>email thật</strong> và bấm link xác nhận WEBIX gửi tới email đó, hoặc đăng nhập bằng tài khoản Google.</li>
+                <li>Bạn chịu trách nhiệm giữ bí mật mật khẩu và mọi hoạt động diễn ra trong tài khoản của mình.</li>
+                <li>Link tải template và hóa đơn được gửi tới email của tài khoản, hãy dùng email bạn thường xuyên kiểm tra.</li>
+                <li>WEBIX có quyền khóa tài khoản vi phạm điều khoản, ví dụ chia sẻ hoặc bán lại file template.</li>
+            </ul>
+        </section>
+
+        <section id="giay-phep">
+            <h2>Giấy phép sử dụng template</h2>
+            <p>
+                Khi mua, bạn nhận <strong>quyền sử dụng</strong> template theo loại giấy phép đã chọn, không phải quyền sở hữu.
+                Bản quyền thiết kế và mã nguồn vẫn thuộc WEBIX.
+            </p>
+
+            <div class="wx-legal-cards">
+                <div>
+                    <h3>Giấy phép cá nhân</h3>
+                    <p>Dùng cho <strong>1 website của chính bạn</strong> (cá nhân, cửa hàng hoặc công ty của bạn).</p>
+                </div>
+                <div>
+                    <h3>Giấy phép thương mại</h3>
+                    <p>Dùng để làm <strong>1 website cho khách hàng</strong> của bạn (freelancer, agency). Giá bằng 3 lần giấy phép cá nhân.</p>
+                </div>
+            </div>
+
+            <h3>Bạn được phép</h3>
+            <ul>
+                <li>Chỉnh sửa giao diện, nội dung, màu sắc, mã nguồn theo nhu cầu.</li>
+                <li>Đưa website lên tên miền và hosting bất kỳ.</li>
+                <li>Mua thêm giấy phép nếu muốn dùng cho nhiều website.</li>
+            </ul>
+
+            <h3>Bạn không được</h3>
+            <ul>
+                <li>Bán lại, cho tặng hoặc chia sẻ file gốc của template, kể cả khi đã chỉnh sửa.</li>
+                <li>Đưa template lên chợ template, kho mã nguồn công khai hoặc trang chia sẻ file.</li>
+                <li>Dùng template làm sản phẩm để bán cho nhiều người (ví dụ: gói "website làm sẵn").</li>
+                <li>Dùng 1 giấy phép cho nhiều website.</li>
+            </ul>
+        </section>
+
+        <section id="dat-hang">
+            <h2>Đặt hàng & thanh toán</h2>
+            <ul>
+                <li>Giá hiển thị bằng đồng Việt Nam (VNĐ). Tổng tiền được chốt tại thời điểm đặt hàng.</li>
+                <li>
+                    <strong>Chuyển khoản ngân hàng:</strong> quét mã QR ở trang thanh toán hoặc chuyển đúng số tiền với
+                    nội dung là <strong>mã đơn</strong> (dạng WX…). Hệ thống tự xác nhận khi ngân hàng báo tiền vào, thường trong vài phút.
+                </li>
+                <li><strong>Ví MoMo:</strong> nhân viên xác nhận thủ công trong giờ hành chính.</li>
+                <li>
+                    Chuyển thiếu tiền hoặc ghi sai nội dung thì đơn không tự xác nhận được.
+                    Hãy nhắn ô chat hoặc liên hệ WEBIX kèm ảnh giao dịch để được xử lý.
+                </li>
+                <li>Đơn chưa thanh toán có thể tự hủy trong mục <a asp-controller="Order" asp-action="Index">Đơn hàng của tôi</a>.</li>
+            </ul>
+        </section>
+
+        <section id="nhan-template">
+            <h2>Nhận template</h2>
+            <ul>
+                <li>Template là sản phẩm số, không có giao hàng vật lý.</li>
+                <li>
+                    Sau khi thanh toán được xác nhận, link tải được gửi qua email và hiện trong trang chi tiết đơn hàng.
+                    Link là riêng cho đơn của bạn, vui lòng không chia sẻ.
+                </li>
+                <li>Nếu template chưa có sẵn file, nhân viên sẽ gửi trong thời gian sớm nhất và thông báo qua email.</li>
+            </ul>
+        </section>
+
+        <section id="hoan-tien">
+            <h2>Hủy đơn & hoàn tiền</h2>
+            <p>Vì template là sản phẩm số tải về được ngay, WEBIX <strong>không hoàn tiền</strong> sau khi đơn đã hoàn tất, trừ các trường hợp:</p>
+            <ul>
+                <li>File bị lỗi, thiếu hoặc không giống mô tả mà WEBIX không khắc phục được trong vòng <strong>7 ngày</strong> kể từ khi bạn báo lỗi.</li>
+                <li>Bạn thanh toán trùng 2 lần cho cùng một đơn, hoặc chuyển dư tiền.</li>
+                <li>Đơn bị hủy nhưng tiền đã chuyển.</li>
+            </ul>
+            <p>Tiền hoàn được chuyển về đúng tài khoản đã thanh toán trong vòng 7 ngày làm việc kể từ khi yêu cầu được chấp nhận.</p>
+        </section>
+
+        <section id="ho-tro">
+            <h2>Hỗ trợ</h2>
+            <p>
+                WEBIX hỗ trợ cài đặt và giải đáp cách sử dụng template qua ô chat trên website, email và hotline.
+                Phần chỉnh sửa theo yêu cầu riêng (thêm chức năng, thiết kế lại) không nằm trong giá template và được báo giá riêng.
+            </p>
+        </section>
+
+        <section id="trach-nhiem">
+            <h2>Giới hạn trách nhiệm</h2>
+            <ul>
+                <li>Template được cung cấp đúng như mô tả và bản demo tại thời điểm mua.</li>
+                <li>WEBIX không chịu trách nhiệm về nội dung bạn đưa lên website, hosting, tên miền hay dịch vụ bên thứ ba bạn sử dụng.</li>
+                <li>Trách nhiệm tối đa của WEBIX trong mọi trường hợp không vượt quá số tiền bạn đã thanh toán cho đơn hàng liên quan.</li>
+            </ul>
+        </section>
+
+        <section id="thay-doi">
+            <h2>Thay đổi điều khoản</h2>
+            <p>
+                WEBIX có thể cập nhật điều khoản này. Ngày cập nhật luôn ghi ở đầu trang. Đơn hàng đã đặt
+                trước thời điểm thay đổi vẫn áp dụng điều khoản cũ.
+            </p>
+        </section>
+
+        <section id="lien-he">
+            <h2>Liên hệ</h2>
+            <p>Có câu hỏi về điều khoản? Liên hệ WEBIX:</p>
+            <ul class="wx-legal-contact">
+                <li><i class="bi bi-envelope"></i> <a href="mailto:hotro@webix.vn">hotro@webix.vn</a></li>
+                <li><i class="bi bi-telephone"></i> <a href="tel:0900000000">0900 000 000</a></li>
+                <li><i class="bi bi-chat-dots"></i> <a asp-action="Contact">Trang liên hệ</a> hoặc ô chat góc màn hình</li>
+            </ul>
+        </section>
+    </article>
+</div>
+
+@section Scripts {
+    <script src="~/js/pages/legal.js" asp-append-version="true"></script>
+}

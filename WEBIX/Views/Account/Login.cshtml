@@ -17,6 +17,19 @@
         {
             <div class="wx-auth-alert"><i class="bi bi-check-circle"></i> @TempData["Success"]</div>
         }
+        @if (TempData["Error"] != null)
+        {
+            <div class="wx-auth-alert is-error"><i class="bi bi-exclamation-circle"></i> @TempData["Error"]</div>
+        }
+        @if (ViewBag.UnconfirmedEmail is string pending)
+        {
+            @* Đăng nhập khi chưa xác nhận email → cho gửi lại mail (AccountController.ResendConfirmation) *@
+            <form asp-action="ResendConfirmation" method="post" class="wx-auth-resend">
+                <input type="hidden" name="email" value="@pending" />
+                <span>Chưa nhận được mail xác nhận?</span>
+                <button type="submit">Gửi lại</button>
+            </form>
+        }
 
         <form asp-action="Login" asp-route-returnUrl="@Context.Request.Query["ReturnUrl"]" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -28,7 +41,10 @@
             </div>
 
             <div class="wx-field">
-                <label asp-for="Password" class="form-label"></label>
+                <div class="wx-label-row">
+                    <label asp-for="Password" class="form-label"></label>
+                    <a asp-action="ForgotPassword" class="wx-forgot">Quên mật khẩu?</a>
+                </div>
                 <div class="wx-password">
                     <input asp-for="Password" class="form-control" />
                     <button type="button" class="wx-toggle-pass" aria-label="Hiện mật khẩu"><i class="bi bi-eye"></i></button>
@@ -38,6 +54,8 @@
 
             <button type="submit" class="wx-btn wx-btn-primary">Đăng nhập</button>
         </form>
+
+        <partial name="_ExternalLogin" />
 
         <p class="wx-auth-switch">
             Chưa có tài khoản?

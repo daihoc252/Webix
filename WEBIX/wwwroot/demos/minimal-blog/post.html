@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Một năm không mạng xã hội — Chậm.</title>
+    <meta name="description" content="Trang bài viết của template Minimal Blog." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="mb-progress" aria-hidden="true"></div>
+
+    <header class="mb-header">
+        <a href="index.html" class="mb-logo">Chậm.</a>
+        <nav>
+            <a href="index.html">Bài viết</a>
+            <a href="index.html#topics">Chủ đề</a>
+            <a href="index.html#subscribe" class="mb-sub-link">Đăng ký</a>
+        </nav>
+    </header>
+
+    <article class="mb-article">
+        <a href="index.html" class="mb-back">← Tất cả bài viết</a>
+        <span class="mb-tag">Thói quen</span>
+        <h1>Một năm không mạng xã hội: những gì tôi học được</h1>
+        <p class="mb-meta"><img src="https://picsum.photos/id/91/80/80" alt="" /> An · 12 tháng 12, 2026 · 9 phút đọc</p>
+
+        <figure>
+            <img src="https://picsum.photos/id/1015/1400/800" alt="Thung lũng sông trong buổi sáng" />
+            <figcaption>Buổi sáng đầu tiên không cầm điện thoại — Hà Giang, tháng 1.</figcaption>
+        </figure>
+
+        <div class="mb-prose">
+            <p class="mb-dropcap">Ngày 1 tháng 1, tôi xóa sạch các ứng dụng mạng xã hội khỏi điện thoại. Không phải vì một quyết tâm lớn lao, mà vì tôi nhận ra mình đã lướt điện thoại 4 tiếng mỗi ngày — tức là gần 2 tháng mỗi năm.</p>
+
+            <h2>Tuần đầu tiên: ngứa tay</h2>
+            <p>Ba ngày đầu, ngón cái của tôi cứ tự động tìm đến chỗ cũ trên màn hình. Mỗi lúc chờ thang máy, xếp hàng hay ngồi xe, tôi đều thấy trống trải. Hóa ra thói quen không nằm ở đầu, mà nằm ở tay.</p>
+
+            <blockquote>“Sự chú ý là thứ duy nhất bạn thực sự sở hữu. Hãy cẩn thận khi cho ai đó mượn nó.”</blockquote>
+
+            <h2>Tháng thứ ba: thời gian dài ra</h2>
+            <p>Đây là thay đổi lớn nhất. Một buổi tối bỗng dài như một ngày cuối tuần. Tôi đọc xong 11 cuốn sách trong quý đầu tiên — nhiều hơn cả năm trước cộng lại.</p>
+            <ul>
+                <li>Đi ngủ sớm hơn trung bình 45 phút.</li>
+                <li>Gọi điện cho bố mẹ thường xuyên hơn.</li>
+                <li>Bắt đầu viết blog này.</li>
+            </ul>
+
+            <h2>Những thứ tôi đã bỏ lỡ</h2>
+            <p>Không phải mọi thứ đều màu hồng. Tôi lỡ vài đám cưới của bạn cũ vì thiệp mời chỉ gửi qua tin nhắn nhóm, và đôi khi thấy mình lạc lõng khi mọi người bàn về một trend nào đó.</p>
+
+            <h2>Có quay lại không?</h2>
+            <p>Có — nhưng chỉ trên máy tính, mỗi tuần một lần, và có hẹn giờ 20 phút. Mạng xã hội giờ là công cụ, không còn là nơi tôi sống.</p>
+        </div>
+
+        <footer class="mb-article-foot">
+            <div class="mb-share"><span>Chia sẻ:</span><a href="#">Facebook</a><a href="#">X</a><button type="button" onclick="navigator.clipboard && navigator.clipboard.writeText(location.href); this.textContent='Đã sao chép ✓';">Sao chép link</button></div>
+            <div class="mb-next">
+                <a href="post.html"><small>← Bài trước</small>Sổ tay giấy vẫn thắng ứng dụng ghi chú</a>
+                <a href="post.html"><small>Bài sau →</small>Đọc 52 cuốn sách một năm mà không vội</a>
+            </div>
+        </footer>
+    </article>
+
+    <footer class="mb-footer">
+        <span>© 2026 Chậm. Viết bởi An.</span>
+        <nav><a href="#">RSS</a><a href="#">Instagram</a><a href="#">Liên hệ</a></nav>
+    </footer>
+
+    <script>
+        // Thanh tiến độ đọc ở đầu trang
+        var bar = document.querySelector(".mb-progress");
+        addEventListener("scroll", function () {
+            var h = document.documentElement;
+            bar.style.transform = "scaleX(" + (h.scrollTop / (h.scrollHeight - h.clientHeight)) + ")";
+        }, { passive: true });
+    </script>
+</body>
+</html>

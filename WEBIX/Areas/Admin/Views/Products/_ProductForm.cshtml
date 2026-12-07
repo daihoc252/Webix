@@ -50,6 +50,32 @@
                     <span asp-validation-for="DemoUrl" class="text-danger"></span>
                 </div>
 
+                @* File template: lưu riêng tư trong App_Data/templates, khách tải bằng link có chữ ký của đơn *@
+                <div class="full">
+                    <label for="templateFile" class="form-label">File template (.zip, .rar, .7z)</label>
+                    @if (!string.IsNullOrEmpty(Model?.DownloadFile))
+                    {
+                        <div class="wx-file-current">
+                            <i class="bi bi-file-earmark-zip"></i>
+                            <span>Đã có file <strong>@TemplateFiles.DownloadName(Model.Name, Model.DownloadFile)</strong></span>
+                            <label class="wx-file-remove"><input type="checkbox" name="removeFile" value="true" /> Xóa file</label>
+                        </div>
+                    }
+                    <input type="file" id="templateFile" name="templateFile" class="form-control" accept=".zip,.rar,.7z" />
+                    <small class="wx-hint">
+                        Tối đa 200 MB. Khách chuyển khoản xong là đơn tự <b>Hoàn tất</b> và link tải được gửi qua mail.
+                        @(string.IsNullOrEmpty(Model?.DownloadFile) ? "" : "Chọn file mới để thay file cũ.")
+                    </small>
+                    <span class="text-danger">@Html.ValidationMessage("templateFile")</span>
+                </div>
+
+                <div class="full">
+                    <label asp-for="DownloadUrl" class="form-label">Hoặc link tải ngoài <small>(Google Drive, GitHub...)</small></label>
+                    <input asp-for="DownloadUrl" class="form-control" placeholder="https://drive.google.com/..." />
+                    <small class="wx-hint">Dùng khi file quá lớn. Có cả file và link thì khách tải file.</small>
+                    <span asp-validation-for="DownloadUrl" class="text-danger"></span>
+                </div>
+
                 <div class="full">
                     <label asp-for="Description" class="form-label">Mô tả</label>
                     <textarea asp-for="Description" class="form-control" rows="5" placeholder="Giới thiệu ngắn về template..."></textarea>

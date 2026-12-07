@@ -1,0 +1,386 @@
+/* ============================================
+   WEBIX — PAGES/CHECKOUT.CSS
+   Riêng trang thanh toán + đặt hàng thành công (Views/Checkout/*.cshtml)
+   Dùng cùng css/pages/cart.css (khung 2 cột, tóm tắt, các bước)
+
+   01. Form thông tin
+   02. Chọn phương thức thanh toán
+   03. Điều khoản
+   04. Hướng dẫn thanh toán (trang thành công + chi tiết đơn)
+============================================ */
+
+
+/* 01. FORM THÔNG TIN */
+
+.wx-checkout-main {
+    display: grid;
+    gap: 20px;
+}
+
+.wx-step-no {
+    width: 24px;
+    height: 24px;
+    display: inline-grid;
+    place-items: center;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--black);
+    font-size: 12px;
+    vertical-align: 1px;
+}
+
+.wx-checkout-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+    .wx-checkout-fields .full {
+        grid-column: 1 / -1;
+    }
+
+    .wx-checkout-fields .form-label small {
+        color: var(--subtle);
+        font-weight: 400;
+    }
+
+    .wx-checkout-fields .text-danger {
+        display: block;
+        margin-top: 6px;
+        font-size: 12px;
+    }
+
+.wx-field-hint {
+    display: block;
+    margin-top: 6px;
+    color: var(--subtle);
+    font-size: 12px;
+}
+
+
+/* 02. CHỌN PHƯƠNG THỨC THANH TOÁN */
+
+.wx-pay-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.wx-pay-option {
+    position: relative;
+    cursor: pointer;
+}
+
+    .wx-pay-option input {
+        position: absolute;
+        opacity: 0;
+    }
+
+.wx-pay-box {
+    height: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    transition: var(--transition);
+}
+
+    .wx-pay-box > i {
+        color: var(--muted);
+        font-size: 22px;
+    }
+
+    .wx-pay-box strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 14px;
+    }
+
+    .wx-pay-box small {
+        color: var(--subtle);
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+.wx-pay-option:hover .wx-pay-box {
+    border-color: var(--border-hover);
+}
+
+.wx-pay-option input:checked + .wx-pay-box {
+    border-color: var(--white);
+    box-shadow: inset 0 0 0 1px var(--white);
+}
+
+    .wx-pay-option input:checked + .wx-pay-box > i {
+        color: var(--white);
+    }
+
+.wx-pay-option input:focus-visible + .wx-pay-box {
+    outline: 2px solid var(--white);
+    outline-offset: 2px;
+}
+
+.wx-pay-note {
+    display: flex;
+    gap: 10px;
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* 03. ĐIỀU KHOẢN */
+
+.wx-terms {
+    display: flex;
+    gap: 10px;
+    margin: 4px 0 12px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.55;
+    cursor: pointer;
+}
+
+    .wx-terms input {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        margin-top: 2px;
+        accent-color: var(--white);
+    }
+
+
+/* 04. HƯỚNG DẪN THANH TOÁN */
+
+.wx-success-head {
+    text-align: center;
+}
+
+    .wx-success-head .wx-steps {
+        justify-content: center;
+    }
+
+.wx-success-icon {
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    margin: 28px auto 0;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--black);
+    font-size: 30px;
+}
+
+.wx-success-head h1 {
+    margin: 18px auto 0;
+}
+
+.wx-success-head p {
+    margin: 10px auto 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.wx-pay-info {
+    margin: 0;
+}
+
+    .wx-pay-info div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+    }
+
+        .wx-pay-info div:last-child {
+            border-bottom: 0;
+        }
+
+    .wx-pay-info dt {
+        color: var(--muted);
+        font-weight: 400;
+    }
+
+    .wx-pay-info dd {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        font-weight: 600;
+        text-align: right;
+    }
+
+    .wx-pay-info .big {
+        font-size: 20px;
+    }
+
+/* Nút chép nhanh số tài khoản / nội dung */
+.wx-copy {
+    flex: none;
+    padding: 3px 9px;
+    border: 1px solid var(--border-hover);
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+    .wx-copy:hover,
+    .wx-copy.copied {
+        border-color: var(--white);
+        color: var(--white);
+    }
+
+.wx-pay-warn {
+    display: flex;
+    gap: 10px;
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--panel-hover);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+    .wx-pay-warn strong {
+        color: var(--white);
+    }
+
+.wx-success-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+    .wx-success-actions .wx-btn {
+        flex: none;
+    }
+
+
+@media (max-width: 640px) {
+    .wx-checkout-fields,
+    .wx-pay-options {
+        grid-template-columns: 1fr;
+    }
+
+    .wx-pay-info div {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .wx-pay-info dd {
+        text-align: left;
+    }
+}
+
+/* Mã QR chuyển khoản (Views/Shared/_PaymentInstructions.cshtml) */
+.wx-pay-body.has-qr {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.wx-qr {
+    margin: 0;
+    text-align: center;
+}
+
+    .wx-qr img {
+        display: block;
+        width: 220px;
+        height: 220px;
+        padding: 8px;
+        border-radius: var(--radius-md);
+        background: #fff;              /* QR cần nền trắng để app ngân hàng quét được */
+        object-fit: contain;
+    }
+
+    .wx-qr figcaption {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+/* Dòng "Đang chờ tiền vào..." (js/pages/order.js) */
+.wx-pay-live {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+    .wx-pay-live.is-done {
+        color: var(--white);
+        font-weight: 600;
+    }
+
+.wx-pay-pulse {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f5b14c;
+    box-shadow: 0 0 0 0 rgba(245, 177, 76, .6);
+    animation: wx-pulse 1.6s infinite;
+}
+
+@keyframes wx-pulse {
+    to {
+        box-shadow: 0 0 0 10px rgba(245, 177, 76, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wx-pay-pulse {
+        animation: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .wx-pay-body.has-qr {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .wx-pay-body.has-qr .wx-pay-info {
+        width: 100%;
+    }
+}
+
+/* Trang đặt hàng thành công sau khi đã nhận tiền */
+.wx-paid-panel h2 i {
+    color: #4ade80;
+}
+
+.wx-paid-panel p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+    .wx-paid-panel p strong {
+        color: var(--white);
+    }
+
+    .wx-terms a {
+        color: var(--white);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }

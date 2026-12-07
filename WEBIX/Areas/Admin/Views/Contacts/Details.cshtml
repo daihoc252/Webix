@@ -1,0 +1,85 @@
+@model WEBIX.Models.ContactMessage
+@{
+    ViewData["Title"] = "Tin của " + Model.Name;
+    ViewData["Section"] = "Tin nhắn liên hệ";
+    int? customerId = ViewBag.CustomerId as int?;
+    string replySubject = Uri.EscapeDataString("WEBIX trả lời: " + ContactTopic.DisplayName(Model.Topic));
+}
+
+<div class="wx-form-grid">
+
+    @* ============ NỘI DUNG ============ *@
+    <section class="wx-panel">
+        <div class="wx-panel-head">
+            <h2><i class="bi @ContactTopic.Icon(Model.Topic)"></i> @ContactTopic.DisplayName(Model.Topic)</h2>
+            <span class="wx-hint m-0">@Model.CreatedAt.ToString("HH:mm, dd/MM/yyyy")</span>
+        </div>
+        <div class="wx-panel-body">
+            <p class="wx-message">@Model.Message</p>
+        </div>
+    </section>
+
+    @* ============ NGƯỜI GỬI + THAO TÁC ============ *@
+    <div class="wx-panel-stack">
+        <section class="wx-panel">
+            <div class="wx-panel-head"><h2>Người gửi</h2></div>
+            <div class="wx-panel-body">
+                <dl class="wx-detail-list wx-detail-compact">
+                    <dt>Họ tên</dt>
+                    <dd>@Model.Name</dd>
+                    <dt>Email</dt>
+                    <dd><a href="mailto:@Model.Email">@Model.Email</a></dd>
+                    <dt>Điện thoại</dt>
+                    <dd>@(Model.Phone ?? "—")</dd>
+                    <dt>Tài khoản</dt>
+                    <dd>
+                        @if (customerId != null && User.CanViewCustomers())
+                        {
+                            <a asp-controller="Customers" asp-action="Details" asp-route-id="@customerId">Xem hồ sơ khách</a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">@(Model.UserId.HasValue ? "Có tài khoản" : "Khách vãng lai")</span>
+                        }
+                    </dd>
+                </dl>
+
+                <a href="mailto:@Model.Email?subject=@replySubject" class="wx-btn wx-btn-primary w-100 mt-3">
+                    <i class="bi bi-reply"></i> Trả lời qua email
+                </a>
+            </div>
+        </section>
+
+        <section class="wx-panel">
+            <div class="wx-panel-body">
+                @if (Model.IsHandled)
+                {
+                    <p class="wx-hint mt-0 mb-3">
+                        <span class="wx-status on">Đã xử lý</span>
+                        @if (Model.HandledBy != null)
+                        {
+                            <text> bởi <strong>@Model.HandledBy.Fullname</strong></text>
+                        }
+                    </p>
+                }
+
+                <form asp-action="ToggleHandled" asp-route-id="@Model.Id" method="post">
+                    <button type="submit" class="wx-btn @(Model.IsHandled ? "wx-btn-ghost" : "wx-btn-primary") w-100">
+                        <i class="bi @(Model.IsHandled ? "bi-arrow-counterclockwise" : "bi-check2-circle")"></i>
+                        @(Model.IsHandled ? "Chuyển về chưa xử lý" : "Đánh dấu đã xử lý")
+                    </button>
+                </form>
+
+                @if (User.CanManageCustomers())
+                {
+                    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="mt-2"
+                          data-confirm="Xóa vĩnh viễn tin nhắn này?">
+                        <button type="submit" class="wx-btn wx-btn-ghost w-100"><i class="bi bi-trash"></i> Xóa tin nhắn</button>
+                    </form>
+                }
+            </div>
+        </section>
+
+        <a asp-action="Index" class="wx-btn wx-btn-ghost"><i class="bi bi-arrow-left"></i> Quay lại danh sách</a>
+    </div>
+</div>

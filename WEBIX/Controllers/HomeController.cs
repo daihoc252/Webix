@@ -1,7 +1,9 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using WEBIX.Helpers;
 using WEBIX.Models;
+using WEBIX.Security;
 using WEBIX.ViewModel;
 
 namespace WEBIX.Controllers
@@ -85,6 +87,72 @@ namespace WEBIX.Controllers
             return View(model);
         }
 
+        // GET: /Home/About — trang Giới thiệu (số liệu lấy thật từ database)
+        public async Task<IActionResult> About()
+        {
+            var model = new AboutViewModel
+            {
+                Templates = await _context.Products.CountAsync(),
+                Sold = await _context.Products.SumAsync(p => (int?)p.Sold) ?? 0,
+                Categories = await _context.Categories.CountAsync(),
+                Customers = await _context.Users.CountAsync(u => u.Role == AppRoles.Customer)
+            };
+            return View(model);
+        }
+
+        // GET: /Home/Contact — trang Liên hệ
+        // ?topic=Custom để chọn sẵn chủ đề (ví dụ từ nút "Làm theo yêu cầu")
+        public IActionResult Contact(string? topic)
+        {
+            var model = new ContactViewModel();
+
+            if (topic != null && ContactTopic.All.Contains(topic))
+                model.Topic = topic;
+
+            // Đã đăng nhập: điền sẵn tên + email
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                model.Name = User.Identity.Name ?? "";
+                model.Email = User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value ?? "";
+            }
+
+            return View(model);
+        }
+
+        // POST: /Home/Contact — lưu tin nhắn vào bảng ContactMessages
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Contact(ContactViewModel model)
+        {
+            if (!ContactTopic.All.Contains(model.Topic))
+                ModelState.AddModelError(nameof(model.Topic), "Vui lòng chọn chủ đề");
+
+            if (!ModelState.IsValid)
+                return View(model);
+
+            _context.ContactMessages.Add(new ContactMessage
+            {
+                Name = model.Name.Trim(),
+                Email = model.Email.Trim(),
+                Phone = string.IsNullOrWhiteSpace(model.Phone) ? null : model.Phone.Trim(),
+                Topic = model.Topic,
+                Message = model.Message.Trim(),
+                UserId = int.TryParse(User.FindFirst("UserId")?.Value, out var uid) ? uid : null
+            });
+            await _context.SaveChangesAsync();
+
+            // PRG: chuyển hướng để F5 không gửi lại form
+            TempData["ContactSent"] = model.Name.Trim();
+            return RedirectToAction(nameof(Contact));
+        }
+
+        // GET: /Home/Terms — Điều khoản dịch vụ (link ở chân trang, trang thanh toán, trang đăng ký)
+        public IActionResult Terms()
+        {
+            return View();
+        }
+
+        // GET: /Home/Privacy — Chính sách bảo mật
         public IActionResult Privacy()
         {
             return View();

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -15,7 +15,8 @@ public partial class User
     [StringLength(100)]
     public string Email { get; set; } = null!;
 
-    [StringLength(100)]
+    // Chuỗi BĂM của mật khẩu (Security/Passwords.cs), "" = tài khoản chỉ đăng nhập bằng Google
+    [StringLength(200)]
     public string Password { get; set; } = null!;
 
     [StringLength(100)]
@@ -29,4 +30,15 @@ public partial class User
 
     // false = tài khoản bị khóa, không đăng nhập được
     public bool IsActive { get; set; } = true;
+
+    // Ảnh đại diện: /uploads/avatars/xxx.jpg (null = hiện chữ cái đầu của tên)
+    [StringLength(300)]
+    public string? Avatar { get; set; }
+
+    // Đã bấm link xác nhận trong mail đăng ký chưa (false = chưa đăng nhập được)
+    public bool EmailConfirmed { get; set; } = true;
+
+    // Mã tài khoản Google đã liên kết (đăng nhập bằng Google)
+    [StringLength(100)]
+    public string? GoogleId { get; set; }
 }

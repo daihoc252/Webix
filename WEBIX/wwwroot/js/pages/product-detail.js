@@ -9,19 +9,39 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     // ---------- 1. Xem trước: Máy tính / Máy tính bảng / Điện thoại ----------
+    //     Có demo thật (iframe): trang demo hiển thị ở đúng bề rộng thiết bị rồi thu nhỏ cho vừa khung
     var screen = document.getElementById("previewScreen");
     var deviceButtons = document.querySelectorAll(".wx-device button");
+    var frame = document.querySelector("[data-preview-frame]");
+    var DEVICE_WIDTH = { desktop: 1440, tablet: 820, mobile: 390 };
+    var device = "desktop";
+
+    function fitFrame() {
+        if (!frame) return;
+        var w = window.innerWidth < 640 ? DEVICE_WIDTH.mobile : DEVICE_WIDTH[device];   // màn hình nhỏ: luôn xem bản điện thoại
+        var scale = screen.clientWidth / w;
+        frame.style.width = w + "px";
+        frame.style.height = (screen.clientHeight / scale) + "px";
+        frame.style.transform = "scale(" + scale + ")";
+    }
 
     deviceButtons.forEach(function (btn) {
         btn.addEventListener("click", function () {
-            var device = btn.dataset.device;
+            device = btn.dataset.device;
             screen.classList.toggle("is-tablet", device === "tablet");
             screen.classList.toggle("is-mobile", device === "mobile");
             deviceButtons.forEach(function (b) {
                 b.classList.toggle("active", b === btn);
             });
+            fitFrame();
         });
     });
+
+    if (frame) {
+        new ResizeObserver(fitFrame).observe(screen);   // khung đổi cỡ (đổi thiết bị, xoay màn hình) → tính lại
+        frame.addEventListener("load", function () { screen.classList.add("is-live"); });
+        fitFrame();
+    }
 
     // ---------- 2. Tabs (hỗ trợ phím mũi tên trái / phải) ----------
     var tabs = Array.from(document.querySelectorAll(".wx-tabs [role=tab]"));

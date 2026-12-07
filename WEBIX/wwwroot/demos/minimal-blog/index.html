@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chậm — Blog về sống chậm và làm việc sâu</title>
+    <meta name="description" content="Minimal Blog — template blog tối giản, HTML/CSS thuần." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+    <header class="mb-header">
+        <a href="index.html" class="mb-logo">Chậm.</a>
+        <nav>
+            <a href="index.html" aria-current="page">Bài viết</a>
+            <a href="#topics">Chủ đề</a>
+            <a href="#about">Giới thiệu</a>
+            <a href="#subscribe" class="mb-sub-link">Đăng ký</a>
+        </nav>
+    </header>
+
+    <main class="mb-main">
+        <section class="mb-intro">
+            <h1>Những ghi chép về <em>sống chậm</em>, đọc sâu và làm việc có chủ đích.</h1>
+            <p>Một bài mỗi thứ Bảy. Không quảng cáo, không giật tít.</p>
+        </section>
+
+        <!-- Bài nổi bật -->
+        <a href="post.html" class="mb-featured">
+            <img src="https://picsum.photos/id/1015/1400/700" alt="Thung lũng sông trong buổi sáng" />
+            <div>
+                <span class="mb-tag">Nổi bật · Thói quen</span>
+                <h2>Một năm không mạng xã hội: những gì tôi học được</h2>
+                <p>Tôi xóa hết ứng dụng mạng xã hội vào ngày đầu năm. Đây là những thay đổi — tốt, xấu, và bất ngờ — sau 365 ngày.</p>
+                <small>12 tháng 12, 2026 · 9 phút đọc</small>
+            </div>
+        </a>
+
+        <div class="mb-layout">
+            <!-- Danh sách bài -->
+            <section aria-label="Bài viết mới">
+                <h2 class="mb-section-title">Mới nhất</h2>
+
+                <article class="mb-post">
+                    <a href="post.html"><img src="https://picsum.photos/id/24/480/360" alt="" loading="lazy" /></a>
+                    <div>
+                        <span class="mb-tag">Đọc sách</span>
+                        <h3><a href="post.html">Đọc 52 cuốn sách một năm mà không vội</a></h3>
+                        <p>Bí quyết không nằm ở tốc độ đọc, mà ở chỗ bạn đọc vào lúc nào và bỏ sách dở dang ra sao.</p>
+                        <small>5 tháng 12, 2026 · 6 phút đọc</small>
+                    </div>
+                </article>
+
+                <article class="mb-post">
+                    <a href="post.html"><img src="https://picsum.photos/id/1060/480/360" alt="" loading="lazy" /></a>
+                    <div>
+                        <span class="mb-tag">Làm việc</span>
+                        <h3><a href="post.html">Buổi sáng 90 phút không email</a></h3>
+                        <p>Thí nghiệm nhỏ giúp tôi viết xong bản thảo đầu tiên sau 3 năm trì hoãn.</p>
+                        <small>28 tháng 11, 2026 · 5 phút đọc</small>
+                    </div>
+                </article>
+
+                <article class="mb-post">
+                    <a href="post.html"><img src="https://picsum.photos/id/1039/480/360" alt="" loading="lazy" /></a>
+                    <div>
+                        <span class="mb-tag">Sống chậm</span>
+                        <h3><a href="post.html">Đi bộ không tai nghe</a></h3>
+                        <p>Hai mươi phút mỗi ngày để não được nghe tiếng của chính nó.</p>
+                        <small>21 tháng 11, 2026 · 4 phút đọc</small>
+                    </div>
+                </article>
+
+                <article class="mb-post">
+                    <a href="post.html"><img src="https://picsum.photos/id/1010/480/360" alt="" loading="lazy" /></a>
+                    <div>
+                        <span class="mb-tag">Thói quen</span>
+                        <h3><a href="post.html">Sổ tay giấy vẫn thắng ứng dụng ghi chú</a></h3>
+                        <p>Vì sao tôi quay lại với bút chì và một cuốn sổ 80 trang.</p>
+                        <small>14 tháng 11, 2026 · 7 phút đọc</small>
+                    </div>
+                </article>
+
+                <nav class="mb-pager" aria-label="Phân trang">
+                    <span>Trang 1 / 8</span>
+                    <a href="#">Bài cũ hơn →</a>
+                </nav>
+            </section>
+
+            <!-- Cột phụ -->
+            <aside class="mb-aside">
+                <div class="mb-box" id="about">
+                    <img src="https://picsum.photos/id/91/160/160" alt="Ảnh tác giả" class="mb-avatar" />
+                    <h3>Xin chào, tôi là An.</h3>
+                    <p>Tôi từng là kỹ sư phần mềm làm 60 giờ/tuần. Giờ tôi viết về cách làm ít hơn nhưng tốt hơn.</p>
+                </div>
+
+                <div class="mb-box" id="topics">
+                    <h3>Chủ đề</h3>
+                    <ul class="mb-topics">
+                        <li><a href="#">Sống chậm <span>24</span></a></li>
+                        <li><a href="#">Làm việc <span>18</span></a></li>
+                        <li><a href="#">Đọc sách <span>15</span></a></li>
+                        <li><a href="#">Thói quen <span>12</span></a></li>
+                        <li><a href="#">Du lịch <span>6</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="mb-box mb-box-dark" id="subscribe">
+                    <h3>Thư thứ Bảy</h3>
+                    <p>Nhận bài mới qua email mỗi sáng thứ Bảy. 4.200 người đang đọc.</p>
+                    <form onsubmit="event.preventDefault(); this.innerHTML='<p>Cảm ơn bạn! Hãy kiểm tra hộp thư nhé.</p>';">
+                        <input type="email" placeholder="email@cua-ban.com" required aria-label="Email" />
+                        <button type="submit">Đăng ký</button>
+                    </form>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="mb-footer">
+        <span>© 2026 Chậm. Viết bởi An.</span>
+        <nav><a href="#">RSS</a><a href="#">Instagram</a><a href="#">Liên hệ</a></nav>
+    </footer>
+</body>
+</html>

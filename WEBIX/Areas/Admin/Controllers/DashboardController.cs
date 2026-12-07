@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using WEBIX.Helpers;
 using WEBIX.Models;
 using WEBIX.Security;
 using WEBIX.ViewModel.Admin;
@@ -25,10 +26,21 @@ namespace WEBIX.Areas.Admin.Controllers
             {
                 TotalProducts = await _context.Products.CountAsync(),
                 TotalSold = await _context.Products.SumAsync(p => (int?)p.Sold) ?? 0,
-                EstimatedRevenue = await _context.Products.SumAsync(p => (decimal?)(p.Price * p.Sold)) ?? 0,
                 TotalUsers = await _context.Users.CountAsync(),
                 TotalAdmins = await _context.Users.CountAsync(u => u.Role != AppRoles.Customer),
                 TotalCategories = await _context.Categories.CountAsync(),
+
+                Revenue = await _context.Orders
+                    .Where(o => OrderStatus.Counted.Contains(o.Status))
+                    .SumAsync(o => (decimal?)o.Total) ?? 0,
+                PaidOrders = await _context.Orders.CountAsync(o => OrderStatus.Counted.Contains(o.Status)),
+                PendingOrders = await _context.Orders.CountAsync(o => o.Status == OrderStatus.Pending),
+                WaitingDelivery = await _context.Orders.CountAsync(o => o.Status == OrderStatus.Paid),
+                RecentOrders = await _context.Orders
+                    .Include(o => o.OrderDetails)
+                    .OrderByDescending(o => o.CreatedAt)
+                    .Take(5)
+                    .ToListAsync(),
 
                 TopProducts = await _context.Products
                     .Include(p => p.Category)

@@ -66,7 +66,7 @@ namespace WEBIX.Areas.Admin.Controllers
             {
                 Fullname = model.Fullname.Trim(),
                 Email = email,
-                Password = model.Password!.Trim(),
+                Password = Passwords.Hash(model.Password!),
                 Role = model.Role,
                 IsAdmin = true,          // giữ cột cũ: nhân viên = true
                 IsActive = model.IsActive
@@ -122,7 +122,7 @@ namespace WEBIX.Areas.Admin.Controllers
 
             // Để trống mật khẩu = giữ mật khẩu cũ
             if (!string.IsNullOrWhiteSpace(model.Password))
-                user.Password = model.Password.Trim();
+                user.Password = Passwords.Hash(model.Password);
 
             await _context.SaveChangesAsync();
 

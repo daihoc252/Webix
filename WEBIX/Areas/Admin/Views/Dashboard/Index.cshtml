@@ -19,17 +19,17 @@
     <div class="wx-kpi">
         <div class="wx-kpi-head">Template <i class="bi bi-box-seam"></i></div>
         <strong class="wx-kpi-value">@Model.TotalProducts</strong>
-        <small>trong @Model.TotalCategories danh mục</small>
+        <small>@Model.TotalCategories danh mục · @Model.TotalSold.ToString("N0", vi) lượt bán</small>
     </div>
     <div class="wx-kpi">
-        <div class="wx-kpi-head">Lượt bán <i class="bi bi-bag-check"></i></div>
-        <strong class="wx-kpi-value">@Model.TotalSold.ToString("N0", vi)</strong>
-        <small>tổng cộng mọi template</small>
+        <div class="wx-kpi-head">Doanh thu <i class="bi bi-cash-stack"></i></div>
+        <strong class="wx-kpi-value">@Model.Revenue.ToString("N0", vi) đ</strong>
+        <small>từ @Model.PaidOrders đơn đã thanh toán</small>
     </div>
     <div class="wx-kpi">
-        <div class="wx-kpi-head">Doanh thu ước tính <i class="bi bi-cash-stack"></i></div>
-        <strong class="wx-kpi-value">@Model.EstimatedRevenue.ToString("N0", vi) đ</strong>
-        <small>= giá × lượt bán (giấy phép cá nhân)</small>
+        <div class="wx-kpi-head">Đơn cần xử lý <i class="bi bi-receipt"></i></div>
+        <strong class="wx-kpi-value">@(Model.PendingOrders + Model.WaitingDelivery)</strong>
+        <small>@Model.PendingOrders chờ thanh toán · @Model.WaitingDelivery chờ gửi file</small>
     </div>
     <div class="wx-kpi">
         <div class="wx-kpi-head">Người dùng <i class="bi bi-people"></i></div>
@@ -120,7 +120,7 @@
                             <tr>
                                 <td>
                                     <div class="wx-prod" style="min-width:0">
-                                        <span class="wx-avatar">@((u.Fullname ?? u.Email).Substring(0, 1).ToUpper())</span>
+                                        @Html.Avatar(u.Avatar, u.Fullname ?? u.Email)
                                         <span>
                                             <strong>@(u.Fullname ?? "(chưa có tên)")</strong>
                                             <small>@u.Email</small>
@@ -128,7 +128,7 @@
                                     </div>
                                 </td>
                                 <td class="num">
-                                    <span class="wx-badge">@(u.IsAdmin ? "Admin" : "Khách hàng")</span>
+                                    <span class="wx-badge wx-role-@u.Role.ToLower()">@AppRoles.DisplayName(u.Role)</span>
                                 </td>
                             </tr>
                         }
@@ -138,3 +138,48 @@
         </section>
     </div>
 </div>
+
+@* ============ 5. ĐƠN HÀNG MỚI (nhân viên xử lý đơn mới thấy) ============ *@
+@if (User.CanManageOrders())
+{
+    <section class="wx-panel mt-4">
+        <div class="wx-panel-head">
+            <h2>Đơn hàng mới</h2>
+            <a asp-controller="Orders" asp-action="Index">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="wx-table-wrap">
+            <table class="wx-table">
+                <thead>
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Khách hàng</th>
+                        <th>Template</th>
+                        <th class="num">Tổng tiền</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model.RecentOrders)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-controller="Orders" asp-action="Details" asp-route-id="@o.Id" class="wx-order-code">
+                                    <strong>@o.Code</strong>
+                                    <small>@o.CreatedAt.ToString("dd/MM HH:mm")</small>
+                                </a>
+                            </td>
+                            <td>@o.CustomerName</td>
+                            <td class="wx-cell-clip">@string.Join(", ", o.OrderDetails.Select(d => d.ProductName))</td>
+                            <td class="num">@o.Total.ToString("N0", vi) đ</td>
+                            <td><span class="wx-badge @OrderStatus.CssClass(o.Status)">@OrderStatus.DisplayName(o.Status)</span></td>
+                        </tr>
+                    }
+                    @if (!Model.RecentOrders.Any())
+                    {
+                        <tr><td colspan="5" class="wx-table-empty">Chưa có đơn hàng nào.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}

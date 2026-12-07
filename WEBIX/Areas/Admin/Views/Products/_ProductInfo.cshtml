@@ -23,6 +23,10 @@
                 <dd>@(Model.Technology ?? "—")</dd>
                 <dt>Link demo</dt>
                 <dd>@(string.IsNullOrEmpty(Model.DemoUrl) ? "—" : Model.DemoUrl)</dd>
+                <dt>File tải</dt>
+                <dd>@(string.IsNullOrEmpty(Model.DownloadFile) ? "—" : TemplateFiles.DownloadName(Model.Name, Model.DownloadFile))</dd>
+                <dt>Link tải ngoài</dt>
+                <dd>@(string.IsNullOrEmpty(Model.DownloadUrl) ? (Model.HasDownload ? "—" : "— (chưa có file lẫn link, khách không tải được)") : Model.DownloadUrl)</dd>
                 <dt>Mô tả</dt>
                 <dd>@(Model.Description ?? "—")</dd>
             </dl>

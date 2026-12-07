@@ -1,0 +1,89 @@
+@model List<WEBIX.Models.ContactMessage>
+@{
+    ViewData["Title"] = "Tin nhắn liên hệ";
+    int waiting = Model.Count(m => !m.IsHandled);
+}
+
+@section Actions {
+    <a asp-area="" asp-controller="Home" asp-action="Contact" target="_blank" class="wx-btn wx-btn-ghost wx-btn-sm">
+        <i class="bi bi-box-arrow-up-right"></i> <span>Xem trang Liên hệ</span>
+    </a>
+}
+
+<section class="wx-panel">
+    <div class="wx-toolbar-admin">
+        <div class="wx-table-search">
+            <i class="bi bi-search"></i>
+            <input type="search" class="form-control" placeholder="Tìm tên, email, nội dung..." data-table-search="#contactTable" aria-label="Tìm tin nhắn" />
+        </div>
+        <select class="form-select" data-table-filter="#contactTable" data-filter-key="state" aria-label="Lọc theo trạng thái">
+            <option value="">Tất cả (@Model.Count)</option>
+            <option value="new">Chưa xử lý (@waiting)</option>
+            <option value="done">Đã xử lý (@(Model.Count - waiting))</option>
+        </select>
+        <select class="form-select" data-table-filter="#contactTable" data-filter-key="topic" aria-label="Lọc theo chủ đề">
+            <option value="">Mọi chủ đề</option>
+            @foreach (var t in ContactTopic.All)
+            {
+                <option value="@t">@ContactTopic.DisplayName(t)</option>
+            }
+        </select>
+        <span class="wx-toolbar-count" data-table-count="#contactTable" data-count-label="tin nhắn"></span>
+    </div>
+
+    <div class="wx-table-wrap">
+        <table class="wx-table" id="contactTable" data-filter-table>
+            <thead>
+                <tr>
+                    <th>Người gửi</th>
+                    <th>Chủ đề</th>
+                    <th>Nội dung</th>
+                    <th>Thời gian</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var m in Model)
+                {
+                    <tr data-search="@m.Name @m.Email @m.Message" data-state="@(m.IsHandled ? "done" : "new")" data-topic="@m.Topic"
+                        class="@(m.IsHandled ? "" : "wx-row-new")">
+                        <td>
+                            <a asp-action="Details" asp-route-id="@m.Id" class="wx-cell-stack">
+                                <strong>@m.Name</strong>
+                                <small>@m.Email</small>
+                            </a>
+                        </td>
+                        <td><span class="wx-badge"><i class="bi @ContactTopic.Icon(m.Topic)"></i> @ContactTopic.DisplayName(m.Topic)</span></td>
+                        <td class="wx-cell-clip">@m.Message</td>
+                        <td class="text-nowrap">@m.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            @if (m.IsHandled)
+                            {
+                                <span class="wx-status on">Đã xử lý</span>
+                            }
+                            else
+                            {
+                                <span class="wx-status wait">Chưa xử lý</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="wx-row-actions">
+                                <a asp-action="Details" asp-route-id="@m.Id" title="Đọc" aria-label="Đọc tin của @m.Name"><i class="bi bi-envelope-open"></i></a>
+                                <form asp-action="ToggleHandled" asp-route-id="@m.Id" method="post">
+                                    <button type="submit" title="@(m.IsHandled ? "Chuyển về chưa xử lý" : "Đánh dấu đã xử lý")"
+                                            aria-label="@(m.IsHandled ? "Chuyển về chưa xử lý" : "Đánh dấu đã xử lý")">
+                                        <i class="bi @(m.IsHandled ? "bi-arrow-counterclockwise" : "bi-check2-circle")"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                <tr class="wx-table-empty-row" @(Model.Any() ? "hidden" : "")>
+                    <td colspan="6" class="wx-table-empty">Chưa có tin nhắn nào.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

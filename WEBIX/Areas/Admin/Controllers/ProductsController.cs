@@ -6,8 +6,10 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using WEBIX.Helpers;
 using WEBIX.Models;
 using WEBIX.Security;
+using WEBIX.Services;
 
 namespace WEBIX.Areas.Admin.Controllers
 {
@@ -16,10 +18,49 @@ namespace WEBIX.Areas.Admin.Controllers
     public class ProductsController : Controller
     {
         private readonly WebixdbContext _context;
+        private readonly IWebHostEnvironment _env;
+        private readonly OrderWorkflow _workflow;
 
-        public ProductsController(WebixdbContext context)
+        // File template tối đa 200 MB (Helpers/TemplateFiles.cs) + phần còn lại của form
+        private const long UploadLimit = TemplateFiles.MaxBytes + 1024 * 1024;
+
+        public ProductsController(WebixdbContext context, IWebHostEnvironment env, OrderWorkflow workflow)
         {
             _context = context;
+            _env = env;
+            _workflow = workflow;
+        }
+
+        /// <summary>
+        /// Lưu file template (nếu có chọn). Trả về false + lỗi vào ModelState nếu file không hợp lệ.
+        /// File cũ chỉ bị xóa sau khi lưu database thành công (xem chỗ gọi).
+        /// </summary>
+        private async Task<bool> ApplyTemplateFileAsync(Product product, IFormFile? templateFile, bool removeFile)
+        {
+            if (templateFile != null && templateFile.Length > 0)
+            {
+                var (stored, error) = await TemplateFiles.SaveAsync(templateFile, _env);
+                if (error != null)
+                {
+                    ModelState.AddModelError("templateFile", error);
+                    return false;
+                }
+                product.DownloadFile = stored;
+            }
+            else if (removeFile)
+            {
+                product.DownloadFile = null;
+            }
+            return true;
+        }
+
+        /// <summary>Template vừa có file/link → hoàn tất các đơn "Đã thanh toán" đang chờ file.</summary>
+        private async Task<string> CompleteWaitingOrdersAsync(Product product)
+        {
+            if (!product.HasDownload) return "";
+            int? staffId = int.TryParse(User.FindFirst("UserId")?.Value, out var sid) ? sid : null;
+            int done = await _workflow.CompleteReadyOrdersAsync(product.Id, staffId);
+            return done > 0 ? $" {done} đơn đang chờ file đã tự hoàn tất và gửi link tải cho khách." : "";
         }
 
         // GET: Admin/Products
@@ -63,9 +104,11 @@ namespace WEBIX.Areas.Admin.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Policy = AppPolicies.EditProducts)]
-        public async Task<IActionResult> Create([Bind("Id,Name,Price,Image,Description,DemoUrl,Technology,Sold,CategoryId")] Product product)
+        [RequestSizeLimit(UploadLimit)]
+        [RequestFormLimits(MultipartBodyLengthLimit = UploadLimit)]
+        public async Task<IActionResult> Create([Bind("Id,Name,Price,Image,Description,DemoUrl,DownloadUrl,Technology,Sold,CategoryId")] Product product, IFormFile? templateFile)
         {
-            if (ModelState.IsValid)
+            if (ModelState.IsValid && await ApplyTemplateFileAsync(product, templateFile, false))
             {
                 _context.Add(product);
                 await _context.SaveChangesAsync();
@@ -100,19 +143,26 @@ namespace WEBIX.Areas.Admin.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Policy = AppPolicies.EditProducts)]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Price,Image,Description,DemoUrl,Technology,Sold,CategoryId")] Product product)
+        [RequestSizeLimit(UploadLimit)]
+        [RequestFormLimits(MultipartBodyLengthLimit = UploadLimit)]
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Price,Image,Description,DemoUrl,DownloadUrl,Technology,Sold,CategoryId")] Product product, IFormFile? templateFile, bool removeFile = false)
         {
             if (id != product.Id)
             {
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+            // File hiện tại không nằm trong form → lấy từ database để không bị mất khi lưu
+            var oldFile = await _context.Products.Where(p => p.Id == id).Select(p => p.DownloadFile).FirstOrDefaultAsync();
+            product.DownloadFile = oldFile;
+
+            if (ModelState.IsValid && await ApplyTemplateFileAsync(product, templateFile, removeFile))
             {
                 try
                 {
                     _context.Update(product);
                     await _context.SaveChangesAsync();
+                    if (oldFile != product.DownloadFile) TemplateFiles.Delete(_env, oldFile);
                 }
                 catch (DbUpdateConcurrencyException)
                 {
@@ -125,7 +175,7 @@ namespace WEBIX.Areas.Admin.Controllers
                         throw;
                     }
                 }
-                TempData["Success"] = $"Đã cập nhật template \"{product.Name}\".";
+                TempData["Success"] = $"Đã cập nhật template \"{product.Name}\"." + await CompleteWaitingOrdersAsync(product);
                 return RedirectToAction(nameof(Index));
             }
             ViewData["CategoryId"] = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name", product.CategoryId);
@@ -166,6 +216,7 @@ namespace WEBIX.Areas.Admin.Controllers
             }
 
             await _context.SaveChangesAsync();
+            TemplateFiles.Delete(_env, product?.DownloadFile);   // đơn cũ không còn trỏ tới template này nữa
             return RedirectToAction(nameof(Index));
         }
 

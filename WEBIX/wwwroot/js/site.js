@@ -6,6 +6,8 @@
 // - js/site.js          → navbar, menu mobile (mọi trang)
 // - js/pages/home.js    → riêng trang chủ
 // - js/pages/account.js → riêng trang Đăng nhập / Đăng ký
+//
+// Trong file: 1. Tô sáng menu  2. Menu mobile  3. Thêm vào giỏ không tải lại trang
 // ============================================
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -34,4 +36,61 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
+
+    // 3. Thêm vào giỏ: form[data-cart-add] gửi bằng fetch → hiện thông báo + cập nhật số trên icon giỏ.
+    //    Nút "Mua ngay" (name="buyNow") vẫn gửi form bình thường để sang trang thanh toán.
+    var cartCount = document.querySelector("[data-cart-count]");
+    var toastTimer = null;
+
+    function showCartToast(text) {
+        var old = document.querySelector(".wx-cart-toast");
+        if (old) old.remove();
+
+        var toast = document.createElement("div");
+        toast.className = "wx-cart-toast";
+        toast.setAttribute("role", "status");
+        var icon = document.createElement("i");
+        icon.className = "bi bi-bag-check";
+        var span = document.createElement("span");
+        span.textContent = text;
+        var link = document.createElement("a");
+        link.href = "/Cart";
+        link.textContent = "Xem giỏ";
+        toast.append(icon, span, link);
+        document.body.appendChild(toast);
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.remove(); }, 4000);
+    }
+
+    document.querySelectorAll("form[data-cart-add]").forEach(function (form) {
+        form.addEventListener("submit", function (e) {
+            if (e.submitter && e.submitter.name === "buyNow") return;
+            e.preventDefault();
+
+            var btn = e.submitter || form.querySelector("[type=submit]");
+            if (btn) btn.disabled = true;
+
+            fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+                headers: { "X-Requested-With": "fetch" }
+            }).then(function (res) {
+                if (!res.ok) throw new Error();
+                return res.json();
+            }).then(function (data) {
+                if (cartCount) {
+                    cartCount.textContent = data.count;
+                    cartCount.hidden = data.count === 0;
+                }
+                showCartToast(data.existed
+                    ? "\"" + data.name + "\" đã có trong giỏ, đã cập nhật giấy phép."
+                    : "Đã thêm \"" + data.name + "\" vào giỏ hàng.");
+            }).catch(function () {
+                form.submit();          // lỗi mạng → gửi form bình thường
+            }).finally(function () {
+                if (btn) btn.disabled = false;
+            });
+        });
+    });
 });

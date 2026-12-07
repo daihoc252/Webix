@@ -1,0 +1,95 @@
+/* ============================================
+   WEBIX — PAGES/WISHLIST.CSS
+   Trang Yêu thích (/Wishlist). Lưới card dùng lại components/template-card.css.
+   ============================================ */
+
+.wx-page-head h1 .wx-wl-total {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+    .wx-page-head h1 .wx-wl-total[hidden] {
+        display: none;
+    }
+
+.wx-wl-section {
+    padding-top: 8px;
+}
+
+/* Ghi chú cho khách chưa đăng nhập */
+.wx-wl-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 28px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+    .wx-wl-note > i {
+        margin-top: 1px;
+        color: var(--text);
+    }
+
+    .wx-wl-note a {
+        color: var(--white);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+/* Danh sách trống */
+.wx-wl-empty {
+    max-width: 460px;
+    margin: 24px auto 0;
+    padding: 48px 32px;
+    border: 1px dashed var(--border-hover);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+    .wx-wl-empty[hidden] {
+        display: none;
+    }
+
+    .wx-wl-empty > i {
+        color: var(--subtle);
+        font-size: 40px;
+    }
+
+    .wx-wl-empty h2 {
+        margin: 16px 0 8px;
+        font-size: 18px;
+    }
+
+    .wx-wl-empty p {
+        margin-bottom: 24px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .wx-wl-empty .wx-btn {
+        display: inline-flex;
+    }
+
+/* Card vừa bỏ ♥: mờ dần trước khi bị xóa (js/pages/wishlist.js) */
+.wx-grid .wx-card {
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+    .wx-grid .wx-card.is-leaving {
+        opacity: 0;
+        transform: scale(.97);
+    }
+
+@media (prefers-reduced-motion: reduce) {
+    .wx-grid .wx-card {
+        transition: none;
+    }
+}

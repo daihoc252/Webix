@@ -110,6 +110,116 @@
         }
 
 
+.wx-auth-alert.is-error {
+    border-color: rgba(220, 120, 120, .35);
+    background: rgba(220, 120, 120, .08);
+    color: #e79a9a;
+}
+
+/* Nhãn "Mật khẩu" + link "Quên mật khẩu?" cùng 1 hàng (Login.cshtml) */
+.wx-label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.wx-forgot {
+    color: var(--muted);
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+    .wx-forgot:hover {
+        color: var(--white);
+    }
+
+/* Gửi lại mail xác nhận (Login.cshtml) */
+.wx-auth-resend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: -8px 0 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+    .wx-auth-resend button {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--white);
+        font-weight: 600;
+        text-decoration: underline;
+    }
+
+.wx-auth-note {
+    margin: 4px 0 6px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* "hoặc" + nút Google (_ExternalLogin.cshtml) */
+.wx-auth-or {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+    .wx-auth-or::before, .wx-auth-or::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+    }
+
+.wx-auth .wx-btn-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 0;
+    border: 1px solid var(--border-hover);
+    background: transparent;
+    color: var(--white);
+}
+
+    .wx-auth .wx-btn-google:hover {
+        background: rgba(255, 255, 255, .06);
+    }
+
+/* Trang Kiểm tra hộp thư / Link không hợp lệ */
+.wx-auth-center {
+    text-align: center;
+}
+
+.wx-auth-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--black);
+    font-size: 24px;
+}
+
+    .wx-auth-icon.is-error {
+        background: #e79a9a;
+    }
+
+.wx-auth-center .wx-auth-sub strong {
+    color: var(--white);
+    word-break: break-all;
+}
+
 /* 04. RESPONSIVE */
 
 @media (max-width: 480px) {
@@ -121,3 +231,14 @@
         padding: 28px 20px;
     }
 }
+
+.wx-auth-legal {
+    margin-top: 18px;
+    text-align: center;
+}
+
+    .wx-auth-legal a {
+        color: var(--white);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }

@@ -1,0 +1,95 @@
+/* Dev Resume (Bootstrap 5) — 2 giao diện: tối (mặc định) và sáng.
+   Màu nhấn: --dr-accent. Khi in, tự chuyển nền trắng chữ đen. */
+:root, [data-bs-theme="dark"] {
+    --dr-bg: #0d1117;
+    --dr-card: #161b22;
+    --dr-line: #262d36;
+    --dr-text: #e6edf3;
+    --dr-muted: #9aa5b1;
+    --dr-accent: #3fb950;
+    --dr-on-accent: #0d1117;
+}
+[data-bs-theme="light"] {
+    --dr-bg: #f6f8fa;
+    --dr-card: #ffffff;
+    --dr-line: #d8dee4;
+    --dr-text: #1f2328;
+    --dr-muted: #59636e;
+    --dr-accent: #1a7f37;
+    --dr-on-accent: #ffffff;
+}
+
+body { background: var(--dr-bg); color: var(--dr-text); font-family: "Inter", system-ui, sans-serif; transition: background .3s, color .3s; }
+a { color: inherit; text-decoration: none; }
+.dr-mono, time { font-family: "JetBrains Mono", monospace; }
+
+/* Profile */
+.dr-profile { position: sticky; top: 2rem; background: var(--dr-card); border: 1px solid var(--dr-line); border-radius: 18px; padding: 2rem; }
+.dr-avatar { width: 96px; height: 96px; border-radius: 24px; display: grid; place-items: center; font-weight: 800; font-size: 2rem; color: #0d1117; background: linear-gradient(135deg, #3fb950, #58a6ff); }
+.dr-profile h1 { font-size: 1.7rem; font-weight: 800; margin: 1.2rem 0 .3rem; letter-spacing: -.02em; }
+.dr-role { color: var(--dr-accent); font-weight: 600; }
+.dr-role .dr-mono { opacity: .6; }
+.dr-bio { color: var(--dr-muted); }
+.dr-contact { list-style: none; padding: 0; margin: 1.2rem 0; display: grid; gap: .5rem; font-size: .92rem; }
+.dr-contact i { color: var(--dr-muted); width: 1.3rem; display: inline-block; }
+.dr-contact a:hover { color: var(--dr-accent); }
+.dr-btn { background: var(--dr-accent); color: var(--dr-on-accent); font-weight: 600; border-radius: 10px; }
+.dr-btn:hover { filter: brightness(1.1); color: var(--dr-on-accent); }
+.dr-btn-ghost { border: 1px solid var(--dr-line); color: var(--dr-text); border-radius: 10px; }
+.dr-side-title { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--dr-muted); margin: 2rem 0 1rem; font-weight: 700; }
+.dr-skills { display: grid; gap: .9rem; font-size: .9rem; }
+.dr-skills .progress { height: 6px; background: var(--dr-line); margin-top: .35rem; }
+.dr-skills .progress-bar { background: var(--dr-accent); }
+.dr-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.dr-tags span { font-family: "JetBrains Mono", monospace; font-size: .78rem; border: 1px solid var(--dr-line); border-radius: 99px; padding: .2rem .65rem; color: var(--dr-muted); }
+.dr-tags.small { margin-top: .7rem; }
+.dr-small { font-size: .9rem; color: var(--dr-muted); }
+
+/* Main */
+.dr-tabs { display: flex; gap: .4rem; margin-bottom: 1.2rem; position: sticky; top: 0; z-index: 5; background: var(--dr-bg); padding: .6rem 0; }
+.dr-tabs a { padding: .45rem 1rem; border-radius: 99px; color: var(--dr-muted); font-weight: 600; font-size: .92rem; }
+.dr-tabs a.active, .dr-tabs a:hover { background: var(--dr-card); color: var(--dr-text); box-shadow: inset 0 0 0 1px var(--dr-line); }
+.dr-card { background: var(--dr-card); border: 1px solid var(--dr-line); border-radius: 18px; padding: 2rem; margin-bottom: 1.5rem; scroll-margin-top: 4rem; }
+.dr-comment { color: var(--dr-muted); font-size: .9rem; }
+.dr-lead { font-size: 1.2rem; line-height: 1.6; }
+.dr-lead b { color: var(--dr-accent); }
+.dr-stat { border: 1px solid var(--dr-line); border-radius: 14px; padding: 1rem .5rem; }
+.dr-stat b { display: block; font-size: 1.7rem; font-weight: 800; }
+.dr-stat span { font-size: .8rem; color: var(--dr-muted); }
+.dr-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; }
+.dr-title i { color: var(--dr-accent); margin-right: .4rem; }
+
+.dr-timeline { list-style: none; padding: 0 0 0 1.5rem; margin: 0; border-left: 2px solid var(--dr-line); }
+.dr-timeline > li { position: relative; padding-bottom: 1.8rem; }
+.dr-timeline > li:last-child { padding-bottom: 0; }
+.dr-timeline > li::before { content: ""; position: absolute; left: calc(-1.5rem - 7px); top: .35rem; width: 12px; height: 12px; border-radius: 50%; background: var(--dr-card); border: 2px solid var(--dr-accent); }
+.dr-timeline > li:first-child::before { background: var(--dr-accent); }
+.dr-timeline h3 { font-size: 1.05rem; font-weight: 700; }
+.dr-timeline h3 span { color: var(--dr-accent); }
+.dr-timeline time, .dr-edu time { font-size: .82rem; color: var(--dr-muted); }
+.dr-timeline ul { color: var(--dr-muted); padding-left: 1.1rem; margin: .5rem 0 0; }
+.dr-timeline ul li { margin-bottom: .25rem; }
+
+.dr-project { display: block; height: 100%; border: 1px solid var(--dr-line); border-radius: 14px; padding: 1.3rem; transition: .2s; }
+.dr-project:hover { border-color: var(--dr-accent); transform: translateY(-3px); }
+.dr-project > div:first-child { color: var(--dr-muted); font-size: .85rem; }
+.dr-project > div:first-child > i { color: var(--dr-accent); font-size: 1.3rem; }
+.dr-project h3 { font-family: "JetBrains Mono", monospace; font-size: 1rem; font-weight: 600; margin: .8rem 0 .4rem; }
+.dr-project p { color: var(--dr-muted); font-size: .9rem; margin-bottom: .8rem; }
+.dr-lang { font-size: .82rem; color: var(--dr-muted); }
+.dr-lang i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: .35rem; }
+
+.dr-edu { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--dr-line); }
+.dr-edu:first-of-type { border-top: 0; padding-top: 0; }
+.dr-edu h3 { font-size: 1rem; font-weight: 700; margin: 0; }
+.dr-edu p { color: var(--dr-muted); margin: .2rem 0 0; font-size: .92rem; }
+.dr-foot { text-align: center; color: var(--dr-muted); font-size: .8rem; }
+
+/* In ra giấy / PDF */
+@media print {
+    :root, [data-bs-theme] { --dr-bg: #fff; --dr-card: #fff; --dr-text: #000; --dr-muted: #444; --dr-line: #ccc; --dr-accent: #1a7f37; --dr-on-accent: #fff; }
+    .dr-no-print { display: none !important; }
+    .dr-profile { position: static; }
+    .dr-card, .dr-profile { border: 0; padding: 0 0 1rem; break-inside: avoid; }
+    .col-lg-4 { width: 33%; } .col-lg-8 { width: 67%; }
+}

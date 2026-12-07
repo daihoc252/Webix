@@ -1,0 +1,141 @@
+@model WEBIX.ViewModel.CustomerOrderViewModel
+@{
+    var o = Model.Order;
+    ViewData["Title"] = "Đơn " + o.Code;
+    var vi = new System.Globalization.CultureInfo("vi-VN");
+    var message = TempData["OrderMessage"] as string;
+    var error = TempData["OrderError"] as string;
+
+    // Thanh tiến trình: Đặt hàng → Đã thanh toán → Hoàn tất
+    int step = o.Status switch
+    {
+        OrderStatus.Paid => 2,
+        OrderStatus.Completed => 3,
+        _ => 1
+    };
+    bool cancelled = o.Status == OrderStatus.Cancelled;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/components/sections.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/cart.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/checkout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/order.css" asp-append-version="true" />
+}
+
+<section class="wx-page-head wx-shop-head">
+    <div class="wx-container">
+        <a asp-action="Index" class="wx-back-link"><i class="bi bi-arrow-left"></i> Đơn hàng của tôi</a>
+        <h1>Đơn @o.Code <span class="wx-order-status @OrderStatus.CssClass(o.Status)">@OrderStatus.DisplayName(o.Status)</span></h1>
+        <p class="wx-order-date">Đặt lúc @o.CreatedAt.ToString("HH:mm, dd/MM/yyyy")</p>
+    </div>
+</section>
+
+<section class="wx-section wx-shop-section">
+    <div class="wx-container">
+
+        @if (message != null)
+        {
+            <p class="wx-shop-flash" role="status"><i class="bi bi-check-circle"></i> @message</p>
+        }
+        @if (error != null)
+        {
+            <p class="wx-shop-flash err" role="alert"><i class="bi bi-exclamation-circle"></i> @error</p>
+        }
+
+        <div class="wx-shop">
+            <div class="wx-checkout-main">
+
+                @* ============ TIẾN TRÌNH ============ *@
+                @if (cancelled)
+                {
+                    <p class="wx-shop-flash err"><i class="bi bi-x-circle"></i> Đơn hàng đã bị hủy.</p>
+                }
+                else
+                {
+                    <ol class="wx-track" aria-label="Tiến trình đơn hàng">
+                        <li class="@(step >= 1 ? "done" : "")"><span><i class="bi bi-receipt"></i></span> Đã đặt hàng</li>
+                        <li class="@(step >= 2 ? "done" : "")"><span><i class="bi bi-credit-card"></i></span> Đã thanh toán</li>
+                        <li class="@(step >= 3 ? "done" : "")"><span><i class="bi bi-download"></i></span> Nhận template</li>
+                    </ol>
+                }
+
+                @if (o.Status == OrderStatus.Pending)
+                {
+                    <partial name="_PaymentInstructions" model="Model" />
+                }
+                else if (o.Status == OrderStatus.Paid)
+                {
+                    <p class="wx-shop-flash"><i class="bi bi-hourglass-split"></i> Đã nhận tiền. Nhân viên đang chuẩn bị link tải, bạn sẽ thấy ở đây khi đơn hoàn tất.</p>
+                }
+
+                @* ============ TEMPLATE TRONG ĐƠN ============ *@
+                <section class="wx-shop-panel">
+                    <h2>Template trong đơn</h2>
+                    <ul class="wx-order-lines">
+                        @foreach (var d in o.OrderDetails)
+                        {
+                            string? link = d.ProductId != null && Model.Downloads.TryGetValue(d.ProductId.Value, out var u) ? u : null;
+                            <li>
+                                <div>
+                                    @if (d.ProductId != null)
+                                    {
+                                        <a asp-controller="Product" asp-action="Detail" asp-route-id="@d.ProductId"><strong>@d.ProductName</strong></a>
+                                    }
+                                    else
+                                    {
+                                        <strong>@d.ProductName</strong>
+                                    }
+                                    <small>Giấy phép @License.DisplayName(d.License).ToLower() · @d.Price.ToString("N0", vi) đ</small>
+                                </div>
+
+                                @if (o.Status == OrderStatus.Completed)
+                                {
+                                    if (link != null)
+                                    {
+                                        <a href="@link" target="_blank" rel="noopener" class="wx-btn wx-btn-primary wx-btn-sm"><i class="bi bi-download"></i> Tải về</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="wx-order-nolink">Link đã gửi qua email</span>
+                                    }
+                                }
+                            </li>
+                        }
+                    </ul>
+                </section>
+
+                @if (o.Status == OrderStatus.Pending)
+                {
+                    <form asp-action="Cancel" asp-route-id="@o.Code" method="post" data-confirm="Hủy đơn @o.Code? Bạn có thể đặt lại sau.">
+                        <button type="submit" class="wx-link-danger"><i class="bi bi-x-circle"></i> Hủy đơn hàng này</button>
+                    </form>
+                }
+            </div>
+
+            @* ============ THÔNG TIN ĐƠN ============ *@
+            <aside class="wx-summary" aria-label="Thông tin đơn">
+                <h2>Thông tin đơn</h2>
+                <dl>
+                    <div><dt>Người nhận</dt><dd>@o.CustomerName</dd></div>
+                    <div><dt>Email nhận file</dt><dd>@o.CustomerEmail</dd></div>
+                    @if (!string.IsNullOrEmpty(o.Phone))
+                    {
+                        <div><dt>Điện thoại</dt><dd>@o.Phone</dd></div>
+                    }
+                    <div><dt>Thanh toán</dt><dd>@OrderStatus.PaymentName(o.PaymentMethod)</dd></div>
+                    @if (!string.IsNullOrEmpty(o.Note))
+                    {
+                        <div><dt>Ghi chú</dt><dd>@o.Note</dd></div>
+                    }
+                    <div class="total"><dt>Tổng cộng</dt><dd>@o.Total.ToString("N0", vi) đ</dd></div>
+                </dl>
+                <p class="wx-summary-help">Cần hỗ trợ đơn này? Nhắn ô chat góc màn hình kèm mã <strong>@o.Code</strong>.</p>
+            </aside>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/pages/order.js" asp-append-version="true"></script>
+}

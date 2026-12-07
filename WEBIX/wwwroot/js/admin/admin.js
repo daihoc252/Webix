@@ -62,6 +62,13 @@ document.addEventListener("DOMContentLoaded", function () {
             if (empty) empty.hidden = shown !== 0;
         }
 
+        // Chọn sẵn bộ lọc theo link, ví dụ /Admin/Products?category=Blog
+        var params = new URLSearchParams(location.search);
+        filters.forEach(function (f) {
+            var v = params.get(f.dataset.filterKey);
+            if (v) f.value = v;
+        });
+
         if (search) search.addEventListener("input", apply);
         filters.forEach(function (f) { f.addEventListener("change", apply); });
         apply();

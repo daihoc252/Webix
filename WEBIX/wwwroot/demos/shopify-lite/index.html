@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mộc Home — Đồ gia dụng thủ công</title>
+    <meta name="description" content="Shopify Lite — template cửa hàng online dùng Bootstrap 5 + jQuery." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="mh-topbar">Miễn phí giao hàng cho đơn từ 500.000đ · Đổi trả trong 30 ngày</div>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar navbar-expand-lg mh-nav sticky-top">
+        <div class="container">
+            <a class="navbar-brand mh-brand" href="#">Mộc<span>Home</span></a>
+            <div class="d-flex align-items-center gap-1 order-lg-last">
+                <button class="btn mh-icon" type="button" aria-label="Tìm kiếm" data-bs-toggle="collapse" data-bs-target="#searchBar"><i class="bi bi-search"></i></button>
+                <button class="btn mh-icon position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cart" aria-label="Giỏ hàng">
+                    <i class="bi bi-bag"></i><span class="mh-count" id="cartCount">0</span>
+                </button>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Mở menu"><span class="navbar-toggler-icon"></span></button>
+            </div>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#shop">Cửa hàng</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#collections">Bộ sưu tập</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#story">Câu chuyện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#newsletter">Ưu đãi</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="collapse" id="searchBar">
+        <div class="container py-3"><input type="search" class="form-control mh-search" id="search" placeholder="Tìm sản phẩm: cốc, nến, giỏ mây…" aria-label="Tìm sản phẩm" /></div>
+    </div>
+
+    <!-- ========== HERO ========== -->
+    <header class="mh-hero">
+        <div class="container">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-lg-5">
+                    <span class="mh-eyebrow">Bộ sưu tập Thu 2026</span>
+                    <h1>Đồ dùng mộc mạc cho <em>ngôi nhà ấm</em></h1>
+                    <p>Gốm, gỗ và mây tre làm thủ công bởi các xưởng nhỏ khắp Việt Nam. Mỗi món một vẻ, không món nào giống hệt nhau.</p>
+                    <a href="#shop" class="btn mh-btn">Mua ngay <i class="bi bi-arrow-right"></i></a>
+                    <a href="#story" class="btn mh-btn-ghost">Câu chuyện của chúng tôi</a>
+                </div>
+                <div class="col-lg-7">
+                    <div class="mh-hero-img">
+                        <img src="https://picsum.photos/id/42/900/640" alt="Góc phòng khách với đồ gốm và gỗ" />
+                        <div class="mh-hero-tag"><b>-20%</b> Gốm men lam<br /><small>chỉ trong tuần này</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== USP ========== -->
+    <section class="mh-usp">
+        <div class="container">
+            <div class="row g-3 text-center">
+                <div class="col-6 col-md-3"><i class="bi bi-truck"></i><b>Giao toàn quốc</b><span>2–4 ngày</span></div>
+                <div class="col-6 col-md-3"><i class="bi bi-arrow-repeat"></i><b>Đổi trả dễ</b><span>trong 30 ngày</span></div>
+                <div class="col-6 col-md-3"><i class="bi bi-gift"></i><b>Gói quà miễn phí</b><span>kèm thiệp viết tay</span></div>
+                <div class="col-6 col-md-3"><i class="bi bi-shield-check"></i><b>Thanh toán an toàn</b><span>COD, chuyển khoản</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SHOP ========== -->
+    <section id="shop" class="mh-section">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                <div><span class="mh-eyebrow">Cửa hàng</span><h2 class="mh-h2">Sản phẩm bán chạy</h2></div>
+                <div class="mh-filters" role="group" aria-label="Lọc theo loại">
+                    <button class="active" data-filter="all">Tất cả</button>
+                    <button data-filter="gom">Gốm</button>
+                    <button data-filter="go">Gỗ</button>
+                    <button data-filter="may">Mây tre</button>
+                    <button data-filter="nen">Nến thơm</button>
+                </div>
+            </div>
+            <div class="row g-4" id="products"><!-- js/main.js render sản phẩm vào đây --></div>
+            <p class="text-center text-muted py-5 d-none" id="noResult">Không tìm thấy sản phẩm phù hợp.</p>
+        </div>
+    </section>
+
+    <!-- ========== COLLECTIONS ========== -->
+    <section id="collections" class="mh-section pt-0">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6"><a href="#shop" class="mh-collection" data-go="gom"><img src="https://picsum.photos/id/1068/800/560" alt="" /><div><small>Bộ sưu tập</small><h3>Gốm men lam Bát Tràng</h3><span>Xem 24 sản phẩm <i class="bi bi-arrow-right"></i></span></div></a></div>
+                <div class="col-md-6"><a href="#shop" class="mh-collection" data-go="may"><img src="https://picsum.photos/id/1080/800/560" alt="" /><div><small>Bộ sưu tập</small><h3>Mây tre đan Phú Vinh</h3><span>Xem 18 sản phẩm <i class="bi bi-arrow-right"></i></span></div></a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== STORY ========== -->
+    <section id="story" class="mh-story">
+        <div class="container">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-lg-6"><img src="https://picsum.photos/id/1059/800/700" alt="Nghệ nhân đang làm gốm" class="img-fluid rounded-4" /></div>
+                <div class="col-lg-6">
+                    <span class="mh-eyebrow">Câu chuyện</span>
+                    <h2 class="mh-h2">Từ xưởng nhỏ đến ngôi nhà của bạn</h2>
+                    <p>Mộc Home làm việc trực tiếp với hơn 30 xưởng thủ công. Chúng tôi trả giá công bằng, không ép số lượng và giữ lại những vết “không hoàn hảo” làm nên linh hồn của mỗi món đồ.</p>
+                    <div class="row g-3 mt-2">
+                        <div class="col-4"><b class="mh-num">30+</b><small>xưởng thủ công</small></div>
+                        <div class="col-4"><b class="mh-num">12K</b><small>khách hàng</small></div>
+                        <div class="col-4"><b class="mh-num">4,9★</b><small>đánh giá</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== NEWSLETTER ========== -->
+    <section id="newsletter" class="mh-section">
+        <div class="container">
+            <div class="mh-news">
+                <h2>Giảm 10% cho đơn đầu tiên</h2>
+                <p>Đăng ký để nhận mã giảm giá và thông tin bộ sưu tập mới mỗi tháng.</p>
+                <form class="mh-news-form" id="newsForm">
+                    <input type="email" class="form-control" placeholder="Email của bạn" required aria-label="Email" />
+                    <button class="btn mh-btn" type="submit">Nhận mã</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="mh-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4"><a class="mh-brand" href="#">Mộc<span>Home</span></a><p class="mt-2">Đồ gia dụng thủ công Việt Nam.</p></div>
+                <div class="col-6 col-lg-2"><h4>Mua sắm</h4><a href="#shop">Tất cả sản phẩm</a><a href="#collections">Bộ sưu tập</a><a href="#">Quà tặng</a></div>
+                <div class="col-6 col-lg-2"><h4>Hỗ trợ</h4><a href="#">Giao hàng</a><a href="#">Đổi trả</a><a href="#">Liên hệ</a></div>
+                <div class="col-lg-4"><h4>Cửa hàng</h4><p>12 Phố Hàng Gai, Hà Nội<br />Mở cửa 9:00 – 21:00 mỗi ngày</p></div>
+            </div>
+            <div class="mh-copy">© 2026 Mộc Home</div>
+        </div>
+    </footer>
+
+    <!-- ========== GIỎ HÀNG (offcanvas) ========== -->
+    <div class="offcanvas offcanvas-end mh-cart" tabindex="-1" id="cart" aria-labelledby="cartTitle">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="cartTitle">Giỏ hàng</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div class="mh-free" id="freeShip"></div>
+            <ul class="mh-cart-list" id="cartList"></ul>
+            <p class="text-muted text-center my-auto" id="cartEmpty"><i class="bi bi-bag fs-1 d-block mb-2"></i>Giỏ hàng đang trống.</p>
+            <div class="mh-cart-foot">
+                <div class="d-flex justify-content-between mb-3"><span>Tạm tính</span><b id="cartTotal">0đ</b></div>
+                <button class="btn mh-btn w-100" id="checkout">Thanh toán</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông báo nhỏ -->
+    <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+        <div id="toast" class="toast mh-toast" role="status" aria-live="polite" data-bs-delay="2200"><div class="toast-body" id="toastText"></div></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

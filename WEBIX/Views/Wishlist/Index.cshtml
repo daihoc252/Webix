@@ -1,0 +1,61 @@
+@model List<WEBIX.Models.Product>
+@{
+    ViewData["Title"] = "Yêu thích";
+    bool signedIn = User.Identity?.IsAuthenticated == true;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/components/template-card.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components/sections.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/wishlist.css" asp-append-version="true" />
+}
+
+<section class="wx-page-head">
+    <div class="wx-container">
+        <span class="wx-eyebrow"><i class="bi bi-heart"></i> Đã lưu</span>
+        <h1>Yêu thích <span class="wx-wl-total" data-wl-total @(Model.Count == 0 ? "hidden" : "")>(@Model.Count)</span></h1>
+        <p>Các template bạn đã bấm <i class="bi bi-heart-fill"></i>. Bấm lại vào trái tim để bỏ khỏi danh sách.</p>
+    </div>
+</section>
+
+<section class="wx-section wx-wl-section">
+    <div class="wx-container">
+
+        @if (!signedIn)
+        {
+            @* Khách chưa đăng nhập: danh sách chỉ nằm trên trình duyệt này *@
+            <p class="wx-wl-note">
+                <i class="bi bi-info-circle"></i>
+                <span>
+                    Danh sách đang lưu trên trình duyệt này.
+                    <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Wishlist">Đăng nhập</a>
+                    để giữ lại và xem trên mọi thiết bị.
+                </span>
+            </p>
+        }
+
+        <div class="wx-wl-empty" data-wl-empty @(Model.Count > 0 ? "hidden" : "")>
+            <i class="bi bi-heart"></i>
+            <h2>Chưa có template yêu thích</h2>
+            <p>Bấm vào trái tim trên template bạn thích để lưu lại, so sánh và mua sau.</p>
+            <a asp-controller="Home" asp-action="Index" asp-fragment="products" class="wx-btn wx-btn-primary">
+                <i class="bi bi-grid"></i> Xem các template
+            </a>
+        </div>
+
+        @if (Model.Count > 0)
+        {
+            <div class="wx-grid" data-wl-grid>
+                @foreach (var p in Model)
+                {
+                    <partial name="_TemplateCard" model="p" />
+                }
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/components/template-card.js" asp-append-version="true"></script>
+    <script src="~/js/pages/wishlist.js" asp-append-version="true"></script>
+}

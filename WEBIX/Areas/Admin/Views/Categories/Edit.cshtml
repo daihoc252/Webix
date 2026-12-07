@@ -1,0 +1,25 @@
+@model WEBIX.ViewModel.Admin.CategoryFormViewModel
+@{
+    ViewData["Title"] = "Đổi tên danh mục";
+    ViewData["Section"] = "Danh mục";
+}
+
+<section class="wx-panel wx-panel-narrow">
+    <div class="wx-panel-head"><h2>Thông tin danh mục</h2></div>
+    <div class="wx-panel-body">
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+            <label asp-for="Name" class="form-label">Tên danh mục *</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger d-block mt-2 small"></span>
+
+            <div class="wx-form-actions">
+                <button type="submit" class="wx-btn wx-btn-primary"><i class="bi bi-check2"></i> Lưu</button>
+                <a asp-action="Index" class="wx-btn wx-btn-ghost">Hủy</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
