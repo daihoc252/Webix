@@ -1,4 +1,6 @@
-﻿using System.Diagnostics;
+﻿using WEBIX.Localization;
+using Microsoft.Extensions.Localization;
+using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WEBIX.Helpers;
@@ -10,6 +12,9 @@ namespace WEBIX.Controllers
 {
     public class HomeController : Controller
     {
+        // Bộ dịch (Resources/en.json): chữ tiếng Việt → tiếng Anh khi khách chọn English
+        private IStringLocalizer _t => HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>();
+
         private readonly WebixdbContext _context;
 
         public HomeController(WebixdbContext context)
@@ -125,7 +130,7 @@ namespace WEBIX.Controllers
         public async Task<IActionResult> Contact(ContactViewModel model)
         {
             if (!ContactTopic.All.Contains(model.Topic))
-                ModelState.AddModelError(nameof(model.Topic), "Vui lòng chọn chủ đề");
+                ModelState.AddModelError(nameof(model.Topic), _t["Vui lòng chọn chủ đề"].Value);
 
             if (!ModelState.IsValid)
                 return View(model);

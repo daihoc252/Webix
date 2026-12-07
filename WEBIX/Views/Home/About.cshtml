@@ -1,6 +1,6 @@
 @model WEBIX.ViewModel.AboutViewModel
 @{
-    ViewData["Title"] = "Giới thiệu";
+    ViewData["Title"] = T["Giới thiệu"].Value;
     var vi = new System.Globalization.CultureInfo("vi-VN");
 }
 
@@ -12,19 +12,18 @@
 @* ============ 1. ĐẦU TRANG ============ *@
 <section class="wx-page-head">
     <div class="wx-container">
-        <span class="wx-eyebrow"><i class="bi bi-info-circle"></i> Về WEBIX</span>
-        <h1>Chúng tôi làm template,<br /><span>để bạn tập trung vào việc kinh doanh.</span></h1>
+        <span class="wx-eyebrow"><i class="bi bi-info-circle"></i> @T["Về WEBIX"]</span>
+        <h1>@T["Chúng tôi làm template,"]<br /><span>@T["để bạn tập trung vào việc kinh doanh."]</span></h1>
         <p>
-            WEBIX là nơi mua template website làm sẵn cho cửa hàng, công ty, cá nhân và lập trình viên.
-            Mỗi template được thiết kế gọn gàng, code dễ sửa và sẵn sàng đưa lên mạng ngay trong ngày.
+            @T["WEBIX là nơi mua template website làm sẵn cho cửa hàng, công ty, cá nhân và lập trình viên. Mỗi template được thiết kế gọn gàng, code dễ sửa và sẵn sàng đưa lên mạng ngay trong ngày."]
         </p>
 
         @* Số liệu lấy thật từ database (HomeController.About) *@
         <dl class="wx-about-stats">
-            <div><dt>@Model.Templates</dt><dd>Template đang bán</dd></div>
-            <div><dt>@Model.Sold.ToString("N0", vi)</dt><dd>Lượt mua</dd></div>
-            <div><dt>@Model.Categories</dt><dd>Danh mục</dd></div>
-            <div><dt>@Model.Customers</dt><dd>Khách hàng</dd></div>
+            <div><dt>@Model.Templates</dt><dd>@T["Template đang bán"]</dd></div>
+            <div><dt>@Model.Sold.ToString("N0", vi)</dt><dd>@T["Lượt mua"]</dd></div>
+            <div><dt>@Model.Categories</dt><dd>@T["Danh mục"]</dd></div>
+            <div><dt>@Model.Customers</dt><dd>@T["Khách hàng"]</dd></div>
         </dl>
     </div>
 </section>
@@ -33,22 +32,20 @@
 <section class="wx-section">
     <div class="wx-container wx-about-story">
         <div>
-            <span class="wx-eyebrow">Câu chuyện</span>
-            <h2>Bắt đầu từ một câu hỏi: "Sao làm website lại tốn nhiều thời gian đến vậy?"</h2>
+            <span class="wx-eyebrow">@T["Câu chuyện"]</span>
+            <h2>@T["Bắt đầu từ một câu hỏi: “Sao làm website lại tốn nhiều thời gian đến vậy?”"]</h2>
         </div>
         <div class="wx-about-story-text">
             <p>
-                Một website bán hàng hay giới thiệu công ty thường mất vài tuần để thiết kế và lập trình,
-                dù phần lớn các trang đều giống nhau: trang chủ, sản phẩm, giới thiệu, liên hệ.
+                @T["Một website bán hàng hay giới thiệu công ty thường mất vài tuần để thiết kế và lập trình, dù phần lớn các trang đều giống nhau: trang chủ, sản phẩm, giới thiệu, liên hệ."]
             </p>
             <p>
-                WEBIX ra đời để rút ngắn quãng đường đó. Chúng tôi làm sẵn phần khung đẹp và chắc chắn,
-                bạn chỉ cần thay nội dung, hình ảnh, màu sắc của mình là có thể ra mắt.
+                @T["WEBIX ra đời để rút ngắn quãng đường đó. Chúng tôi làm sẵn phần khung đẹp và chắc chắn, bạn chỉ cần thay nội dung, hình ảnh, màu sắc của mình là có thể ra mắt."]
             </p>
             <ul class="wx-about-checks">
-                <li><i class="bi bi-check2"></i> HTML, CSS, Bootstrap, có bản cho trang quản trị</li>
-                <li><i class="bi bi-check2"></i> Mua một lần, dùng không giới hạn thời gian</li>
-                <li><i class="bi bi-check2"></i> Cập nhật miễn phí cho template đã mua</li>
+                <li><i class="bi bi-check2"></i> @T["HTML, CSS, Bootstrap, có bản cho trang quản trị"]</li>
+                <li><i class="bi bi-check2"></i> @T["Mua một lần, dùng không giới hạn thời gian"]</li>
+                <li><i class="bi bi-check2"></i> @T["Cập nhật miễn phí cho template đã mua"]</li>
             </ul>
         </div>
     </div>
@@ -59,31 +56,31 @@
     <div class="wx-container">
         <div class="wx-section-head">
             <div>
-                <span class="wx-eyebrow">Điều chúng tôi giữ</span>
-                <h2>Bốn nguyên tắc cho mọi template</h2>
+                <span class="wx-eyebrow">@T["Điều chúng tôi giữ"]</span>
+                <h2>@T["Bốn nguyên tắc cho mọi template"]</h2>
             </div>
         </div>
 
         <div class="wx-features">
             <div class="wx-feature">
                 <i class="bi bi-vector-pen"></i>
-                <h3>Thiết kế tối giản</h3>
-                <p>Bố cục rõ ràng, chữ dễ đọc, không chi tiết thừa. Đẹp lâu, không lỗi mốt.</p>
+                <h3>@T["Thiết kế tối giản"]</h3>
+                <p>@T["Bố cục rõ ràng, chữ dễ đọc, không chi tiết thừa. Đẹp lâu, không lỗi mốt."]</p>
             </div>
             <div class="wx-feature">
                 <i class="bi bi-code-slash"></i>
-                <h3>Code chuẩn, có chú thích</h3>
-                <p>Chia file gọn gàng, đặt tên dễ hiểu. Người mới học cũng sửa được.</p>
+                <h3>@T["Code chuẩn, có chú thích"]</h3>
+                <p>@T["Chia file gọn gàng, đặt tên dễ hiểu. Người mới học cũng sửa được."]</p>
             </div>
             <div class="wx-feature">
                 <i class="bi bi-phone"></i>
-                <h3>Chạy tốt mọi màn hình</h3>
-                <p>Kiểm tra trên điện thoại, máy tính bảng và máy tính trước khi bán.</p>
+                <h3>@T["Chạy tốt mọi màn hình"]</h3>
+                <p>@T["Kiểm tra trên điện thoại, máy tính bảng và máy tính trước khi bán."]</p>
             </div>
             <div class="wx-feature">
                 <i class="bi bi-headset"></i>
-                <h3>Hỗ trợ tận tâm</h3>
-                <p>Gặp khó khi cài đặt? Đội tư vấn trả lời trong giờ làm việc.</p>
+                <h3>@T["Hỗ trợ tận tâm"]</h3>
+                <p>@T["Gặp khó khi cài đặt? Đội tư vấn trả lời trong giờ làm việc."]</p>
             </div>
         </div>
     </div>
@@ -94,31 +91,31 @@
     <div class="wx-container">
         <div class="wx-section-head">
             <div>
-                <span class="wx-eyebrow">Mua như thế nào</span>
-                <h2>Từ lúc chọn đến lúc ra mắt</h2>
+                <span class="wx-eyebrow">@T["Mua như thế nào"]</span>
+                <h2>@T["Từ lúc chọn đến lúc ra mắt"]</h2>
             </div>
         </div>
 
         <ol class="wx-steps">
             <li>
                 <span>01</span>
-                <h3>Chọn template</h3>
-                <p>Xem demo trực tiếp, lọc theo danh mục và giá để tìm mẫu hợp ý.</p>
+                <h3>@T["Chọn template"]</h3>
+                <p>@T["Xem demo trực tiếp, lọc theo danh mục và giá để tìm mẫu hợp ý."]</p>
             </li>
             <li>
                 <span>02</span>
-                <h3>Thanh toán</h3>
-                <p>Chuyển khoản hoặc ví MoMo. Đội ngũ xác nhận đơn ngay khi nhận được tiền.</p>
+                <h3>@T["Thanh toán"]</h3>
+                <p>@T["Chuyển khoản hoặc ví MoMo. Đội ngũ xác nhận đơn ngay khi nhận được tiền."]</p>
             </li>
             <li>
                 <span>03</span>
-                <h3>Nhận link tải</h3>
-                <p>Link tải mã nguồn và hướng dẫn cài đặt được gửi tới email của bạn.</p>
+                <h3>@T["Nhận link tải"]</h3>
+                <p>@T["Link tải mã nguồn và hướng dẫn cài đặt được gửi tới email của bạn."]</p>
             </li>
             <li>
                 <span>04</span>
-                <h3>Tùy chỉnh và ra mắt</h3>
-                <p>Thay nội dung, hình ảnh, màu sắc rồi đưa website lên mạng.</p>
+                <h3>@T["Tùy chỉnh và ra mắt"]</h3>
+                <p>@T["Thay nội dung, hình ảnh, màu sắc rồi đưa website lên mạng."]</p>
             </li>
         </ol>
     </div>
@@ -129,31 +126,31 @@
     <div class="wx-container">
         <div class="wx-section-head">
             <div>
-                <span class="wx-eyebrow">Đội ngũ</span>
-                <h2>Những người đứng sau WEBIX</h2>
+                <span class="wx-eyebrow">@T["Đội ngũ"]</span>
+                <h2>@T["Những người đứng sau WEBIX"]</h2>
             </div>
         </div>
 
         <div class="wx-team">
             <div class="wx-team-card">
                 <i class="bi bi-palette"></i>
-                <h3>Thiết kế</h3>
-                <p>Lên ý tưởng giao diện, chọn màu, chữ và bố cục cho từng template.</p>
+                <h3>@T["Thiết kế"]</h3>
+                <p>@T["Lên ý tưởng giao diện, chọn màu, chữ và bố cục cho từng template."]</p>
             </div>
             <div class="wx-team-card">
                 <i class="bi bi-terminal"></i>
-                <h3>Lập trình</h3>
-                <p>Chuyển thiết kế thành code sạch, kiểm tra trên nhiều trình duyệt.</p>
+                <h3>@T["Lập trình"]</h3>
+                <p>@T["Chuyển thiết kế thành code sạch, kiểm tra trên nhiều trình duyệt."]</p>
             </div>
             <div class="wx-team-card">
                 <i class="bi bi-chat-heart"></i>
-                <h3>Tư vấn bán hàng</h3>
-                <p>Giúp bạn chọn đúng template, xử lý đơn và gửi file nhanh chóng.</p>
+                <h3>@T["Tư vấn bán hàng"]</h3>
+                <p>@T["Giúp bạn chọn đúng template, xử lý đơn và gửi file nhanh chóng."]</p>
             </div>
             <div class="wx-team-card">
                 <i class="bi bi-life-preserver"></i>
-                <h3>Hỗ trợ kỹ thuật</h3>
-                <p>Hướng dẫn cài đặt, sửa lỗi và trả lời mọi câu hỏi sau khi mua.</p>
+                <h3>@T["Hỗ trợ kỹ thuật"]</h3>
+                <p>@T["Hướng dẫn cài đặt, sửa lỗi và trả lời mọi câu hỏi sau khi mua."]</p>
             </div>
         </div>
     </div>
@@ -163,34 +160,34 @@
 <section class="wx-section" id="faq">
     <div class="wx-container wx-faq-wrap">
         <div>
-            <span class="wx-eyebrow">Hỏi đáp</span>
-            <h2 class="wx-faq-title">Câu hỏi thường gặp</h2>
+            <span class="wx-eyebrow">@T["Hỏi đáp"]</span>
+            <h2 class="wx-faq-title">@T["Câu hỏi thường gặp"]</h2>
             <p class="wx-faq-sub">
-                Chưa thấy câu trả lời bạn cần?
-                <a asp-action="Contact">Gửi câu hỏi cho chúng tôi <i class="bi bi-arrow-right"></i></a>
+                @T["Chưa thấy câu trả lời bạn cần?"]
+                <a asp-action="Contact">@T["Gửi câu hỏi cho chúng tôi"] <i class="bi bi-arrow-right"></i></a>
             </p>
         </div>
 
         <div class="wx-faq" data-faq>
             <details open>
-                <summary>Mua template xong tôi nhận được gì?</summary>
-                <p>Toàn bộ mã nguồn (HTML, CSS, JS, hình ảnh mẫu) và file hướng dẫn cài đặt, gửi qua email sau khi đơn được xác nhận.</p>
+                <summary>@T["Mua template xong tôi nhận được gì?"]</summary>
+                <p>@T["Toàn bộ mã nguồn (HTML, CSS, JS, hình ảnh mẫu) và file hướng dẫn cài đặt, gửi qua email sau khi đơn được xác nhận."]</p>
             </details>
             <details>
-                <summary>Tôi được dùng template cho bao nhiêu website?</summary>
-                <p>Giấy phép cá nhân cho phép dùng cho một website của bạn hoặc của một khách hàng. Cần dùng nhiều hơn, hãy liên hệ để được báo giá.</p>
+                <summary>@T["Tôi được dùng template cho bao nhiêu website?"]</summary>
+                <p>@T["Giấy phép cá nhân cho phép dùng cho một website của bạn hoặc của một khách hàng. Cần dùng nhiều hơn, hãy liên hệ để được báo giá."]</p>
             </details>
             <details>
-                <summary>Không biết lập trình có dùng được không?</summary>
-                <p>Được. Bạn chỉ cần sửa chữ và thay hình trong file HTML theo hướng dẫn. Nếu gặp khó, đội hỗ trợ sẽ giúp.</p>
+                <summary>@T["Không biết lập trình có dùng được không?"]</summary>
+                <p>@T["Được. Bạn chỉ cần sửa chữ và thay hình trong file HTML theo hướng dẫn. Nếu gặp khó, đội hỗ trợ sẽ giúp."]</p>
             </details>
             <details>
-                <summary>Có được hoàn tiền không?</summary>
-                <p>Có. Trong 7 ngày kể từ khi mua, nếu template không đúng mô tả, bạn được hoàn tiền 100%.</p>
+                <summary>@T["Có được hoàn tiền không?"]</summary>
+                <p>@T["Có. Trong 7 ngày kể từ khi mua, nếu template không đúng mô tả, bạn được hoàn tiền 100%."]</p>
             </details>
             <details>
-                <summary>WEBIX có làm website theo yêu cầu không?</summary>
-                <p>Có. Chọn chủ đề "Làm theo yêu cầu" ở trang Liên hệ và mô tả website bạn muốn, chúng tôi sẽ báo giá.</p>
+                <summary>@T["WEBIX có làm website theo yêu cầu không?"]</summary>
+                <p>@T["Có. Chọn chủ đề “Làm theo yêu cầu” ở trang Liên hệ và mô tả website bạn muốn, chúng tôi sẽ báo giá."]</p>
             </details>
         </div>
     </div>
@@ -201,12 +198,12 @@
     <div class="wx-container">
         <div class="wx-cta">
             <div>
-                <h2>Sẵn sàng làm website của bạn?</h2>
-                <p>Xem hơn @Model.Templates template, hoặc nói cho chúng tôi biết bạn cần gì.</p>
+                <h2>@T["Sẵn sàng làm website của bạn?"]</h2>
+                <p>@T["Xem hơn {0} template, hoặc nói cho chúng tôi biết bạn cần gì.", Model.Templates]</p>
             </div>
             <div class="wx-cta-actions">
                 <a asp-action="Index" asp-fragment="products" class="wx-btn wx-btn-primary">Xem template <i class="bi bi-arrow-right"></i></a>
-                <a asp-action="Contact" class="wx-btn wx-btn-ghost">Liên hệ</a>
+                <a asp-action="Contact" class="wx-btn wx-btn-ghost">@T["Liên hệ"]</a>
             </div>
         </div>
     </div>

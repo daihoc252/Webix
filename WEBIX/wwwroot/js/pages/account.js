@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             input.type = show ? "text" : "password";
             icon.className = show ? "bi bi-eye-slash" : "bi bi-eye";
-            btn.setAttribute("aria-label", show ? "Ẩn mật khẩu" : "Hiện mật khẩu");
+            btn.setAttribute("aria-label", show ? wxT("Ẩn mật khẩu") : wxT("Hiện mật khẩu"));
         });
     });
 

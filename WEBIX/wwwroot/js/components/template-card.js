@@ -44,9 +44,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         btn.classList.toggle("active", on);
         if (icon) icon.className = on ? "bi bi-heart-fill" : "bi bi-heart";
-        if (label) label.textContent = on ? "Đã yêu thích" : "Yêu thích";
+        if (label) label.textContent = on ? wxT("Đã yêu thích") : wxT("Yêu thích");
         btn.setAttribute("aria-pressed", on);
-        btn.setAttribute("aria-label", on ? "Bỏ khỏi yêu thích" : "Thêm vào yêu thích");
+        btn.setAttribute("aria-label", on ? wxT("Bỏ khỏi yêu thích") : wxT("Thêm vào yêu thích"));
     }
 
     function renderAll(id) {

@@ -13,25 +13,25 @@
 
     @* ---- Nút tròn mở/đóng ---- *@
     <button type="button" class="wx-chat-toggle" data-chat-toggle
-            aria-expanded="false" aria-controls="wxChatPanel" aria-label="Mở chat hỗ trợ">
+            aria-expanded="false" aria-controls="wxChatPanel" aria-label="@T["Mở chat hỗ trợ"]">
         <i class="bi bi-chat-dots-fill wx-chat-icon-open"></i>
         <i class="bi bi-x-lg wx-chat-icon-close"></i>
         <span class="wx-chat-badge" data-chat-badge hidden>0</span>
     </button>
 
     @* ---- Khung chat ---- *@
-    <section class="wx-chat-panel" id="wxChatPanel" role="dialog" aria-label="Chat với WEBIX" hidden>
+    <section class="wx-chat-panel" id="wxChatPanel" role="dialog" aria-label="@T["Chat với WEBIX"]" hidden>
 
         <header class="wx-chat-head">
-            <button type="button" class="wx-chat-icon-btn wx-chat-expand" data-chat-expand aria-label="Phóng to khung chat" title="Phóng to">
+            <button type="button" class="wx-chat-icon-btn wx-chat-expand" data-chat-expand aria-label="@T["Phóng to khung chat"]" title="@T["Phóng to"]">
                 <i class="bi bi-arrows-angle-expand"></i>
             </button>
-            <button type="button" class="wx-chat-icon-btn wx-chat-close" data-chat-close aria-label="Thu nhỏ khung chat" title="Thu nhỏ">
+            <button type="button" class="wx-chat-icon-btn wx-chat-close" data-chat-close aria-label="@T["Thu nhỏ khung chat"]" title="@T["Thu nhỏ"]">
                 <i class="bi bi-dash-lg"></i>
             </button>
 
-            <div class="wx-chat-tabs" role="tablist" aria-label="Chọn người hỗ trợ">
-                <button type="button" role="tab" id="wxChatTabBot" aria-controls="wxChatBot" aria-selected="true" data-chat-tab="bot">Trợ lý</button>
+            <div class="wx-chat-tabs" role="tablist" aria-label="@T["Chọn người hỗ trợ"]">
+                <button type="button" role="tab" id="wxChatTabBot" aria-controls="wxChatBot" aria-selected="true" data-chat-tab="bot">@T["Trợ lý"]</button>
                 <button type="button" role="tab" id="wxChatTabStaff" aria-controls="wxChatStaff" aria-selected="false" data-chat-tab="staff">
                     Admin <span class="wx-chat-tab-badge" data-chat-tab-badge hidden></span>
                 </button>
@@ -39,10 +39,10 @@
 
             @* Logo + avatar nhân viên đang trực (JS vẽ thêm) *@
             <div class="wx-chat-team" data-chat-team>
-                <span class="wx-chat-face wx-chat-face-logo" title="Trợ lý WEBIX"><i class="bi bi-code-slash"></i></span>
+                <span class="wx-chat-face wx-chat-face-logo" title="@T["Trợ lý WEBIX"]"><i class="bi bi-code-slash"></i></span>
             </div>
 
-            <p class="wx-chat-tagline" data-chat-status>Mọi tin nhắn sẽ được trả lời</p>
+            <p class="wx-chat-tagline" data-chat-status>@T["Mọi tin nhắn sẽ được trả lời"]</p>
         </header>
 
         @* ======== TAB TRỢ LÝ ======== *@
@@ -57,7 +57,7 @@
                 <li class="wx-chat-msg from-staff wx-chat-welcome">
                     <span class="wx-chat-face wx-chat-face-sm wx-chat-face-logo"><i class="bi bi-code-slash"></i></span>
                     <div class="wx-chat-bubble">
-                        <p>Bạn cần tư vấn gì? Nhân viên WEBIX sẽ trả lời ngay khi trực tuyến.</p>
+                        <p>@T["Bạn cần tư vấn gì? Nhân viên WEBIX sẽ trả lời ngay khi trực tuyến."]</p>
                     </div>
                 </li>
             </ol>
@@ -68,8 +68,8 @@
         @if (!loggedIn)
         {
             <div class="wx-chat-intro" data-chat-intro hidden>
-                <input type="text" data-chat-name maxlength="100" placeholder="Tên của bạn *" autocomplete="name" aria-label="Tên của bạn" />
-                <input type="email" data-chat-email maxlength="100" placeholder="Email (để nhận trả lời khi bạn offline)" autocomplete="email" aria-label="Email" />
+                <input type="text" data-chat-name maxlength="100" placeholder="@T["Tên của bạn *"]" autocomplete="name" aria-label="@T["Tên của bạn"]" />
+                <input type="email" data-chat-email maxlength="100" placeholder="@T["Email (để nhận trả lời khi bạn offline)"]" autocomplete="email" aria-label="Email" />
             </div>
         }
 
@@ -78,27 +78,27 @@
         @* ======== Ô NHẬP (dùng chung 2 tab) ======== *@
         <form class="wx-chat-compose" data-chat-form>
             <div class="wx-chat-preview" data-chat-preview hidden>
-                <img alt="Ảnh sắp gửi" data-chat-preview-img />
-                <button type="button" aria-label="Bỏ ảnh" data-chat-preview-remove><i class="bi bi-x"></i></button>
+                <img alt="@T["Ảnh sắp gửi"]" data-chat-preview-img />
+                <button type="button" aria-label="@T["Bỏ ảnh"]" data-chat-preview-remove><i class="bi bi-x"></i></button>
             </div>
 
-            <textarea rows="1" maxlength="1000" placeholder="Nhắn tin..." aria-label="Tin nhắn" data-chat-input></textarea>
+            <textarea rows="1" maxlength="1000" placeholder="@T["Nhắn tin..."]" aria-label="@T["Tin nhắn"]" data-chat-input></textarea>
 
             <div class="wx-chat-tools">
-                <button type="button" class="wx-chat-tool" data-chat-emoji-btn aria-label="Chèn biểu tượng cảm xúc" aria-expanded="false" title="Biểu tượng cảm xúc">
+                <button type="button" class="wx-chat-tool" data-chat-emoji-btn aria-label="@T["Chèn biểu tượng cảm xúc"]" aria-expanded="false" title="@T["Biểu tượng cảm xúc"]">
                     <i class="bi bi-emoji-smile-fill"></i>
                 </button>
-                <button type="button" class="wx-chat-tool" data-chat-image-btn aria-label="Gửi ảnh" title="Gửi ảnh (chỉ khi chat với Admin)">
+                <button type="button" class="wx-chat-tool" data-chat-image-btn aria-label="@T["Gửi ảnh"]" title="@T["Gửi ảnh (chỉ khi chat với Admin)"]">
                     <i class="bi bi-image-fill"></i>
                 </button>
                 <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" data-chat-file hidden />
 
-                <button type="submit" class="wx-chat-send" aria-label="Gửi tin nhắn" data-chat-send>
+                <button type="submit" class="wx-chat-send" aria-label="@T["Gửi tin nhắn"]" data-chat-send>
                     <i class="bi bi-send-fill"></i>
                 </button>
             </div>
 
-            <div class="wx-chat-emoji" data-chat-emoji role="dialog" aria-label="Biểu tượng cảm xúc" hidden></div>
+            <div class="wx-chat-emoji" data-chat-emoji role="dialog" aria-label="@T["Biểu tượng cảm xúc"]" hidden></div>
         </form>
     </section>
 </div>

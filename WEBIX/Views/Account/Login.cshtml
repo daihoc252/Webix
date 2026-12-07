@@ -1,7 +1,7 @@
 ﻿@model WEBIX.ViewModel.LoginViewModel
 
 @{
-    ViewData["Title"] = "Đăng nhập";
+    ViewData["Title"] = T["Đăng nhập"].Value;
 }
 
 @section Styles {
@@ -10,8 +10,8 @@
 
 <div class="wx-auth">
     <div class="wx-auth-card">
-        <h1 class="wx-auth-title">Đăng nhập</h1>
-        <p class="wx-auth-sub">Chào mừng trở lại WEBIX.</p>
+        <h1 class="wx-auth-title">@T["Đăng nhập"]</h1>
+        <p class="wx-auth-sub">@T["Chào mừng trở lại WEBIX."]</p>
 
         @if (TempData["Success"] != null)
         {
@@ -26,8 +26,8 @@
             @* Đăng nhập khi chưa xác nhận email → cho gửi lại mail (AccountController.ResendConfirmation) *@
             <form asp-action="ResendConfirmation" method="post" class="wx-auth-resend">
                 <input type="hidden" name="email" value="@pending" />
-                <span>Chưa nhận được mail xác nhận?</span>
-                <button type="submit">Gửi lại</button>
+                <span>@T["Chưa nhận được mail xác nhận?"]</span>
+                <button type="submit">@T["Gửi lại"]</button>
             </form>
         }
 
@@ -43,23 +43,23 @@
             <div class="wx-field">
                 <div class="wx-label-row">
                     <label asp-for="Password" class="form-label"></label>
-                    <a asp-action="ForgotPassword" class="wx-forgot">Quên mật khẩu?</a>
+                    <a asp-action="ForgotPassword" class="wx-forgot">@T["Quên mật khẩu?"]</a>
                 </div>
                 <div class="wx-password">
                     <input asp-for="Password" class="form-control" />
-                    <button type="button" class="wx-toggle-pass" aria-label="Hiện mật khẩu"><i class="bi bi-eye"></i></button>
+                    <button type="button" class="wx-toggle-pass" aria-label="@T["Hiện mật khẩu"]"><i class="bi bi-eye"></i></button>
                 </div>
                 <span asp-validation-for="Password" class="text-danger"></span>
             </div>
 
-            <button type="submit" class="wx-btn wx-btn-primary">Đăng nhập</button>
+            <button type="submit" class="wx-btn wx-btn-primary">@T["Đăng nhập"]</button>
         </form>
 
         <partial name="_ExternalLogin" />
 
         <p class="wx-auth-switch">
-            Chưa có tài khoản?
-            <a asp-action="Register">Đăng ký</a>
+            @T["Chưa có tài khoản?"]
+            <a asp-action="Register">@T["Đăng ký"]</a>
         </p>
     </div>
 </div>

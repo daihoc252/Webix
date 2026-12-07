@@ -1,3 +1,5 @@
+using WEBIX.Localization;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -17,6 +19,9 @@ namespace WEBIX.Controllers
     [Authorize]
     public class CheckoutController : Controller
     {
+        // Bộ dịch (Resources/en.json): chữ tiếng Việt → tiếng Anh khi khách chọn English
+        private IStringLocalizer _t => HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>();
+
         public static readonly string[] PaymentMethods = { "BankTransfer", "Momo" };
 
         private readonly WebixdbContext _context;
@@ -57,10 +62,10 @@ namespace WEBIX.Controllers
             model.Lines = lines;
 
             if (!model.AcceptTerms)
-                ModelState.AddModelError(nameof(model.AcceptTerms), "Bạn cần đồng ý với điều khoản giấy phép");
+                ModelState.AddModelError(nameof(model.AcceptTerms), _t["Bạn cần đồng ý với điều khoản giấy phép"].Value);
 
             if (!PaymentMethods.Contains(model.PaymentMethod))
-                ModelState.AddModelError(nameof(model.PaymentMethod), "Phương thức thanh toán không hợp lệ");
+                ModelState.AddModelError(nameof(model.PaymentMethod), _t["Phương thức thanh toán không hợp lệ"].Value);
 
             var user = await CurrentUser();
             if (user == null) return Challenge();

@@ -1,6 +1,6 @@
 ﻿@model WEBIX.ViewModel.AccountProfileViewModel
 @{
-    ViewData["Title"] = "Tài khoản của tôi";
+    ViewData["Title"] = T["Tài khoản của tôi"].Value;
     var success = TempData["Success"] as string;
     var error = TempData["Error"] as string;
 }
@@ -12,8 +12,8 @@
 
 <section class="wx-page-head wx-page-head-sm">
     <div class="wx-container">
-        <span class="wx-eyebrow"><i class="bi bi-person"></i> Tài khoản</span>
-        <h1>Tài khoản của tôi</h1>
+        <span class="wx-eyebrow"><i class="bi bi-person"></i> @T["Tài khoản"]</span>
+        <h1>@T["Tài khoản của tôi"]</h1>
     </div>
 </section>
 
@@ -35,9 +35,9 @@
             <aside class="wx-profile-card">
                 <div class="wx-profile-avatar-wrap" data-avatar-preview>
                     @Html.Avatar(Model.Avatar, Model.Name, "wx-profile-avatar")
-                    <label for="avatarFile" class="wx-profile-avatar-edit" title="Đổi ảnh đại diện">
+                    <label for="avatarFile" class="wx-profile-avatar-edit" title="@T["Đổi ảnh đại diện"]">
                         <i class="bi bi-camera-fill"></i>
-                        <span class="visually-hidden">Đổi ảnh đại diện</span>
+                        <span class="visually-hidden">@T["Đổi ảnh đại diện"]</span>
                     </label>
                 </div>
 
@@ -48,23 +48,23 @@
                 <form asp-action="Avatar" method="post" enctype="multipart/form-data" data-avatar-form>
                     <input type="file" id="avatarFile" name="avatar" accept="image/jpeg,image/png,image/gif,image/webp" hidden data-avatar-input />
                     <label for="avatarFile" class="wx-btn wx-btn-primary wx-btn-sm">
-                        <i class="bi bi-upload"></i> @(Model.Avatar == null ? "Tải ảnh lên" : "Đổi ảnh")
+                        <i class="bi bi-upload"></i> @(Model.Avatar == null ? T["Tải ảnh lên"] : T["Đổi ảnh"])
                     </label>
                 </form>
 
                 @if (Model.Avatar != null)
                 {
                     <form asp-action="RemoveAvatar" method="post">
-                        <button type="submit" class="wx-link-btn wx-profile-remove">Gỡ ảnh</button>
+                        <button type="submit" class="wx-link-btn wx-profile-remove">@T["Gỡ ảnh"]</button>
                     </form>
                 }
-                <p class="wx-profile-hint">JPG, PNG, GIF hoặc WEBP, tối đa 2 MB. Ảnh vuông nhìn đẹp nhất.</p>
+                <p class="wx-profile-hint">@T["JPG, PNG, GIF hoặc WEBP, tối đa 2 MB. Ảnh vuông nhìn đẹp nhất."]</p>
 
                 <dl class="wx-profile-stats">
                     <div>
-                        <dt>Đơn hàng</dt>
+                        <dt>@T["Đơn hàng"]</dt>
                         <dd>@Model.OrderCount</dd>
-                        <a asp-controller="Order" asp-action="Index" class="wx-profile-orders">Xem đơn hàng <i class="bi bi-arrow-right"></i></a>
+                        <a asp-controller="Order" asp-action="Index" class="wx-profile-orders">@T["Xem đơn hàng"] <i class="bi bi-arrow-right"></i></a>
                     </div>
                 </dl>
             </aside>
@@ -72,7 +72,7 @@
             @* ============ CỘT PHẢI: THÔNG TIN + MẬT KHẨU ============ *@
             <div class="wx-profile-forms">
                 <section class="wx-profile-panel">
-                    <h2>Thông tin cá nhân</h2>
+                    <h2>@T["Thông tin cá nhân"]</h2>
                     <form asp-action="UpdateInfo" method="post">
                         <div class="wx-profile-field">
                             <label asp-for="Info.Fullname" class="form-label"></label>
@@ -80,15 +80,15 @@
                             <span asp-validation-for="Info.Fullname" class="text-danger"></span>
                         </div>
                         <div class="wx-profile-field">
-                            <label class="form-label" for="email">Email đăng nhập</label>
+                            <label class="form-label" for="email">@T["Email đăng nhập"]</label>
                             <input id="email" class="form-control" value="@Model.Email" disabled />
                         </div>
-                        <button type="submit" class="wx-btn wx-btn-primary"><i class="bi bi-check2"></i> Lưu thông tin</button>
+                        <button type="submit" class="wx-btn wx-btn-primary"><i class="bi bi-check2"></i> @T["Lưu thông tin"]</button>
                     </form>
                 </section>
 
                 <section class="wx-profile-panel">
-                    <h2>@(Model.HasPassword ? "Đổi mật khẩu" : "Đặt mật khẩu")</h2>
+                    <h2>@(Model.HasPassword ? T["Đổi mật khẩu"] : T["Đặt mật khẩu"])</h2>
                     <form asp-action="ChangePassword" method="post">
                         @if (Model.HasPassword)
                         {
@@ -101,7 +101,7 @@
                         else
                         {
                             @* Tài khoản tạo bằng Google: chưa có mật khẩu, đặt thêm để đăng nhập được bằng email *@
-                            <p class="wx-profile-note"><i class="bi bi-google"></i> Bạn đang đăng nhập bằng Google. Đặt mật khẩu để đăng nhập được cả bằng email.</p>
+                            <p class="wx-profile-note"><i class="bi bi-google"></i> @T["Bạn đang đăng nhập bằng Google. Đặt mật khẩu để đăng nhập được cả bằng email."]</p>
                         }
                         <div class="wx-profile-row">
                             <div class="wx-profile-field">
@@ -115,7 +115,7 @@
                                 <span asp-validation-for="Password.ConfirmPassword" class="text-danger"></span>
                             </div>
                         </div>
-                        <button type="submit" class="wx-btn wx-btn-ghost"><i class="bi bi-key"></i> @(Model.HasPassword ? "Đổi mật khẩu" : "Đặt mật khẩu")</button>
+                        <button type="submit" class="wx-btn wx-btn-ghost"><i class="bi bi-key"></i> @(Model.HasPassword ? T["Đổi mật khẩu"] : T["Đặt mật khẩu"])</button>
                     </form>
                 </section>
             </div>

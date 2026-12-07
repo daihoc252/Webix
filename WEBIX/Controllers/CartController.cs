@@ -1,3 +1,5 @@
+using WEBIX.Localization;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WEBIX.Helpers;
@@ -12,6 +14,9 @@ namespace WEBIX.Controllers
     /// </summary>
     public class CartController : Controller
     {
+        // Bộ dịch (Resources/en.json): chữ tiếng Việt → tiếng Anh khi khách chọn English
+        private IStringLocalizer _t => HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>();
+
         private readonly WebixdbContext _context;
 
         public CartController(WebixdbContext context)
@@ -38,7 +43,7 @@ namespace WEBIX.Controllers
                 .FirstOrDefaultAsync();
 
             if (product == null)
-                return IsAjax() ? NotFound(new { error = "Template không tồn tại." }) : NotFound();
+                return IsAjax() ? NotFound(new { error = _t["Template không tồn tại."].Value }) : NotFound();
 
             var items = CartCookie.Read(Request);
             bool existed = items.Any(i => i.ProductId == id);
@@ -53,8 +58,8 @@ namespace WEBIX.Controllers
                 return Json(new { count = items.Count, name = product.Name, existed });
 
             TempData["CartMessage"] = existed
-                ? $"\"{product.Name}\" đã có trong giỏ, đã cập nhật giấy phép."
-                : $"Đã thêm \"{product.Name}\" vào giỏ hàng.";
+                ? _t["“{0}” đã có trong giỏ, đã cập nhật giấy phép.", product.Name].Value
+                : _t["Đã thêm “{0}” vào giỏ hàng.", product.Name].Value;
             return RedirectToAction(nameof(Index));
         }
 

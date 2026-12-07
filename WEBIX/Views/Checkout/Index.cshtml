@@ -1,6 +1,6 @@
 @model WEBIX.ViewModel.CheckoutViewModel
 @{
-    ViewData["Title"] = "Thanh toán";
+    ViewData["Title"] = T["Thanh toán"].Value;
     var vi = new System.Globalization.CultureInfo("vi-VN");
 }
 
@@ -12,12 +12,12 @@
 
 <section class="wx-page-head wx-shop-head">
     <div class="wx-container">
-        <ol class="wx-steps" aria-label="Các bước mua hàng">
-            <li class="done"><span><i class="bi bi-check"></i></span> Giỏ hàng</li>
-            <li class="active"><span>2</span> Thanh toán</li>
-            <li><span>3</span> Nhận template</li>
+        <ol class="wx-steps" aria-label="@T["Các bước mua hàng"]">
+            <li class="done"><span><i class="bi bi-check"></i></span> @T["Giỏ hàng"]</li>
+            <li class="active"><span>2</span> @T["Thanh toán"]</li>
+            <li><span>3</span> @T["Nhận template"]</li>
         </ol>
-        <h1>Thanh toán</h1>
+        <h1>@T["Thanh toán"]</h1>
     </div>
 </section>
 
@@ -30,7 +30,7 @@
 
                 @* ============ 1. THÔNG TIN NHẬN FILE ============ *@
                 <section class="wx-shop-panel">
-                    <h2><span class="wx-step-no">1</span> Thông tin nhận template</h2>
+                    <h2><span class="wx-step-no">1</span> @T["Thông tin nhận template"]</h2>
                     <div class="wx-checkout-fields">
                         <div>
                             <label asp-for="CustomerName" class="form-label"></label>
@@ -38,19 +38,19 @@
                             <span asp-validation-for="CustomerName" class="text-danger"></span>
                         </div>
                         <div>
-                            <label asp-for="Phone" class="form-label">Số điện thoại <small>(không bắt buộc)</small></label>
+                            <label asp-for="Phone" class="form-label">@T["Số điện thoại"] <small>@T["(không bắt buộc)"]</small></label>
                             <input asp-for="Phone" class="form-control" type="tel" autocomplete="tel" placeholder="09xx xxx xxx" />
                             <span asp-validation-for="Phone" class="text-danger"></span>
                         </div>
                         <div class="full">
                             <label asp-for="CustomerEmail" class="form-label"></label>
                             <input asp-for="CustomerEmail" class="form-control" type="email" autocomplete="email" />
-                            <small class="wx-field-hint">Link tải template sẽ gửi tới email này.</small>
+                            <small class="wx-field-hint">@T["Link tải template sẽ gửi tới email này."]</small>
                             <span asp-validation-for="CustomerEmail" class="text-danger"></span>
                         </div>
                         <div class="full">
-                            <label asp-for="Note" class="form-label">Ghi chú <small>(không bắt buộc)</small></label>
-                            <textarea asp-for="Note" class="form-control" rows="3" maxlength="500" placeholder="Ví dụ: cần xuất hóa đơn, muốn hỗ trợ cài đặt..."></textarea>
+                            <label asp-for="Note" class="form-label">@T["Ghi chú"] <small>@T["(không bắt buộc)"]</small></label>
+                            <textarea asp-for="Note" class="form-control" rows="3" maxlength="500" placeholder="@T["Ví dụ: cần xuất hóa đơn, muốn hỗ trợ cài đặt..."]"></textarea>
                             <span asp-validation-for="Note" class="text-danger"></span>
                         </div>
                     </div>
@@ -58,15 +58,15 @@
 
                 @* ============ 2. PHƯƠNG THỨC THANH TOÁN ============ *@
                 <section class="wx-shop-panel">
-                    <h2><span class="wx-step-no">2</span> Phương thức thanh toán</h2>
-                    <div class="wx-pay-options" role="radiogroup" aria-label="Phương thức thanh toán">
+                    <h2><span class="wx-step-no">2</span> @T["Phương thức thanh toán"]</h2>
+                    <div class="wx-pay-options" role="radiogroup" aria-label="@T["Phương thức thanh toán"]">
                         <label class="wx-pay-option">
                             <input type="radio" asp-for="PaymentMethod" value="BankTransfer" />
                             <span class="wx-pay-box">
                                 <i class="bi bi-bank"></i>
                                 <span>
-                                    <strong>Chuyển khoản ngân hàng</strong>
-                                    <small>Chuyển khoản qua app ngân hàng, ghi mã đơn ở nội dung</small>
+                                    <strong>@T["Chuyển khoản ngân hàng"]</strong>
+                                    <small>@T["Chuyển khoản qua app ngân hàng, ghi mã đơn ở nội dung"]</small>
                                 </span>
                             </span>
                         </label>
@@ -75,8 +75,8 @@
                             <span class="wx-pay-box">
                                 <i class="bi bi-wallet2"></i>
                                 <span>
-                                    <strong>Ví MoMo</strong>
-                                    <small>Chuyển tiền tới số điện thoại MoMo của WEBIX</small>
+                                    <strong>@T["Ví MoMo"]</strong>
+                                    <small>@T["Chuyển tiền tới số điện thoại MoMo của WEBIX"]</small>
                                 </span>
                             </span>
                         </label>
@@ -84,42 +84,42 @@
                     <span asp-validation-for="PaymentMethod" class="text-danger"></span>
                     <p class="wx-pay-note">
                         <i class="bi bi-info-circle"></i>
-                        Sau khi đặt hàng, bạn sẽ thấy số tài khoản và nội dung chuyển khoản.
-                        Nhân viên xác nhận tiền vào thì đơn chuyển sang "Đã thanh toán" và bạn nhận link tải.
+                        @T["Sau khi đặt hàng, bạn sẽ thấy số tài khoản và nội dung chuyển khoản."]
+                        @T["Nhân viên xác nhận tiền vào thì đơn chuyển sang “Đã thanh toán” và bạn nhận link tải."]
                     </p>
                 </section>
             </div>
 
             @* ============ TÓM TẮT ĐƠN ============ *@
-            <aside class="wx-summary" aria-label="Đơn hàng của bạn">
-                <h2>Đơn hàng của bạn</h2>
+            <aside class="wx-summary" aria-label="@T["Đơn hàng của bạn"]">
+                <h2>@T["Đơn hàng của bạn"]</h2>
                 <ul class="wx-summary-items">
                     @foreach (var l in Model.Lines)
                     {
                         <li>
                             <span>
                                 @l.Name
-                                <small>Giấy phép @License.DisplayName(l.License).ToLower()</small>
+                                <small>@T["Giấy phép {0}", T[License.DisplayName(l.License)].Value.ToLower()]</small>
                             </span>
                             <b>@l.Price.ToString("N0", vi) đ</b>
                         </li>
                     }
                 </ul>
                 <dl>
-                    <div class="total"><dt>Tổng cộng</dt><dd>@Model.Total.ToString("N0", vi) đ</dd></div>
+                    <div class="total"><dt>@T["Tổng cộng"]</dt><dd>@Model.Total.ToString("N0", vi) đ</dd></div>
                 </dl>
 
                 <label class="wx-terms">
                     <input asp-for="AcceptTerms" />
-                    <span>Tôi đồng ý với <a asp-controller="Home" asp-action="Terms" asp-fragment="giay-phep" target="_blank">điều khoản giấy phép</a>: template cá nhân chỉ dùng cho 1 website của tôi, không bán lại file gốc.</span>
+                    <span>@T["Tôi đồng ý với"] <a asp-controller="Home" asp-action="Terms" asp-fragment="giay-phep" target="_blank">@T["điều khoản giấy phép"]</a>@T[": template cá nhân chỉ dùng cho 1 website của tôi, không bán lại file gốc."]</span>
                 </label>
                 <span asp-validation-for="AcceptTerms" class="text-danger d-block mb-3"></span>
 
                 <button type="submit" class="wx-btn wx-btn-primary wx-btn-block" data-checkout-submit>
-                    <i class="bi bi-lock"></i> Đặt hàng
+                    <i class="bi bi-lock"></i> @T["Đặt hàng"]
                 </button>
                 <a asp-controller="Cart" asp-action="Index" class="wx-summary-link">
-                    <i class="bi bi-arrow-left"></i> Quay lại giỏ hàng
+                    <i class="bi bi-arrow-left"></i> @T["Quay lại giỏ hàng"]
                 </a>
             </aside>
         </form>

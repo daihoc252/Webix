@@ -1,0 +1,168 @@
+@* Bản tiếng Anh của Terms.cshtml (hiện khi khách chọn English). Sửa điều khoản thì sửa cả 2 file. *@
+@{
+    ViewData["Title"] = "Terms of Service";
+    var toc = new (string id, string title)[]
+    {
+        ("chap-nhan", "Acceptance of terms"),
+        ("tai-khoan", "Accounts"),
+        ("giay-phep", "Template license"),
+        ("dat-hang", "Orders & payment"),
+        ("nhan-template", "Receiving templates"),
+        ("hoan-tien", "Cancellations & refunds"),
+        ("ho-tro", "Support"),
+        ("trach-nhiem", "Limitation of liability"),
+        ("thay-doi", "Changes to these terms"),
+        ("lien-he", "Contact")
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/components/sections.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/legal.css" asp-append-version="true" />
+}
+
+<section class="wx-page-head">
+    <div class="wx-container">
+        <span class="wx-eyebrow"><i class="bi bi-file-earmark-text"></i> Information</span>
+        <h1>Terms of Service</h1>
+        <p>The rules that apply when you create an account, buy and use templates on WEBIX. Please read them carefully before ordering.</p>
+        <p class="wx-legal-updated">Last updated: 07/12/2026</p>
+    </div>
+</section>
+
+<div class="wx-container wx-legal">
+    <partial name="_LegalToc" model="toc" />
+
+    <article class="wx-legal-body">
+        <section id="chap-nhan">
+            <h2>Acceptance of terms</h2>
+            <p>
+                By creating an account, placing an order or downloading a template from WEBIX, you agree to the terms on this page
+                and our <a asp-action="Privacy">Privacy Policy</a>. If you do not agree, please do not use the service.
+            </p>
+        </section>
+
+        <section id="tai-khoan">
+            <h2>Accounts</h2>
+            <ul>
+                <li>You must sign up with a <strong>real email address</strong> and click the confirmation link WEBIX sends to it, or sign in with a Google account.</li>
+                <li>You are responsible for keeping your password secret and for all activity in your account.</li>
+                <li>Download links and invoices are sent to your account email, so use an address you check regularly.</li>
+                <li>WEBIX may suspend accounts that break these terms, for example by sharing or reselling template files.</li>
+            </ul>
+        </section>
+
+        <section id="giay-phep">
+            <h2>Template license</h2>
+            <p>
+                When you buy a template, you receive a <strong>right to use</strong> it under the license type you chose, not ownership.
+                Copyright in the design and source code remains with WEBIX.
+            </p>
+
+            <div class="wx-legal-cards">
+                <div>
+                    <h3>Personal license</h3>
+                    <p>For <strong>1 website of your own</strong> (yourself, your shop or your company).</p>
+                </div>
+                <div>
+                    <h3>Commercial license</h3>
+                    <p>For building <strong>1 website for a client</strong> of yours (freelancer, agency). Costs 3 times the personal license.</p>
+                </div>
+            </div>
+
+            <h3>You may</h3>
+            <ul>
+                <li>Modify the layout, content, colors and source code as you need.</li>
+                <li>Publish the website on any domain and hosting.</li>
+                <li>Buy additional licenses to use the template on more websites.</li>
+            </ul>
+
+            <h3>You may not</h3>
+            <ul>
+                <li>Resell, give away or share the template's original files, even after modification.</li>
+                <li>Upload the template to template marketplaces, public code repositories or file-sharing sites.</li>
+                <li>Use the template as a product sold to many buyers (e.g. "ready-made website" packages).</li>
+                <li>Use 1 license for more than 1 website.</li>
+            </ul>
+        </section>
+
+        <section id="dat-hang">
+            <h2>Orders &amp; payment</h2>
+            <ul>
+                <li>Prices are shown in Vietnamese dong (VND). The total is fixed at the time you place the order.</li>
+                <li>
+                    <strong>Bank transfer:</strong> scan the QR code on the payment page, or transfer the exact amount with the
+                    <strong>order code</strong> (WX…) as the transfer note. The order is confirmed automatically when the bank reports the payment, usually within minutes.
+                </li>
+                <li><strong>MoMo wallet:</strong> confirmed manually by our staff during business hours.</li>
+                <li>
+                    If you transfer less than the total or enter the wrong note, the order cannot be confirmed automatically.
+                    Message us in the chat box or contact WEBIX with a screenshot of the transaction.
+                </li>
+                <li>Unpaid orders can be cancelled by yourself in <a asp-controller="Order" asp-action="Index">My orders</a>.</li>
+            </ul>
+        </section>
+
+        <section id="nhan-template">
+            <h2>Receiving templates</h2>
+            <ul>
+                <li>Templates are digital products; nothing is shipped physically.</li>
+                <li>
+                    Once your payment is confirmed, the download link is sent by email and shown on the order details page.
+                    The link is personal to your order, so please do not share it.
+                </li>
+                <li>If a template's file is not ready yet, our staff will send it as soon as possible and notify you by email.</li>
+            </ul>
+        </section>
+
+        <section id="hoan-tien">
+            <h2>Cancellations &amp; refunds</h2>
+            <p>Because templates are digital products available for immediate download, WEBIX <strong>does not offer refunds</strong> once an order is completed, except when:</p>
+            <ul>
+                <li>The files are broken, incomplete or do not match the description, and WEBIX cannot fix the problem within <strong>7 days</strong> of your report.</li>
+                <li>You paid twice for the same order, or paid more than the total.</li>
+                <li>The order was cancelled after the money had been transferred.</li>
+            </ul>
+            <p>Refunds are sent back to the account you paid from within 7 business days after the request is approved.</p>
+        </section>
+
+        <section id="ho-tro">
+            <h2>Support</h2>
+            <p>
+                WEBIX helps with installation and answers questions about using templates via the chat box, email and hotline.
+                Custom changes (new features, redesigns) are not included in the template price and are quoted separately.
+            </p>
+        </section>
+
+        <section id="trach-nhiem">
+            <h2>Limitation of liability</h2>
+            <ul>
+                <li>Templates are provided as described and as shown in the demo at the time of purchase.</li>
+                <li>WEBIX is not responsible for the content you publish, or for the hosting, domain or third-party services you use.</li>
+                <li>In any case, WEBIX's total liability does not exceed the amount you paid for the related order.</li>
+            </ul>
+        </section>
+
+        <section id="thay-doi">
+            <h2>Changes to these terms</h2>
+            <p>
+                WEBIX may update these terms. The date of the last update is always shown at the top of this page. Orders placed
+                before a change remain under the previous terms.
+            </p>
+        </section>
+
+        <section id="lien-he">
+            <h2>Contact</h2>
+            <p>Questions about these terms? Contact WEBIX:</p>
+            <ul class="wx-legal-contact">
+                <li><i class="bi bi-envelope"></i> <a href="mailto:hotro@webix.vn">hotro@webix.vn</a></li>
+                <li><i class="bi bi-telephone"></i> <a href="tel:0900000000">0900 000 000</a></li>
+                <li><i class="bi bi-chat-dots"></i> <a asp-action="Contact">Contact page</a> or the chat box in the corner of the screen</li>
+            </ul>
+        </section>
+    </article>
+</div>
+
+@section Scripts {
+    <script src="~/js/pages/legal.js" asp-append-version="true"></script>
+}

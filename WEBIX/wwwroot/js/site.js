@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
         span.textContent = text;
         var link = document.createElement("a");
         link.href = "/Cart";
-        link.textContent = "Xem giỏ";
+        link.textContent = wxT("Xem giỏ");
         toast.append(icon, span, link);
         document.body.appendChild(toast);
 
@@ -84,8 +84,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     cartCount.hidden = data.count === 0;
                 }
                 showCartToast(data.existed
-                    ? "\"" + data.name + "\" đã có trong giỏ, đã cập nhật giấy phép."
-                    : "Đã thêm \"" + data.name + "\" vào giỏ hàng.");
+                    ? wxT("“{0}” đã có trong giỏ, đã cập nhật giấy phép.").replace("{0}", data.name)
+                    : wxT("Đã thêm “{0}” vào giỏ hàng.").replace("{0}", data.name));
             }).catch(function () {
                 form.submit();          // lỗi mạng → gửi form bình thường
             }).finally(function () {

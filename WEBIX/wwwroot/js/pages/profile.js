@@ -14,12 +14,12 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!file) return;
 
             if (!/^image\/(jpeg|png|gif|webp)$/.test(file.type)) {
-                alert("Chỉ nhận ảnh JPG, PNG, GIF hoặc WEBP.");
+                alert(wxT("Chỉ nhận ảnh JPG, PNG, GIF hoặc WEBP."));
                 input.value = "";
                 return;
             }
             if (file.size > 2 * 1024 * 1024) {
-                alert("Ảnh tối đa 2 MB, hãy chọn ảnh nhỏ hơn.");
+                alert(wxT("Ảnh tối đa 2 MB, hãy chọn ảnh nhỏ hơn."));
                 input.value = "";
                 return;
             }

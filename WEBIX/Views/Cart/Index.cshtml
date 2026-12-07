@@ -1,6 +1,6 @@
 @model WEBIX.ViewModel.CartViewModel
 @{
-    ViewData["Title"] = "Giỏ hàng";
+    ViewData["Title"] = T["Giỏ hàng"].Value;
     var vi = new System.Globalization.CultureInfo("vi-VN");
     var message = TempData["CartMessage"] as string;
 }
@@ -13,12 +13,12 @@
 <section class="wx-page-head wx-shop-head">
     <div class="wx-container">
         @* Các bước mua hàng *@
-        <ol class="wx-steps" aria-label="Các bước mua hàng">
-            <li class="active"><span>1</span> Giỏ hàng</li>
-            <li><span>2</span> Thanh toán</li>
-            <li><span>3</span> Nhận template</li>
+        <ol class="wx-steps" aria-label="@T["Các bước mua hàng"]">
+            <li class="active"><span>1</span> @T["Giỏ hàng"]</li>
+            <li><span>2</span> @T["Thanh toán"]</li>
+            <li><span>3</span> @T["Nhận template"]</li>
         </ol>
-        <h1>Giỏ hàng <span>@(Model.Lines.Count > 0 ? $"({Model.Lines.Count})" : "")</span></h1>
+        <h1>@T["Giỏ hàng"] <span>@(Model.Lines.Count > 0 ? $"({Model.Lines.Count})" : "")</span></h1>
     </div>
 </section>
 
@@ -35,10 +35,10 @@
             @* ---- Giỏ trống ---- *@
             <div class="wx-shop-empty">
                 <i class="bi bi-bag"></i>
-                <h2>Giỏ hàng đang trống</h2>
-                <p>Chọn một template ưng ý, thêm vào giỏ rồi quay lại đây để thanh toán.</p>
+                <h2>@T["Giỏ hàng đang trống"]</h2>
+                <p>@T["Chọn một template ưng ý, thêm vào giỏ rồi quay lại đây để thanh toán."]</p>
                 <a asp-controller="Home" asp-action="Index" asp-fragment="products" class="wx-btn wx-btn-primary">
-                    <i class="bi bi-grid"></i> Xem các template
+                    <i class="bi bi-grid"></i> @T["Xem các template"]
                 </a>
             </div>
         }
@@ -71,18 +71,18 @@
 
                                 @if (l.AlreadyOwned)
                                 {
-                                    <p class="wx-cart-owned"><i class="bi bi-info-circle"></i> Bạn đã mua template này rồi. Xem lại trong <a asp-controller="Order" asp-action="Index">Đơn hàng của tôi</a>.</p>
+                                    <p class="wx-cart-owned"><i class="bi bi-info-circle"></i> @T["Bạn đã mua template này rồi. Xem lại trong"] <a asp-controller="Order" asp-action="Index">@T["Đơn hàng của tôi"]</a>.</p>
                                 }
 
                                 @* Đổi giấy phép: 2 nút gửi form, không cần JS *@
-                                <form asp-action="UpdateLicense" method="post" class="wx-license-switch" aria-label="Giấy phép của @l.Name">
+                                <form asp-action="UpdateLicense" method="post" class="wx-license-switch" aria-label="@T["Giấy phép của {0}", l.Name]">
                                     <input type="hidden" name="id" value="@l.ProductId" />
                                     @foreach (var lic in new[] { License.Personal, License.Commercial })
                                     {
                                         bool on = l.License == lic;
                                         <button type="submit" name="license" value="@lic" class="@(on ? "active" : "")" aria-pressed="@(on ? "true" : "false")"
-                                                title="@License.Description(lic)">
-                                            @License.DisplayName(lic)
+                                                title="@T[License.Description(lic)]">
+                                            @T[License.DisplayName(lic)]
                                         </button>
                                     }
                                 </form>
@@ -92,8 +92,8 @@
                                 <strong class="wx-cart-price">@l.Price.ToString("N0", vi) đ</strong>
                                 <form asp-action="Remove" method="post">
                                     <input type="hidden" name="id" value="@l.ProductId" />
-                                    <button type="submit" class="wx-cart-remove" aria-label="Xóa @l.Name khỏi giỏ">
-                                        <i class="bi bi-trash3"></i> Xóa
+                                    <button type="submit" class="wx-cart-remove" aria-label="@T["Xóa {0} khỏi giỏ", l.Name]">
+                                        <i class="bi bi-trash3"></i> @T["Xóa"]
                                     </button>
                                 </form>
                             </div>
@@ -102,25 +102,25 @@
                 </ul>
 
                 @* ============ TÓM TẮT ============ *@
-                <aside class="wx-summary" aria-label="Tóm tắt đơn hàng">
-                    <h2>Tóm tắt</h2>
+                <aside class="wx-summary" aria-label="@T["Tóm tắt đơn hàng"]">
+                    <h2>@T["Tóm tắt"]</h2>
                     <dl>
-                        <div><dt>Số template</dt><dd>@Model.Lines.Count</dd></div>
-                        <div><dt>Tạm tính</dt><dd>@Model.Total.ToString("N0", vi) đ</dd></div>
-                        <div class="total"><dt>Tổng cộng</dt><dd>@Model.Total.ToString("N0", vi) đ</dd></div>
+                        <div><dt>@T["Số template"]</dt><dd>@Model.Lines.Count</dd></div>
+                        <div><dt>@T["Tạm tính"]</dt><dd>@Model.Total.ToString("N0", vi) đ</dd></div>
+                        <div class="total"><dt>@T["Tổng cộng"]</dt><dd>@Model.Total.ToString("N0", vi) đ</dd></div>
                     </dl>
 
                     <a asp-controller="Checkout" asp-action="Index" class="wx-btn wx-btn-primary wx-btn-block">
-                        Tiến hành thanh toán <i class="bi bi-arrow-right"></i>
+                        @T["Tiến hành thanh toán"] <i class="bi bi-arrow-right"></i>
                     </a>
                     <a asp-controller="Home" asp-action="Index" asp-fragment="products" class="wx-summary-link">
-                        <i class="bi bi-arrow-left"></i> Mua thêm template
+                        <i class="bi bi-arrow-left"></i> @T["Mua thêm template"]
                     </a>
 
                     <ul class="wx-summary-notes">
-                        <li><i class="bi bi-lightning-charge"></i> Nhận file ngay khi thanh toán được xác nhận</li>
-                        <li><i class="bi bi-infinity"></i> Mua 1 lần, dùng mãi, cập nhật miễn phí</li>
-                        <li><i class="bi bi-headset"></i> Hỗ trợ cài đặt qua chat</li>
+                        <li><i class="bi bi-lightning-charge"></i> @T["Nhận file ngay khi thanh toán được xác nhận"]</li>
+                        <li><i class="bi bi-infinity"></i> @T["Mua 1 lần, dùng mãi, cập nhật miễn phí"]</li>
+                        <li><i class="bi bi-headset"></i> @T["Hỗ trợ cài đặt qua chat"]</li>
                     </ul>
                 </aside>
             </div>

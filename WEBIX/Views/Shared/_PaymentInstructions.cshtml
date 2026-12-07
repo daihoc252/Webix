@@ -13,39 +13,39 @@
 }
 
 <section class="wx-shop-panel" data-order-poll="@o.Code">
-    <h2><i class="bi @(momo ? "bi-wallet2" : "bi-bank")"></i> Thanh toán qua @OrderStatus.PaymentName(o.PaymentMethod)</h2>
+    <h2><i class="bi @(momo ? "bi-wallet2" : "bi-bank")"></i> @T["Thanh toán qua {0}", T[OrderStatus.PaymentName(o.PaymentMethod)].Value]</h2>
 
     <div class="wx-pay-body@(qr != null ? " has-qr" : "")">
     @if (qr != null)
     {
         @* Quét bằng app ngân hàng: tự điền số tài khoản, số tiền, nội dung → không gõ sai mã đơn *@
         <figure class="wx-qr">
-            <img src="@qr" alt="Mã QR chuyển khoản @o.Total.ToString("N0", vi) đ cho đơn @o.Code" width="220" height="220" />
-            <figcaption>Mở app ngân hàng → Quét QR</figcaption>
+            <img src="@qr" alt="@T["Mã QR chuyển khoản {0} đ cho đơn {1}", o.Total.ToString("N0", vi), o.Code]" width="220" height="220" />
+            <figcaption>@T["Mở app ngân hàng → Quét QR"]</figcaption>
         </figure>
     }
 
     <dl class="wx-pay-info">
         @if (momo)
         {
-            <div><dt>Số điện thoại MoMo</dt><dd>@p.MomoPhone <button type="button" class="wx-copy" data-copy="@p.MomoPhone">Chép</button></dd></div>
-            <div><dt>Tên tài khoản</dt><dd>@p.MomoName</dd></div>
+            <div><dt>@T["Số điện thoại MoMo"]</dt><dd>@p.MomoPhone <button type="button" class="wx-copy" data-copy="@p.MomoPhone">@T["Chép"]</button></dd></div>
+            <div><dt>@T["Tên tài khoản"]</dt><dd>@p.MomoName</dd></div>
         }
         else
         {
-            <div><dt>Ngân hàng</dt><dd>@p.BankName</dd></div>
-            <div><dt>Số tài khoản</dt><dd>@p.AccountNumber <button type="button" class="wx-copy" data-copy="@p.AccountNumber">Chép</button></dd></div>
-            <div><dt>Chủ tài khoản</dt><dd>@p.AccountHolder</dd></div>
+            <div><dt>@T["Ngân hàng"]</dt><dd>@p.BankName</dd></div>
+            <div><dt>@T["Số tài khoản"]</dt><dd>@p.AccountNumber <button type="button" class="wx-copy" data-copy="@p.AccountNumber">@T["Chép"]</button></dd></div>
+            <div><dt>@T["Chủ tài khoản"]</dt><dd>@p.AccountHolder</dd></div>
         }
-        <div><dt>Số tiền</dt><dd class="big">@o.Total.ToString("N0", vi) đ <button type="button" class="wx-copy" data-copy="@o.Total.ToString("0")">Chép</button></dd></div>
-        <div><dt>Nội dung chuyển khoản</dt><dd>@o.Code <button type="button" class="wx-copy" data-copy="@o.Code">Chép</button></dd></div>
+        <div><dt>@T["Số tiền"]</dt><dd class="big">@o.Total.ToString("N0", vi) đ <button type="button" class="wx-copy" data-copy="@o.Total.ToString("0")">@T["Chép"]</button></dd></div>
+        <div><dt>@T["Nội dung chuyển khoản"]</dt><dd>@o.Code <button type="button" class="wx-copy" data-copy="@o.Code">@T["Chép"]</button></dd></div>
     </dl>
     </div>
 
     @if (!momo)
     {
         @* js/pages/order.js hỏi server mỗi 5 giây, tiền vào là tải lại trang *@
-        <p class="wx-pay-live" data-order-live><span class="wx-pay-pulse"></span> Đang chờ tiền vào... Hệ thống tự xác nhận, bạn không cần báo lại.</p>
+        <p class="wx-pay-live" data-order-live><span class="wx-pay-pulse"></span> @T["Đang chờ tiền vào... Hệ thống tự xác nhận, bạn không cần báo lại."]</p>
     }
 
     <p class="wx-pay-warn">
@@ -53,11 +53,11 @@
         <span>
             @if (momo)
             {
-                @:Nhớ ghi đúng nội dung <strong>@o.Code</strong>. Nhân viên kiểm tra MoMo và xác nhận trong giờ hành chính, cần gấp thì nhắn ô chat.
+                @T.Html("Nhớ ghi đúng nội dung <strong>{0}</strong>. Nhân viên kiểm tra MoMo và xác nhận trong giờ hành chính, cần gấp thì nhắn ô chat.", o.Code)
             }
             else
             {
-                @:Ghi đúng nội dung <strong>@o.Code</strong> (quét QR là tự điền). Tiền vào là đơn tự xác nhận và link tải được gửi qua mail <strong>@o.CustomerEmail</strong>.
+                @T.Html("Ghi đúng nội dung <strong>{0}</strong> (quét QR là tự điền). Tiền vào là đơn tự xác nhận và link tải được gửi qua mail <strong>{1}</strong>.", o.Code, o.CustomerEmail)
             }
         </span>
     </p>

@@ -1,6 +1,6 @@
 @model List<WEBIX.Models.Order>
 @{
-    ViewData["Title"] = "Đơn hàng của tôi";
+    ViewData["Title"] = T["Đơn hàng của tôi"].Value;
     var vi = new System.Globalization.CultureInfo("vi-VN");
 }
 
@@ -12,8 +12,8 @@
 
 <section class="wx-page-head wx-shop-head">
     <div class="wx-container">
-        <span class="wx-eyebrow"><i class="bi bi-receipt"></i> Tài khoản</span>
-        <h1>Đơn hàng của tôi</h1>
+        <span class="wx-eyebrow"><i class="bi bi-receipt"></i> @T["Tài khoản"]</span>
+        <h1>@T["Đơn hàng của tôi"]</h1>
     </div>
 </section>
 
@@ -23,10 +23,10 @@
         {
             <div class="wx-shop-empty">
                 <i class="bi bi-receipt"></i>
-                <h2>Bạn chưa có đơn hàng nào</h2>
-                <p>Template đã mua sẽ hiện ở đây, kèm link tải khi đơn hoàn tất.</p>
+                <h2>@T["Bạn chưa có đơn hàng nào"]</h2>
+                <p>@T["Template đã mua sẽ hiện ở đây, kèm link tải khi đơn hoàn tất."]</p>
                 <a asp-controller="Home" asp-action="Index" asp-fragment="products" class="wx-btn wx-btn-primary">
-                    <i class="bi bi-grid"></i> Xem các template
+                    <i class="bi bi-grid"></i> @T["Xem các template"]
                 </a>
             </div>
         }
@@ -46,10 +46,10 @@
                                 @names.First()
                                 @if (names.Count > 1)
                                 {
-                                    <small>và @(names.Count - 1) template khác</small>
+                                    <small>@T["và {0} template khác", names.Count - 1]</small>
                                 }
                             </span>
-                            <span class="wx-order-status @OrderStatus.CssClass(o.Status)">@OrderStatus.DisplayName(o.Status)</span>
+                            <span class="wx-order-status @OrderStatus.CssClass(o.Status)">@T[OrderStatus.DisplayName(o.Status)]</span>
                             <strong class="wx-order-total">@o.Total.ToString("N0", vi) đ</strong>
                             <i class="bi bi-chevron-right wx-order-go" aria-hidden="true"></i>
                         </a>

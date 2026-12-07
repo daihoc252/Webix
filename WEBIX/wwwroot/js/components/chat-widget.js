@@ -173,7 +173,7 @@
             a.rel = "noopener";
             var img = el("img");
             img.src = opts.imageUrl;
-            img.alt = "Ảnh đã gửi";
+            img.alt = wxT("Ảnh đã gửi");
             img.loading = "lazy";
             img.addEventListener("load", function () { scrollToBottom(list.parentElement); });
             a.appendChild(img);
@@ -215,10 +215,10 @@
     }
 
     function renderTagline() {
-        if (tab === "bot") tagline.textContent = "Hỏi nhanh, trợ lý trả lời ngay";
+        if (tab === "bot") tagline.textContent = wxT("Hỏi nhanh, trợ lý trả lời ngay");
         else tagline.textContent = staffOnline.length
-            ? "Nhân viên đang trực tuyến"
-            : "Mọi tin nhắn sẽ được trả lời";
+            ? wxT("Nhân viên đang trực tuyến")
+            : wxT("Mọi tin nhắn sẽ được trả lời");
     }
 
     function setUnread(n) {
@@ -236,7 +236,7 @@
         panel.hidden = false;
         root.classList.add("is-open");
         toggle.setAttribute("aria-expanded", "true");
-        toggle.setAttribute("aria-label", "Đóng chat hỗ trợ");
+        toggle.setAttribute("aria-label", wxT("Đóng chat hỗ trợ"));
         connect();                       // để hiện avatar nhân viên đang trực
         switchTab(tab);
     }
@@ -245,7 +245,7 @@
         panel.hidden = true;
         root.classList.remove("is-open");
         toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "Mở chat hỗ trợ");
+        toggle.setAttribute("aria-label", wxT("Mở chat hỗ trợ"));
         closeEmoji();
     }
 
@@ -254,7 +254,7 @@
 
     q("[data-chat-expand]").addEventListener("click", function () {
         var expanded = root.classList.toggle("is-expanded");
-        this.setAttribute("aria-label", expanded ? "Thu nhỏ khung chat" : "Phóng to khung chat");
+        this.setAttribute("aria-label", expanded ? wxT("Thu nhỏ khung chat") : wxT("Phóng to khung chat"));
         this.querySelector("i").className = expanded ? "bi bi-arrows-angle-contract" : "bi bi-arrows-angle-expand";
     });
 
@@ -278,7 +278,7 @@
         if (intro) intro.hidden = name !== "staff" || !needsName;
         imageBtn.disabled = name !== "staff";
         if (name !== "staff") clearImage();
-        input.placeholder = name === "bot" ? "Hỏi trợ lý..." : "Nhắn tin cho Admin...";
+        input.placeholder = name === "bot" ? wxT("Hỏi trợ lý...") : wxT("Nhắn tin cho Admin...");
         showError("");
         renderTagline();
 
@@ -318,8 +318,8 @@
         });
         connection.on("ConversationClosed", function (closed) {
             addNote(staffList, closed
-                ? "Nhân viên đã kết thúc cuộc trò chuyện. Bạn nhắn tiếp để mở lại."
-                : "Cuộc trò chuyện đã được mở lại.");
+                ? wxT("Nhân viên đã kết thúc cuộc trò chuyện. Bạn nhắn tiếp để mở lại.")
+                : wxT("Cuộc trò chuyện đã được mở lại."));
         });
         connection.onreconnected(resume);
 
@@ -340,7 +340,7 @@
 
             staffList.querySelectorAll(".wx-chat-msg:not(.wx-chat-welcome), .wx-chat-note").forEach(function (e) { e.remove(); });
             s.messages.forEach(renderStaffMessage);
-            if (s.isClosed) addNote(staffList, "Cuộc trò chuyện trước đã kết thúc. Bạn nhắn tiếp để mở lại.");
+            if (s.isClosed) addNote(staffList, wxT("Cuộc trò chuyện trước đã kết thúc. Bạn nhắn tiếp để mở lại."));
 
             if (intro) intro.hidden = tab !== "staff" || !needsName;
             var viewing = isOpen() && tab === "staff";
@@ -351,7 +351,7 @@
 
     function renderStaffMessage(m) {
         if (staffList.querySelector('[data-id="' + m.id + '"]')) return;   // đã có (tab khác gửi)
-        var who = m.fromStaff ? (m.staffName || "Nhân viên") : null;
+        var who = m.fromStaff ? (m.staffName || wxT("Nhân viên")) : null;
         buildMessage(staffList, {
             id: m.id,
             mine: !m.fromStaff,
@@ -381,7 +381,7 @@
         data.append("file", file);
         return fetch("/Chat/Upload", { method: "POST", body: data }).then(function (res) {
             return res.json().catch(function () { return {}; }).then(function (json) {
-                if (!res.ok) throw new Error(json.error || "Không tải được ảnh lên.");
+                if (!res.ok) throw new Error(json.error || wxT("Không tải được ảnh lên."));
                 return json.url;
             });
         });
@@ -391,7 +391,7 @@
         var name = nameInput ? nameInput.value.trim() : null;
         var email = emailInput ? emailInput.value.trim() : null;
         if (intro && !intro.hidden && !name) {
-            showError("Vui lòng nhập tên để bắt đầu chat.");
+            showError(wxT("Vui lòng nhập tên để bắt đầu chat."));
             nameInput.focus();
             return;
         }
@@ -420,7 +420,7 @@
                 var msg = (err && err.message) || "";
                 showError(msg.indexOf("HubException:") >= 0 ? msg.split("HubException:")[1].trim()
                     : msg && msg.indexOf("ảnh") >= 0 ? msg
-                    : "Gửi không được, vui lòng thử lại.");
+                    : wxT("Gửi không được, vui lòng thử lại."));
             })
             .finally(function () {
                 sendBtn.disabled = false;
@@ -432,92 +432,92 @@
 
     // ---------- 5. Tab Trợ lý ----------
     // Mỗi luật: từ khóa (không dấu) → câu trả lời. Sửa nội dung ở đây cho đúng chính sách shop.
-    var MAIN_CHIPS = ["Tìm template", "Giá & thanh toán", "Nhận file sau khi mua", "Cách cài đặt", "Chat với Admin"];
+    var MAIN_CHIPS = [wxT("Tìm template"), wxT("Giá & thanh toán"), wxT("Nhận file sau khi mua"), wxT("Cách cài đặt"), wxT("Chat với Admin")];
 
     var BOT_RULES = [
         {
-            keys: ["chat voi admin", "admin", "nhan vien", "tu van vien", "nguoi that", "gap nguoi"],
+            keys: ["chat voi admin", "admin", "nhan vien", "tu van vien", "nguoi that", "gap nguoi", "staff", "human", "agent", "support"],
             action: function () {
-                botSay("Mình chuyển bạn sang chat với Admin nhé 👇");
+                botSay(wxT("Mình chuyển bạn sang chat với Admin nhé 👇"));
                 setTimeout(function () { switchTab("staff"); }, 700);
             }
         },
         {
-            keys: ["tim template", "tim mau", "goi y"],
+            keys: ["tim template", "tim mau", "goi y", "find a template", "find template", "suggest", "recommend"],
             action: function () {
                 botWaitingSearch = true;
-                botSay("Bạn cần template cho lĩnh vực gì? Ví dụ: bán hàng, portfolio, trang quản trị, nhà hàng, Bootstrap, React...");
+                botSay(wxT("Bạn cần template cho lĩnh vực gì? Ví dụ: bán hàng, portfolio, trang quản trị, nhà hàng, Bootstrap, React..."));
             }
         },
         {
-            keys: ["gia", "bao nhieu", "bao tien", "re nhat", "price"],
+            keys: ["gia", "bao nhieu", "bao tien", "re nhat", "price", "prices", "pricing", "cost", "how much", "cheapest"],
             action: function () {
-                botSay("Mỗi template có giá riêng, ghi rõ trên trang sản phẩm. Mua 1 lần là dùng mãi, không mất phí gia hạn. Đây là vài mẫu đang bán chạy:");
+                botSay(wxT("Mỗi template có giá riêng, ghi rõ trên trang sản phẩm. Mua 1 lần là dùng mãi, không mất phí gia hạn. Đây là vài mẫu đang bán chạy:"));
                 suggest("");
             }
         },
         {
-            keys: ["thanh toan", "chuyen khoan", "momo", "ngan hang", "tra tien"],
+            keys: ["thanh toan", "chuyen khoan", "momo", "ngan hang", "tra tien", "payment", "pay", "bank transfer", "bank"],
             action: function () {
-                botSay("WEBIX nhận thanh toán bằng chuyển khoản ngân hàng hoặc ví MoMo. Khi nhân viên xác nhận đã nhận tiền, đơn hàng chuyển sang \"Đã thanh toán\" và bạn sẽ nhận được file template.");
+                botSay(wxT("WEBIX nhận thanh toán bằng chuyển khoản ngân hàng hoặc ví MoMo. Khi nhân viên xác nhận đã nhận tiền, đơn hàng chuyển sang \"Đã thanh toán\" và bạn sẽ nhận được file template."));
             }
         },
         {
-            keys: ["nhan file", "tai ve", "download", "link tai", "sau khi mua", "nhan duoc", "giao hang"],
+            keys: ["nhan file", "tai ve", "download", "link tai", "sau khi mua", "nhan duoc", "giao hang", "get files", "get the files", "after purchase", "delivery", "receive"],
             action: function () {
-                botSay("Template là sản phẩm số nên không cần giao hàng. Sau khi thanh toán được xác nhận, link tải được gửi cho bạn và đơn chuyển sang \"Hoàn tất\". Chờ lâu quá thì nhắn Admin kèm mã đơn nhé.", ["Chat với Admin"]);
+                botSay(wxT("Template là sản phẩm số nên không cần giao hàng. Sau khi thanh toán được xác nhận, link tải được gửi cho bạn và đơn chuyển sang \"Hoàn tất\". Chờ lâu quá thì nhắn Admin kèm mã đơn nhé."), [wxT("Chat với Admin")]);
             }
         },
         {
-            keys: ["cai dat", "huong dan", "setup", "install", "su dung", "chay template", "deploy", "len host"],
+            keys: ["cai dat", "huong dan", "setup", "install", "su dung", "chay template", "deploy", "len host", "how to install", "guide", "hosting"],
             action: function () {
-                botSay("Cách dùng tùy loại template:\n• HTML/CSS, Bootstrap: giải nén rồi mở file index.html là chạy, sửa trực tiếp file HTML/CSS.\n• React: cài Node.js, chạy \"npm install\" rồi \"npm run dev\".\nMỗi template đều có file hướng dẫn đi kèm. Cần người hỗ trợ cài thì nhắn Admin nhé.", ["Chat với Admin"]);
+                botSay(wxT("Cách dùng tùy loại template:\n• HTML/CSS, Bootstrap: giải nén rồi mở file index.html là chạy, sửa trực tiếp file HTML/CSS.\n• React: cài Node.js, chạy \"npm install\" rồi \"npm run dev\".\nMỗi template đều có file hướng dẫn đi kèm. Cần người hỗ trợ cài thì nhắn Admin nhé."), [wxT("Chat với Admin")]);
             }
         },
         {
-            keys: ["hoan tien", "doi tra", "tra lai", "refund", "bi loi", "khong chay"],
+            keys: ["hoan tien", "doi tra", "tra lai", "refund", "bi loi", "khong chay", "broken", "error", "bug", "not working"],
             action: function () {
-                botSay("Nếu template bị lỗi hoặc không đúng mô tả, bạn nhắn Admin kèm mã đơn hàng, WEBIX sẽ kiểm tra và hỗ trợ sửa lỗi hoặc xem xét hoàn tiền.", ["Chat với Admin"]);
+                botSay(wxT("Nếu template bị lỗi hoặc không đúng mô tả, bạn nhắn Admin kèm mã đơn hàng, WEBIX sẽ kiểm tra và hỗ trợ sửa lỗi hoặc xem xét hoàn tiền."), [wxT("Chat với Admin")]);
             }
         },
         {
-            keys: ["lam rieng", "thiet ke rieng", "tuy chinh", "chinh sua", "theo yeu cau", "custom"],
+            keys: ["lam rieng", "thiet ke rieng", "tuy chinh", "chinh sua", "theo yeu cau", "custom", "customize", "custom website"],
             action: function () {
                 var node = el("p");
-                node.appendChild(document.createTextNode("WEBIX có nhận chỉnh sửa template hoặc làm website theo yêu cầu. Bạn gửi yêu cầu chi tiết ở "));
-                var a = el("a", null, "trang Liên hệ");
+                node.appendChild(document.createTextNode(wxT("WEBIX có nhận chỉnh sửa template hoặc làm website theo yêu cầu. Bạn gửi yêu cầu chi tiết ở ")));
+                var a = el("a", null, wxT("trang Liên hệ"));
                 a.href = "/Home/Contact?topic=Custom";
                 node.appendChild(a);
-                node.appendChild(document.createTextNode(" hoặc chat trực tiếp với Admin."));
-                botSay(node, ["Chat với Admin"]);
+                node.appendChild(document.createTextNode(wxT(" hoặc chat trực tiếp với Admin.")));
+                botSay(node, [wxT("Chat với Admin")]);
             }
         },
         {
-            keys: ["lien he", "email", "so dien thoai", "sdt", "hotline", "dia chi"],
+            keys: ["lien he", "email", "so dien thoai", "sdt", "hotline", "dia chi", "contact", "phone", "address"],
             action: function () {
                 var node = el("p");
-                node.appendChild(document.createTextNode("Thông tin liên hệ đầy đủ có ở "));
-                var a = el("a", null, "trang Liên hệ");
+                node.appendChild(document.createTextNode(wxT("Thông tin liên hệ đầy đủ có ở ")));
+                var a = el("a", null, wxT("trang Liên hệ"));
                 a.href = "/Home/Contact";
                 node.appendChild(a);
-                node.appendChild(document.createTextNode(". Muốn trả lời nhanh thì chat với Admin ngay tại đây."));
-                botSay(node, ["Chat với Admin"]);
+                node.appendChild(document.createTextNode(wxT(". Muốn trả lời nhanh thì chat với Admin ngay tại đây.")));
+                botSay(node, [wxT("Chat với Admin")]);
             }
         },
         {
-            keys: ["cam on", "thank", "tuyet voi", "ok"],
-            action: function () { botSay("Không có gì 😊 Cần gì cứ hỏi mình nhé!"); }
+            keys: ["cam on", "thank", "tuyet voi", "ok", "thanks", "thank you", "great"],
+            action: function () { botSay(wxT("Không có gì 😊 Cần gì cứ hỏi mình nhé!")); }
         },
         {
-            keys: ["xin chao", "chao", "hello", "hi", "alo"],
-            action: function () { botSay("Chào bạn 👋 Mình có thể giúp gì?", MAIN_CHIPS); }
+            keys: ["xin chao", "chao", "hello", "hi", "alo", "hey"],
+            action: function () { botSay(wxT("Chào bạn 👋 Mình có thể giúp gì?"), MAIN_CHIPS); }
         }
     ];
 
     function startBot() {
         if (botStarted) return;
         botStarted = true;
-        botSay("Cần hỗ trợ? Nhắn ngay cho WEBIX 👋\nMình là trợ lý tự động, trả lời ngay các câu hỏi thường gặp. Cần người thật thì chọn tab Admin nhé.", MAIN_CHIPS, true);
+        botSay(wxT("Cần hỗ trợ? Nhắn ngay cho WEBIX 👋\nMình là trợ lý tự động, trả lời ngay các câu hỏi thường gặp. Cần người thật thì chọn tab Admin nhé."), MAIN_CHIPS, true);
     }
 
     // Trợ lý nói: content là chữ hoặc phần tử <p>; chips là các nút gợi ý
@@ -528,7 +528,7 @@
             if (chips && chips.length) {
                 var wrap = el("li", "wx-chat-chips");
                 chips.forEach(function (c) {
-                    var b = el("button", null, c);
+                    var b = el("button", null, wxT(c));
                     b.type = "button";
                     wrap.appendChild(b);
                 });
@@ -576,7 +576,7 @@
             .then(function (items) {
                 if (items.length) {
                     setTimeout(function () {
-                        if (keyword) botSay("Mình tìm thấy mấy template này, bấm vào để xem chi tiết:");
+                        if (keyword) botSay(wxT("Mình tìm thấy mấy template này, bấm vào để xem chi tiết:"));
                         setTimeout(function () { botCards(items); }, keyword ? 600 : 650);
                     }, 0);
                     return true;
@@ -594,7 +594,7 @@
         if (botWaitingSearch) {
             botWaitingSearch = false;
             suggest(text, function () {
-                botSay("Chưa có template nào khớp \"" + text + "\" 😅. Bạn thử từ khóa khác, hoặc nhắn Admin để được tư vấn mẫu phù hợp.", ["Tìm template", "Chat với Admin"]);
+                botSay(wxT("Chưa có template nào khớp “{0}” 😅. Bạn thử từ khóa khác, hoặc nhắn Admin để được tư vấn mẫu phù hợp.").replace("{0}", text), ["Tìm template", "Chat với Admin"]);
             });
             return;
         }
@@ -610,7 +610,7 @@
 
         // Không khớp câu hỏi nào → thử tìm template theo câu khách gõ
         suggest(text, function () {
-            botSay("Mình chưa hiểu ý bạn lắm 😅. Bạn chọn một chủ đề bên dưới hoặc chat với Admin nhé.", MAIN_CHIPS);
+            botSay(wxT("Mình chưa hiểu ý bạn lắm 😅. Bạn chọn một chủ đề bên dưới hoặc chat với Admin nhé."), MAIN_CHIPS);
         });
     }
 
@@ -711,8 +711,8 @@
         var file = fileInput.files[0];
         fileInput.value = "";
         if (!file) return;
-        if (!/^image\/(jpeg|png|gif|webp)$/.test(file.type)) { showError("Chỉ gửi được ảnh JPG, PNG, GIF hoặc WEBP."); return; }
-        if (file.size > 3 * 1024 * 1024) { showError("Ảnh tối đa 3 MB."); return; }
+        if (!/^image\/(jpeg|png|gif|webp)$/.test(file.type)) { showError(wxT("Chỉ gửi được ảnh JPG, PNG, GIF hoặc WEBP.")); return; }
+        if (file.size > 3 * 1024 * 1024) { showError(wxT("Ảnh tối đa 3 MB.")); return; }
 
         showError("");
         clearImage();

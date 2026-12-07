@@ -1,5 +1,5 @@
 @{
-    ViewData["Title"] = "Không có quyền truy cập";
+    ViewData["Title"] = T["Không có quyền truy cập"].Value;
 }
 
 @section Styles {
@@ -9,25 +9,23 @@
 <div class="wx-auth">
     <div class="wx-auth-card" style="text-align:center">
         <i class="bi bi-shield-lock" style="font-size:36px; color:var(--white)"></i>
-        <h1 class="wx-auth-title" style="margin-top:16px">Không có quyền truy cập</h1>
+        <h1 class="wx-auth-title" style="margin-top:16px">@T["Không có quyền truy cập"]</h1>
         <p class="wx-auth-sub">
-            Tài khoản <strong class="text-white">@User.Identity?.Name</strong>
-            (@AppRoles.DisplayName(User.GetRole()))
-            không có quyền thực hiện thao tác này.
+            @T.Html("Tài khoản <strong class=\"text-white\">{0}</strong> ({1}) không có quyền thực hiện thao tác này.", User.Identity?.Name, T[AppRoles.DisplayName(User.GetRole())].Value)
         </p>
 
         @if (User.IsStaff())
         {
-            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="wx-btn wx-btn-primary">Về trang quản trị</a>
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="wx-btn wx-btn-primary">@T["Về trang quản trị"]</a>
         }
         else
         {
-            <a asp-area="" asp-controller="Home" asp-action="Index" class="wx-btn wx-btn-primary">Về trang chủ</a>
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="wx-btn wx-btn-primary">@T["Về trang chủ"]</a>
         }
 
         <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="wx-auth-switch">
-            Muốn dùng tài khoản khác?
-            <button type="submit" class="wx-link-btn" style="color:var(--white); font-weight:600">Đăng xuất</button>
+            @T["Muốn dùng tài khoản khác?"]
+            <button type="submit" class="wx-link-btn" style="color:var(--white); font-weight:600">@T["Đăng xuất"]</button>
         </form>
     </div>
 </div>

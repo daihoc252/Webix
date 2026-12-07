@@ -1,3 +1,5 @@
+using WEBIX.Localization;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WEBIX.Models;
@@ -11,6 +13,9 @@ namespace WEBIX.Controllers
     /// </summary>
     public class WishlistController : Controller
     {
+        // Bộ dịch (Resources/en.json): chữ tiếng Việt → tiếng Anh khi khách chọn English
+        private IStringLocalizer _t => HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>();
+
         private readonly WebixdbContext _context;
         private readonly WishlistStore _wishlist;
 
@@ -38,7 +43,7 @@ namespace WEBIX.Controllers
         public async Task<IActionResult> Toggle(int id)
         {
             if (!await _context.Products.AnyAsync(p => p.Id == id))
-                return NotFound(new { error = "Template không tồn tại." });
+                return NotFound(new { error = _t["Template không tồn tại."].Value });
 
             var on = await _wishlist.ToggleAsync(id);
             return Json(new { on, count = (await _wishlist.IdsAsync()).Count });

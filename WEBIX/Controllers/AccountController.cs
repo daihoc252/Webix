@@ -1,3 +1,5 @@
+using WEBIX.Localization;
+using Microsoft.Extensions.Localization;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -18,6 +20,9 @@ namespace WEBIX.Controllers
 {
     public class AccountController : Controller
     {
+        // Bộ dịch (Resources/en.json): chữ tiếng Việt → tiếng Anh khi khách chọn English
+        private IStringLocalizer _t => HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>();
+
         private const long AvatarMaxBytes = 2 * 1024 * 1024;   // 2 MB
 
         private readonly WebixdbContext _context;
@@ -70,29 +75,29 @@ namespace WEBIX.Controllers
 
             if (user == null)
             {
-                ModelState.AddModelError("Email", "Tài khoản không tồn tại");
+                ModelState.AddModelError("Email", _t["Tài khoản không tồn tại"].Value);
                 return View(model);
             }
 
             switch (Passwords.Verify(user, model.Password))   // so với chuỗi băm (Security/Passwords.cs)
             {
                 case Passwords.Result.NoPassword:
-                    ModelState.AddModelError("Password", "Tài khoản này đăng nhập bằng Google. Bấm nút \"Tiếp tục với Google\" bên dưới.");
+                    ModelState.AddModelError("Password", _t["Tài khoản này đăng nhập bằng Google. Bấm nút “Tiếp tục với Google” bên dưới."].Value);
                     return View(model);
                 case Passwords.Result.Wrong:
-                    ModelState.AddModelError("Password", "Mật khẩu không đúng");
+                    ModelState.AddModelError("Password", _t["Mật khẩu không đúng"].Value);
                     return View(model);
             }
 
             if (!user.IsActive)
             {
-                ModelState.AddModelError("Email", "Tài khoản này đã bị khóa. Vui lòng liên hệ quản trị viên.");
+                ModelState.AddModelError("Email", _t["Tài khoản này đã bị khóa. Vui lòng liên hệ quản trị viên."].Value);
                 return View(model);
             }
 
             if (!user.EmailConfirmed)
             {
-                ModelState.AddModelError("Email", "Email chưa được xác nhận. Mở mail WEBIX gửi lúc đăng ký và bấm \"Xác nhận email\".");
+                ModelState.AddModelError("Email", _t["Email chưa được xác nhận. Mở mail WEBIX gửi lúc đăng ký và bấm “Xác nhận email”."].Value);
                 ViewBag.UnconfirmedEmail = user.Email;    // hiện nút "Gửi lại mail xác nhận"
                 return View(model);
             }
@@ -147,7 +152,7 @@ namespace WEBIX.Controllers
 
             if (user != null && (user.EmailConfirmed || user.GoogleId != null))
             {
-                ModelState.AddModelError("Email", "Email này đã được đăng ký");
+                ModelState.AddModelError("Email", _t["Email này đã được đăng ký"].Value);
                 return View(model);
             }
 
@@ -211,7 +216,7 @@ namespace WEBIX.Controllers
             }
 
             TempData["PendingEmail"] = email;
-            TempData["Success"] = "Đã gửi lại mail xác nhận (nếu chưa thấy, đợi 1 phút rồi thử lại).";
+            TempData["Success"] = _t["Đã gửi lại mail xác nhận (nếu chưa thấy, đợi 1 phút rồi thử lại)."].Value;
             return RedirectToAction(nameof(CheckEmail));
         }
 
@@ -292,7 +297,7 @@ namespace WEBIX.Controllers
             // Đang đăng nhập ở trình duyệt này (tài khoản khác hoặc chính nó) → đăng xuất để đăng nhập lại bằng mật khẩu mới
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
 
-            TempData["Success"] = "Đã đặt mật khẩu mới. Đăng nhập lại bằng mật khẩu vừa tạo nhé.";
+            TempData["Success"] = _t["Đã đặt mật khẩu mới. Đăng nhập lại bằng mật khẩu vừa tạo nhé."].Value;
             return RedirectToAction(nameof(Login), new { email = user.Email });
         }
 
@@ -348,7 +353,7 @@ namespace WEBIX.Controllers
             }
             if (!user.IsActive) return View("ConfirmEmailFailed");
 
-            TempData["Success"] = "Xác nhận email thành công. Chào mừng bạn đến với WEBIX!";
+            TempData["Success"] = _t["Xác nhận email thành công. Chào mừng bạn đến với WEBIX!"].Value;
             return await FinishSignIn(user, null);
         }
 
@@ -365,7 +370,7 @@ namespace WEBIX.Controllers
         {
             if (provider != ExternalAuth.Google || await schemes.GetSchemeAsync(provider) == null)
             {
-                TempData["Error"] = "Đăng nhập bằng Google chưa được bật.";
+                TempData["Error"] = _t["Đăng nhập bằng Google chưa được bật."].Value;
                 return RedirectToAction(nameof(Login));
             }
 
@@ -388,7 +393,7 @@ namespace WEBIX.Controllers
             var email = result.Principal?.FindFirstValue(ClaimTypes.Email)?.Trim();
             if (!result.Succeeded || string.IsNullOrEmpty(googleId) || string.IsNullOrEmpty(email))
             {
-                TempData["Error"] = "Không đăng nhập được bằng Google, vui lòng thử lại.";
+                TempData["Error"] = _t["Không đăng nhập được bằng Google, vui lòng thử lại."].Value;
                 return RedirectToAction(nameof(Login));
             }
 
@@ -415,7 +420,7 @@ namespace WEBIX.Controllers
 
             if (!user.IsActive)
             {
-                TempData["Error"] = "Tài khoản này đã bị khóa. Vui lòng liên hệ quản trị viên.";
+                TempData["Error"] = _t["Tài khoản này đã bị khóa. Vui lòng liên hệ quản trị viên."].Value;
                 return RedirectToAction(nameof(Login));
             }
             return await FinishSignIn(user, returnUrl);
@@ -473,7 +478,7 @@ namespace WEBIX.Controllers
             await _context.SaveChangesAsync();
             await UserSignIn.SignInAsync(HttpContext, user);     // tên mới hiện ngay trên menu
 
-            TempData["Success"] = "Đã cập nhật họ tên.";
+            TempData["Success"] = _t["Đã cập nhật họ tên."].Value;
             return RedirectToAction(nameof(Profile));
         }
 
@@ -490,7 +495,7 @@ namespace WEBIX.Controllers
             bool hadPassword = Passwords.HasPassword(user);
             if (!hadPassword) ModelState.Remove("Password.CurrentPassword");
             else if (ModelState.IsValid && Passwords.Verify(user, form.CurrentPassword) != Passwords.Result.Ok)
-                ModelState.AddModelError("Password.CurrentPassword", "Mật khẩu hiện tại không đúng");
+                ModelState.AddModelError("Password.CurrentPassword", _t["Mật khẩu hiện tại không đúng"].Value);
 
             if (!ModelState.IsValid)
                 return View(nameof(Profile), await BuildProfile(user));
@@ -499,8 +504,8 @@ namespace WEBIX.Controllers
             await _context.SaveChangesAsync();
 
             TempData["Success"] = hadPassword
-                ? "Đã đổi mật khẩu. Lần đăng nhập sau hãy dùng mật khẩu mới."
-                : "Đã đặt mật khẩu. Giờ bạn đăng nhập được bằng cả Google lẫn email + mật khẩu.";
+                ? _t["Đã đổi mật khẩu. Lần đăng nhập sau hãy dùng mật khẩu mới."].Value
+                : _t["Đã đặt mật khẩu. Giờ bạn đăng nhập được bằng cả Google lẫn email + mật khẩu."].Value;
             return RedirectToAction(nameof(Profile));
         }
 
@@ -526,7 +531,7 @@ namespace WEBIX.Controllers
             await _context.SaveChangesAsync();
             await UserSignIn.SignInAsync(HttpContext, user);
 
-            TempData["Success"] = "Đã đổi ảnh đại diện.";
+            TempData["Success"] = _t["Đã đổi ảnh đại diện."].Value;
             return BackTo(returnUrl);
         }
 
@@ -544,7 +549,7 @@ namespace WEBIX.Controllers
             await _context.SaveChangesAsync();
             await UserSignIn.SignInAsync(HttpContext, user);
 
-            TempData["Success"] = "Đã gỡ ảnh đại diện.";
+            TempData["Success"] = _t["Đã gỡ ảnh đại diện."].Value;
             return BackTo(returnUrl);
         }
 

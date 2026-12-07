@@ -9,10 +9,10 @@ document.addEventListener("click", function (e) {
 
     var text = btn.dataset.copy;
     var done = function () {
-        btn.textContent = "Đã chép";
+        btn.textContent = wxT("Đã chép");
         btn.classList.add("copied");
         setTimeout(function () {
-            btn.textContent = "Chép";
+            btn.textContent = wxT("Chép");
             btn.classList.remove("copied");
         }, 1500);
     };
@@ -58,7 +58,7 @@ document.addEventListener("submit", function (e) {
                 if (!data || data.status === "Pending") return;
                 clearInterval(timer);
                 live.classList.add("is-done");
-                live.textContent = "Đã nhận tiền! Đang cập nhật đơn...";
+                live.textContent = wxT("Đã nhận tiền! Đang cập nhật đơn...");
                 setTimeout(function () { location.reload(); }, 900);
             })
             .catch(function () { });

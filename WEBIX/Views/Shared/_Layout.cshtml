@@ -4,7 +4,7 @@
     var wishIds = await Wishlist.IdsAsync();
 }
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="@Languages.Current">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -64,7 +64,7 @@
             <nav class="wx-links">
                 <a asp-controller="Home"
                    asp-action="Index">
-                    Trang chủ
+                    @T["Trang chủ"]
                 </a>
 
                 <a href="/#products">
@@ -73,21 +73,32 @@
 
                 <a asp-controller="Home"
                    asp-action="About">
-                    Giới thiệu
+                    @T["Giới thiệu"]
                 </a>
 
                 <a asp-controller="Home"
                    asp-action="Contact">
-                    Liên hệ
+                    @T["Liên hệ"]
                 </a>
             </nav>
 
             <div class="wx-user">
 
+                @* Chọn ngôn ngữ: lưu cookie wx-lang (Controllers/LanguageController.cs) *@
+                @{ var here = Context.Request.Path + Context.Request.QueryString; }
+                <nav class="wx-lang" aria-label="@T["Ngôn ngữ"]">
+                    @foreach (var code in Languages.Supported)
+                    {
+                        <a asp-controller="Language" asp-action="Set" asp-route-lang="@code" asp-route-returnUrl="@here"
+                           lang="@code" hreflang="@code" title="@Languages.Label(code)"
+                           aria-current="@(code == Languages.Current ? "true" : null)">@code.ToUpperInvariant()</a>
+                    }
+                </nav>
+
                 <a asp-controller="Wishlist"
                    asp-action="Index"
                    class="wx-icon-link wx-cart-link"
-                   aria-label="Yêu thích (@wishIds.Count)">
+                   aria-label="@T["Yêu thích"] (@wishIds.Count)">
                     <i class="bi bi-heart"></i>
                     @* Số template đã ♥: js/components/template-card.js cập nhật khi bấm ♥ *@
                     <span class="wx-cart-count" data-wish-count @(wishIds.Count == 0 ? "hidden" : "")>@wishIds.Count</span>
@@ -97,7 +108,7 @@
                 <a asp-controller="Cart"
                    asp-action="Index"
                    class="wx-icon-link wx-cart-link"
-                   aria-label="Giỏ hàng (@cartCount)">
+                   aria-label="@T["Giỏ hàng"] (@cartCount)">
                     <i class="bi bi-bag"></i>
                     @* Số template trong giỏ: js/site.js cập nhật khi thêm vào giỏ *@
                     <span class="wx-cart-count" data-cart-count @(cartCount == 0 ? "hidden" : "")>@cartCount</span>
@@ -113,12 +124,12 @@
                            asp-action="Index"
                            class="wx-admin-link">
                             <i class="bi bi-speedometer2"></i>
-                            Quản trị
+                            @T["Quản trị"]
                         </a>
                     }
 
                     @* Tên + ảnh đại diện → trang Tài khoản của tôi *@
-                    <a asp-controller="Account" asp-action="Profile" class="wx-username" title="Tài khoản của tôi">
+                    <a asp-controller="Account" asp-action="Profile" class="wx-username" title="@T["Tài khoản của tôi"]">
                         @Html.Avatar(User.GetAvatar(), User.Identity.Name, "wx-nav-avatar")
                         <span>@User.Identity.Name</span>
                     </a>
@@ -129,7 +140,7 @@
                           class="wx-logout-form">
 
                         <button type="submit" class="wx-link-btn">
-                            Đăng xuất
+                            @T["Đăng xuất"]
                             <i class="bi bi-box-arrow-right"></i>
                         </button>
                     </form>
@@ -139,13 +150,13 @@
                     <a asp-controller="Account"
                        asp-action="Login"
                        class="wx-login-link">
-                        Đăng nhập
+                        @T["Đăng nhập"]
                     </a>
 
                     <a asp-controller="Account"
                        asp-action="Register"
                        class="wx-btn wx-btn-primary wx-btn-sm">
-                        Đăng ký
+                        @T["Đăng ký"]
                         <i class="bi bi-arrow-up-right"></i>
                     </a>
                 }
@@ -154,13 +165,13 @@
 
             <!-- MOBILE MENU -->
             <details class="wx-mobile-menu">
-                <summary aria-label="Mở menu">
+                <summary aria-label="@T["Mở menu"]">
                     <i class="bi bi-list"></i>
                 </summary>
 
                 <nav class="wx-mobile-dropdown">
                     <a asp-controller="Home" asp-action="Index">
-                        Trang chủ
+                        @T["Trang chủ"]
                     </a>
 
                     <a href="/#products">
@@ -168,19 +179,19 @@
                     </a>
 
                     <a asp-controller="Home" asp-action="About">
-                        Giới thiệu
+                        @T["Giới thiệu"]
                     </a>
 
                     <a asp-controller="Home" asp-action="Contact">
-                        Liên hệ
+                        @T["Liên hệ"]
                     </a>
 
                     <a asp-controller="Cart" asp-action="Index">
-                        Giỏ hàng @(cartCount > 0 ? $"({cartCount})" : "")
+                        @T["Giỏ hàng"] @(cartCount > 0 ? $"({cartCount})" : "")
                     </a>
 
                     <a asp-controller="Wishlist" asp-action="Index">
-                        Yêu thích @(wishIds.Count > 0 ? $"({wishIds.Count})" : "")
+                        @T["Yêu thích"] @(wishIds.Count > 0 ? $"({wishIds.Count})" : "")
                     </a>
 
                     @if (User.Identity?.IsAuthenticated == true)
@@ -188,36 +199,45 @@
                         @if (User.IsStaff())
                         {
                             <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
-                                Quản trị
+                                @T["Quản trị"]
                             </a>
                         }
 
                         <a asp-controller="Account" asp-action="Profile">
-                            Tài khoản của tôi
+                            @T["Tài khoản của tôi"]
                         </a>
 
                         <a asp-controller="Order" asp-action="Index">
-                            Đơn hàng của tôi
+                            @T["Đơn hàng của tôi"]
                         </a>
 
                         <form asp-controller="Account"
                               asp-action="Logout"
                               method="post">
                             <button type="submit">
-                                Đăng xuất
+                                @T["Đăng xuất"]
                             </button>
                         </form>
                     }
                     else
                     {
                         <a asp-controller="Account" asp-action="Login">
-                            Đăng nhập
+                            @T["Đăng nhập"]
                         </a>
 
                         <a asp-controller="Account" asp-action="Register">
-                            Đăng ký
+                            @T["Đăng ký"]
                         </a>
                     }
+
+                    <div class="wx-lang wx-lang-mobile" aria-label="@T["Ngôn ngữ"]">
+                        @foreach (var code in Languages.Supported)
+                        {
+                            <a asp-controller="Language" asp-action="Set" asp-route-lang="@code" asp-route-returnUrl="@here"
+                               lang="@code" hreflang="@code"
+                               aria-current="@(code == Languages.Current ? "true" : null)">@Languages.Label(code)</a>
+                        }
+                    </div>
                 </nav>
             </details>
 
@@ -257,14 +277,14 @@
                     <div>
                         <h4>Explore</h4>
                         <a href="/#products">Templates</a>
-                        <a asp-controller="Home" asp-action="About">Giới thiệu</a>
-                        <a asp-controller="Home" asp-action="Contact">Liên hệ</a>
+                        <a asp-controller="Home" asp-action="About">@T["Giới thiệu"]</a>
+                        <a asp-controller="Home" asp-action="Contact">@T["Liên hệ"]</a>
                     </div>
 
                     <div>
                         <h4>Information</h4>
-                        <a asp-controller="Home" asp-action="Terms">Điều khoản dịch vụ</a>
-                        <a asp-controller="Home" asp-action="Privacy">Chính sách bảo mật</a>
+                        <a asp-controller="Home" asp-action="Terms">@T["Điều khoản dịch vụ"]</a>
+                        <a asp-controller="Home" asp-action="Privacy">@T["Chính sách bảo mật"]</a>
                     </div>
                 </div>
 
@@ -285,6 +305,13 @@
 
     @* Mã chống giả mạo cho các lệnh gửi bằng fetch không có form (nút ♥) *@
     <form id="wx-af" hidden>@Html.AntiForgeryToken()</form>
+
+    @* Bộ dịch cho JavaScript: wxT("chữ tiếng Việt") → bản dịch trong js/i18n/<ngôn ngữ>.js *@
+    <script>window.wxT = function (s) { var d = window.WX_I18N; return (d && d[s]) || s; };</script>
+    @if (Languages.Current != Languages.Default)
+    {
+        <script src="~/js/i18n/@(Languages.Current).js" asp-append-version="true"></script>
+    }
 
     <!-- SCRIPTS -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

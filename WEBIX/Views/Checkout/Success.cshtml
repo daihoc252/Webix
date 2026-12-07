@@ -1,6 +1,6 @@
 @model WEBIX.ViewModel.CustomerOrderViewModel
 @{
-    ViewData["Title"] = "Đặt hàng thành công";
+    ViewData["Title"] = T["Đặt hàng thành công"].Value;
     var o = Model.Order;
     var vi = new System.Globalization.CultureInfo("vi-VN");
     bool paid = OrderStatus.IsCounted(o.Status);
@@ -14,24 +14,24 @@
 
 <section class="wx-page-head wx-shop-head wx-success-head">
     <div class="wx-container">
-        <ol class="wx-steps" aria-label="Các bước mua hàng">
-            <li class="done"><span><i class="bi bi-check"></i></span> Giỏ hàng</li>
-            <li class="done"><span><i class="bi bi-check"></i></span> Thanh toán</li>
-            <li class="active"><span>3</span> Nhận template</li>
+        <ol class="wx-steps" aria-label="@T["Các bước mua hàng"]">
+            <li class="done"><span><i class="bi bi-check"></i></span> @T["Giỏ hàng"]</li>
+            <li class="done"><span><i class="bi bi-check"></i></span> @T["Thanh toán"]</li>
+            <li class="active"><span>3</span> @T["Nhận template"]</li>
         </ol>
         <div class="wx-success-icon"><i class="bi bi-check-lg"></i></div>
-        <h1>Đặt hàng thành công</h1>
+        <h1>@T["Đặt hàng thành công"]</h1>
         @if (paid)
         {
-            <p>Mã đơn <strong>@o.Code</strong>. Đã nhận thanh toán, cảm ơn bạn!</p>
+            <p>@T["Mã đơn"] <strong>@o.Code</strong>@T[". Đã nhận thanh toán, cảm ơn bạn!"]</p>
         }
         else if (o.Status == OrderStatus.Pending)
         {
-            <p>Mã đơn <strong>@o.Code</strong>. Chuyển khoản theo hướng dẫn bên dưới để nhận template.</p>
+            <p>@T["Mã đơn"] <strong>@o.Code</strong>@T[". Chuyển khoản theo hướng dẫn bên dưới để nhận template."]</p>
         }
         else
         {
-            <p>Mã đơn <strong>@o.Code</strong> — @OrderStatus.DisplayName(o.Status).ToLower().</p>
+            <p>@T["Mã đơn"] <strong>@o.Code</strong> — @T[OrderStatus.DisplayName(o.Status)].Value.ToLower().</p>
         }
     </div>
 </section>
@@ -48,43 +48,43 @@
             {
                 @* Ngân hàng báo tiền vào → trang tự tải lại (js/pages/order.js) và hiện khung này *@
                 <section class="wx-shop-panel wx-paid-panel">
-                    <h2><i class="bi bi-patch-check"></i> Đã nhận thanh toán</h2>
+                    <h2><i class="bi bi-patch-check"></i> @T["Đã nhận thanh toán"]</h2>
                     @if (o.Status == OrderStatus.Completed)
                     {
-                        <p>Hệ thống đã xác nhận tiền vào. Link tải template có trong trang đơn hàng và đã được gửi tới <strong>@o.CustomerEmail</strong>.</p>
+                        <p>@T["Hệ thống đã xác nhận tiền vào. Link tải template có trong trang đơn hàng và đã được gửi tới"] <strong>@o.CustomerEmail</strong>.</p>
                     }
                     else
                     {
-                        <p>Hệ thống đã xác nhận tiền vào. Nhân viên đang chuẩn bị file, link tải sẽ được gửi tới <strong>@o.CustomerEmail</strong> sớm nhất.</p>
+                        <p>@T["Hệ thống đã xác nhận tiền vào. Nhân viên đang chuẩn bị file, link tải sẽ được gửi tới"] <strong>@o.CustomerEmail</strong> @T["sớm nhất."]</p>
                     }
                 </section>
             }
 
             <div class="wx-success-actions">
                 <a asp-controller="Order" asp-action="Detail" asp-route-id="@o.Code" class="wx-btn wx-btn-primary">
-                    <i class="bi bi-receipt"></i> Xem đơn hàng
+                    <i class="bi bi-receipt"></i> @T["Xem đơn hàng"]
                 </a>
                 <a asp-controller="Home" asp-action="Index" class="wx-btn wx-btn-ghost">
-                    Tiếp tục mua sắm
+                    @T["Tiếp tục mua sắm"]
                 </a>
             </div>
         </div>
 
-        <aside class="wx-summary" aria-label="Đơn hàng @o.Code">
-            <h2>Đơn @o.Code</h2>
+        <aside class="wx-summary" aria-label="@T["Đơn hàng {0}", o.Code]">
+            <h2>@T["Đơn {0}", o.Code]</h2>
             <ul class="wx-summary-items">
                 @foreach (var d in o.OrderDetails)
                 {
                     <li>
-                        <span>@d.ProductName <small>Giấy phép @License.DisplayName(d.License).ToLower()</small></span>
+                        <span>@d.ProductName <small>@T["Giấy phép {0}", T[License.DisplayName(d.License)].Value.ToLower()]</small></span>
                         <b>@d.Price.ToString("N0", vi) đ</b>
                     </li>
                 }
             </ul>
             <dl>
-                <div><dt>Thanh toán</dt><dd>@OrderStatus.PaymentName(o.PaymentMethod)</dd></div>
-                <div><dt>Gửi file tới</dt><dd>@o.CustomerEmail</dd></div>
-                <div class="total"><dt>Tổng cộng</dt><dd>@o.Total.ToString("N0", vi) đ</dd></div>
+                <div><dt>@T["Thanh toán"]</dt><dd>@T[OrderStatus.PaymentName(o.PaymentMethod)]</dd></div>
+                <div><dt>@T["Gửi file tới"]</dt><dd>@o.CustomerEmail</dd></div>
+                <div class="total"><dt>@T["Tổng cộng"]</dt><dd>@o.Total.ToString("N0", vi) đ</dd></div>
             </dl>
         </aside>
     </div>

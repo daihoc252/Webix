@@ -99,8 +99,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
             navigator.clipboard.writeText(location.href).then(function () {
-                shareLabel.textContent = "Đã copy link";
-                setTimeout(function () { shareLabel.textContent = "Chia sẻ"; }, 2000);
+                shareLabel.textContent = wxT("Đã copy link");
+                setTimeout(function () { shareLabel.textContent = wxT("Chia sẻ"); }, 2000);
             });
         });
     }

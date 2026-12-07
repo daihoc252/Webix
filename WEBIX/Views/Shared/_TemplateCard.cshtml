@@ -10,7 +10,7 @@
         <span class="wx-tag"><i class="bi bi-tag"></i> @(Model.Category?.Name ?? "Template")</span>
         @if (isBestSeller)
         {
-            <span class="wx-badge-hot"><i class="bi bi-fire"></i> Bán chạy</span>
+            <span class="wx-badge-hot"><i class="bi bi-fire"></i> @T["Bán chạy"]</span>
         }
 
         @if (!string.IsNullOrEmpty(Model.Image))
@@ -20,7 +20,7 @@
         <span class="wx-thumb-fallback">@Model.Name</span>
     </a>
 
-    <button type="button" class="wx-wish" aria-label="Thêm vào yêu thích" data-id="@Model.Id">
+    <button type="button" class="wx-wish" aria-label="@T["Thêm vào yêu thích"]" data-id="@Model.Id">
         <i class="bi bi-heart"></i>
     </button>
 
@@ -39,7 +39,7 @@
             {
                 <span><i class="bi bi-code-slash"></i> @Model.Technology</span>
             }
-            <span><i class="bi bi-bag-check"></i> @Model.Sold đã bán</span>
+            <span><i class="bi bi-bag-check"></i> @T["{0} đã bán", Model.Sold]</span>
         </div>
 
         <div class="wx-actions">
@@ -50,7 +50,7 @@
             <form asp-controller="Cart" asp-action="Add" method="post" class="wx-card-cart" data-cart-add>
                 <input type="hidden" name="id" value="@Model.Id" />
                 <button type="submit" class="wx-btn wx-btn-primary">
-                    <i class="bi bi-bag-plus"></i> Thêm vào giỏ
+                    <i class="bi bi-bag-plus"></i> @T["Thêm vào giỏ"]
                 </button>
             </form>
         </div>

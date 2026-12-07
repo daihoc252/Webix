@@ -1,6 +1,6 @@
 @model List<WEBIX.Models.Product>
 @{
-    ViewData["Title"] = "Yêu thích";
+    ViewData["Title"] = T["Yêu thích"].Value;
     bool signedIn = User.Identity?.IsAuthenticated == true;
 }
 
@@ -12,9 +12,9 @@
 
 <section class="wx-page-head">
     <div class="wx-container">
-        <span class="wx-eyebrow"><i class="bi bi-heart"></i> Đã lưu</span>
-        <h1>Yêu thích <span class="wx-wl-total" data-wl-total @(Model.Count == 0 ? "hidden" : "")>(@Model.Count)</span></h1>
-        <p>Các template bạn đã bấm <i class="bi bi-heart-fill"></i>. Bấm lại vào trái tim để bỏ khỏi danh sách.</p>
+        <span class="wx-eyebrow"><i class="bi bi-heart"></i> @T["Đã lưu"]</span>
+        <h1>@T["Yêu thích"] <span class="wx-wl-total" data-wl-total @(Model.Count == 0 ? "hidden" : "")>(@Model.Count)</span></h1>
+        <p>@T["Các template bạn đã bấm"] <i class="bi bi-heart-fill"></i>@T[". Bấm lại vào trái tim để bỏ khỏi danh sách."]</p>
     </div>
 </section>
 
@@ -27,19 +27,19 @@
             <p class="wx-wl-note">
                 <i class="bi bi-info-circle"></i>
                 <span>
-                    Danh sách đang lưu trên trình duyệt này.
-                    <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Wishlist">Đăng nhập</a>
-                    để giữ lại và xem trên mọi thiết bị.
+                    @T["Danh sách đang lưu trên trình duyệt này."]
+                    <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Wishlist">@T["Đăng nhập"]</a>
+                    @T["để giữ lại và xem trên mọi thiết bị."]
                 </span>
             </p>
         }
 
         <div class="wx-wl-empty" data-wl-empty @(Model.Count > 0 ? "hidden" : "")>
             <i class="bi bi-heart"></i>
-            <h2>Chưa có template yêu thích</h2>
-            <p>Bấm vào trái tim trên template bạn thích để lưu lại, so sánh và mua sau.</p>
+            <h2>@T["Chưa có template yêu thích"]</h2>
+            <p>@T["Bấm vào trái tim trên template bạn thích để lưu lại, so sánh và mua sau."]</p>
             <a asp-controller="Home" asp-action="Index" asp-fragment="products" class="wx-btn wx-btn-primary">
-                <i class="bi bi-grid"></i> Xem các template
+                <i class="bi bi-grid"></i> @T["Xem các template"]
             </a>
         </div>
 

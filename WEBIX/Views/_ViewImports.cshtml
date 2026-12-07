@@ -3,4 +3,9 @@
 @using WEBIX.Security
 @using WEBIX.Helpers
 @using System.Security.Claims
+@using WEBIX.Localization
+@using Microsoft.Extensions.Localization
+@using Microsoft.AspNetCore.Html
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@* Bộ dịch: @T["chữ tiếng Việt"] → bản tiếng Anh trong Resources/en.json khi khách chọn English *@
+@inject IStringLocalizer<SharedResource> T

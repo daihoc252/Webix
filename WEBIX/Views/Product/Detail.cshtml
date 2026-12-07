@@ -23,8 +23,8 @@
 <div class="wx-container wx-detail">
 
     @* ============ 1. BREADCRUMB ============ *@
-    <nav class="wx-breadcrumb" aria-label="Đường dẫn">
-        <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+    <nav class="wx-breadcrumb" aria-label="@T["Đường dẫn"]">
+        <a asp-controller="Home" asp-action="Index">@T["Trang chủ"]</a>
         <i class="bi bi-chevron-right"></i>
         @if (p.Category != null)
         {
@@ -46,10 +46,10 @@
                         <i class="bi bi-lock"></i>
                         @(hasDemo ? (liveDemo ? $"{Context.Request.Host}{p.DemoUrl}" : p.DemoUrl) : $"demo.webix.vn/{p.Id}")
                     </div>
-                    <div class="wx-device" role="group" aria-label="Kích thước xem trước">
-                        <button type="button" data-device="desktop" class="active" aria-label="Máy tính"><i class="bi bi-display"></i></button>
-                        <button type="button" data-device="tablet" aria-label="Máy tính bảng"><i class="bi bi-tablet"></i></button>
-                        <button type="button" data-device="mobile" aria-label="Điện thoại"><i class="bi bi-phone"></i></button>
+                    <div class="wx-device" role="group" aria-label="@T["Kích thước xem trước"]">
+                        <button type="button" data-device="desktop" class="active" aria-label="@T["Máy tính"]"><i class="bi bi-display"></i></button>
+                        <button type="button" data-device="tablet" aria-label="@T["Máy tính bảng"]"><i class="bi bi-tablet"></i></button>
+                        <button type="button" data-device="mobile" aria-label="@T["Điện thoại"]"><i class="bi bi-phone"></i></button>
                     </div>
                 </div>
 
@@ -58,7 +58,7 @@
                         <span class="wx-thumb-fallback">@p.Name</span>
                         @if (!string.IsNullOrEmpty(p.Image))
                         {
-                            <img src="@p.Image" alt="Ảnh xem trước @p.Name" />
+                            <img src="@p.Image" alt="@T["Ảnh xem trước {0}", p.Name]" />
                         }
                         @if (liveDemo)
                         {
@@ -70,53 +70,51 @@
             </div>
 
             @* --- Tabs thông tin --- *@
-            <div class="wx-tabs" role="tablist" aria-label="Thông tin template">
-                <button type="button" role="tab" id="tab-desc" aria-controls="panel-desc" aria-selected="true" class="active">Mô tả</button>
-                <button type="button" role="tab" id="tab-features" aria-controls="panel-features" aria-selected="false">Tính năng</button>
-                <button type="button" role="tab" id="tab-specs" aria-controls="panel-specs" aria-selected="false">Thông số</button>
-                <button type="button" role="tab" id="tab-support" aria-controls="panel-support" aria-selected="false">Hỗ trợ</button>
+            <div class="wx-tabs" role="tablist" aria-label="@T["Thông tin template"]">
+                <button type="button" role="tab" id="tab-desc" aria-controls="panel-desc" aria-selected="true" class="active">@T["Mô tả"]</button>
+                <button type="button" role="tab" id="tab-features" aria-controls="panel-features" aria-selected="false">@T["Tính năng"]</button>
+                <button type="button" role="tab" id="tab-specs" aria-controls="panel-specs" aria-selected="false">@T["Thông số"]</button>
+                <button type="button" role="tab" id="tab-support" aria-controls="panel-support" aria-selected="false">@T["Hỗ trợ"]</button>
             </div>
 
             <section class="wx-tab-panel active" role="tabpanel" id="panel-desc" aria-labelledby="tab-desc">
-                <h2>Giới thiệu</h2>
-                <p>@(string.IsNullOrWhiteSpace(p.Description) ? "Template chưa có mô tả." : p.Description)</p>
+                <h2>@T["Giới thiệu"]</h2>
+                <p>@(string.IsNullOrWhiteSpace(p.Description) ? T["Template chưa có mô tả."].Value : p.Description)</p>
                 <p>
-                    <strong>@p.Name</strong> được thiết kế theo phong cách hiện đại, tối ưu cho tốc độ tải trang
-                    và trải nghiệm trên mọi thiết bị. Bạn chỉ cần thay nội dung, hình ảnh và màu sắc là có thể
-                    đưa website lên mạng ngay.
+                    @T.Html("<strong>{0}</strong> được thiết kế theo phong cách hiện đại, tối ưu cho tốc độ tải trang và trải nghiệm trên mọi thiết bị. Bạn chỉ cần thay nội dung, hình ảnh và màu sắc là có thể đưa website lên mạng ngay.", p.Name)
                 </p>
             </section>
 
             <section class="wx-tab-panel" role="tabpanel" id="panel-features" aria-labelledby="tab-features" hidden>
-                <h2>Tính năng nổi bật</h2>
+                <h2>@T["Tính năng nổi bật"]</h2>
                 <ul class="wx-checklist">
-                    <li><i class="bi bi-check2"></i> Responsive trên điện thoại, máy tính bảng và desktop</li>
-                    <li><i class="bi bi-check2"></i> Code HTML/CSS chuẩn, có chú thích từng phần</li>
-                    <li><i class="bi bi-check2"></i> Dễ đổi màu chủ đạo bằng biến CSS</li>
-                    <li><i class="bi bi-check2"></i> Tối ưu SEO cơ bản: thẻ meta, heading, alt ảnh</li>
-                    <li><i class="bi bi-check2"></i> Tương thích Chrome, Edge, Firefox, Safari</li>
-                    <li><i class="bi bi-check2"></i> Kèm tài liệu hướng dẫn cài đặt</li>
+                    <li><i class="bi bi-check2"></i> @T["Responsive trên điện thoại, máy tính bảng và desktop"]</li>
+                    <li><i class="bi bi-check2"></i> @T["Code HTML/CSS chuẩn, có chú thích từng phần"]</li>
+                    <li><i class="bi bi-check2"></i> @T["Dễ đổi màu chủ đạo bằng biến CSS"]</li>
+                    <li><i class="bi bi-check2"></i> @T["Tối ưu SEO cơ bản: thẻ meta, heading, alt ảnh"]</li>
+                    <li><i class="bi bi-check2"></i> @T["Tương thích Chrome, Edge, Firefox, Safari"]</li>
+                    <li><i class="bi bi-check2"></i> @T["Kèm tài liệu hướng dẫn cài đặt"]</li>
                 </ul>
             </section>
 
             <section class="wx-tab-panel" role="tabpanel" id="panel-specs" aria-labelledby="tab-specs" hidden>
-                <h2>Thông số</h2>
+                <h2>@T["Thông số"]</h2>
                 <dl class="wx-specs">
-                    <div><dt>Danh mục</dt><dd>@(p.Category?.Name ?? "Chưa phân loại")</dd></div>
-                    <div><dt>Công nghệ</dt><dd>@(p.Technology ?? "HTML/CSS")</dd></div>
-                    <div><dt>Mã template</dt><dd>WX-@p.Id.ToString("D4")</dd></div>
-                    <div><dt>Đã bán</dt><dd>@p.Sold lượt</dd></div>
-                    <div><dt>Responsive</dt><dd>Có</dd></div>
-                    <div><dt>Định dạng tải về</dt><dd>.zip</dd></div>
+                    <div><dt>@T["Danh mục"]</dt><dd>@(p.Category?.Name ?? T["Chưa phân loại"])</dd></div>
+                    <div><dt>@T["Công nghệ"]</dt><dd>@(p.Technology ?? "HTML/CSS")</dd></div>
+                    <div><dt>@T["Mã template"]</dt><dd>WX-@p.Id.ToString("D4")</dd></div>
+                    <div><dt>@T["Đã bán"]</dt><dd>@T["{0} lượt", p.Sold]</dd></div>
+                    <div><dt>Responsive</dt><dd>@T["Có"]</dd></div>
+                    <div><dt>@T["Định dạng tải về"]</dt><dd>.zip</dd></div>
                 </dl>
             </section>
 
             <section class="wx-tab-panel" role="tabpanel" id="panel-support" aria-labelledby="tab-support" hidden>
-                <h2>Hỗ trợ</h2>
-                <p>Mỗi giấy phép đi kèm 6 tháng hỗ trợ kỹ thuật qua email và cập nhật miễn phí trọn đời.</p>
+                <h2>@T["Hỗ trợ"]</h2>
+                <p>@T["Mỗi giấy phép đi kèm 6 tháng hỗ trợ kỹ thuật qua email và cập nhật miễn phí trọn đời."]</p>
                 <p>
-                    Cần chỉnh sửa theo yêu cầu?
-                    <a asp-controller="Home" asp-action="Contact" class="wx-text-link">Liên hệ đội ngũ WEBIX <i class="bi bi-arrow-right"></i></a>
+                    @T["Cần chỉnh sửa theo yêu cầu?"]
+                    <a asp-controller="Home" asp-action="Contact" class="wx-text-link">@T["Liên hệ đội ngũ WEBIX"] <i class="bi bi-arrow-right"></i></a>
                 </p>
             </section>
         </div>
@@ -130,14 +128,14 @@
                 }
                 @if (Model.IsBestSeller)
                 {
-                    <span class="wx-chip-sm wx-chip-hot"><i class="bi bi-fire"></i> Bán chạy</span>
+                    <span class="wx-chip-sm wx-chip-hot"><i class="bi bi-fire"></i> @T["Bán chạy"]</span>
                 }
             </div>
 
             <h1 class="wx-buy-title">@p.Name</h1>
             <p class="wx-buy-meta">
-                <span><i class="bi bi-bag-check"></i> @p.Sold lượt mua</span>
-                <span><i class="bi bi-arrow-repeat"></i> Cập nhật miễn phí</span>
+                <span><i class="bi bi-bag-check"></i> @T["{0} lượt mua", p.Sold]</span>
+                <span><i class="bi bi-arrow-repeat"></i> @T["Cập nhật miễn phí"]</span>
             </p>
 
             @if (Model.Technologies.Any())
@@ -154,14 +152,14 @@
                 <input type="hidden" name="id" value="@p.Id" />
 
                 <fieldset class="wx-license">
-                    <legend>Giấy phép</legend>
+                    <legend>@T["Giấy phép"]</legend>
 
                     <label class="wx-license-option">
                         <input type="radio" name="license" value="personal" checked data-price="@personalPrice.ToString("0")" />
                         <span class="wx-license-box">
                             <span>
-                                <strong>Cá nhân</strong>
-                                <small>Dùng cho 1 website của bạn</small>
+                                <strong>@T["Cá nhân"]</strong>
+                                <small>@T["Dùng cho 1 website của bạn"]</small>
                             </span>
                             <b>@personalPrice.ToString("N0", vi) đ</b>
                         </span>
@@ -171,8 +169,8 @@
                         <input type="radio" name="license" value="commercial" data-price="@commercialPrice.ToString("0")" />
                         <span class="wx-license-box">
                             <span>
-                                <strong>Thương mại</strong>
-                                <small>Dùng cho website của khách hàng</small>
+                                <strong>@T["Thương mại"]</strong>
+                                <small>@T["Dùng cho website của khách hàng"]</small>
                             </span>
                             <b>@commercialPrice.ToString("N0", vi) đ</b>
                         </span>
@@ -180,13 +178,13 @@
                 </fieldset>
 
                 <div class="wx-total">
-                    <span>Tổng cộng</span>
+                    <span>@T["Tổng cộng"]</span>
                     <strong id="totalPrice">@personalPrice.ToString("N0", vi) đ</strong>
                 </div>
 
                 <div class="wx-buy-actions">
                     <button type="submit" class="wx-btn wx-btn-primary">
-                        <i class="bi bi-bag-plus"></i> Thêm vào giỏ hàng
+                        <i class="bi bi-bag-plus"></i> @T["Thêm vào giỏ hàng"]
                     </button>
                     <button type="submit" name="buyNow" value="true" class="wx-btn wx-btn-ghost">
                         Mua ngay
@@ -198,19 +196,19 @@
                 <a href="@(string.IsNullOrEmpty(p.DemoUrl) ? "#" : p.DemoUrl)" target="_blank" rel="noopener">
                     <i class="bi bi-box-arrow-up-right"></i> Xem demo
                 </a>
-                <button type="button" class="wx-wish wx-wish-inline" data-id="@p.Id" aria-label="Thêm vào yêu thích">
-                    <i class="bi bi-heart"></i> <span data-wish-label>Yêu thích</span>
+                <button type="button" class="wx-wish wx-wish-inline" data-id="@p.Id" aria-label="@T["Thêm vào yêu thích"]">
+                    <i class="bi bi-heart"></i> <span data-wish-label>@T["Yêu thích"]</span>
                 </button>
                 <button type="button" id="shareBtn">
-                    <i class="bi bi-link-45deg"></i> <span>Chia sẻ</span>
+                    <i class="bi bi-link-45deg"></i> <span>@T["Chia sẻ"]</span>
                 </button>
             </div>
 
             <ul class="wx-buy-include">
-                <li><i class="bi bi-file-earmark-zip"></i> Mã nguồn đầy đủ</li>
-                <li><i class="bi bi-journal-text"></i> Tài liệu hướng dẫn</li>
-                <li><i class="bi bi-headset"></i> Hỗ trợ 6 tháng</li>
-                <li><i class="bi bi-shield-check"></i> Hoàn tiền trong 7 ngày</li>
+                <li><i class="bi bi-file-earmark-zip"></i> @T["Mã nguồn đầy đủ"]</li>
+                <li><i class="bi bi-journal-text"></i> @T["Tài liệu hướng dẫn"]</li>
+                <li><i class="bi bi-headset"></i> @T["Hỗ trợ 6 tháng"]</li>
+                <li><i class="bi bi-shield-check"></i> @T["Hoàn tiền trong 7 ngày"]</li>
             </ul>
         </aside>
     </div>
@@ -220,9 +218,9 @@
     {
         <section class="wx-related">
             <div class="wx-related-head">
-                <h2>Template tương tự</h2>
+                <h2>@T["Template tương tự"]</h2>
                 <a asp-controller="Home" asp-action="Index" asp-route-categoryId="@p.CategoryId" asp-fragment="products" class="wx-text-link">
-                    Xem thêm <i class="bi bi-arrow-right"></i>
+                    @T["Xem thêm"] <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
 

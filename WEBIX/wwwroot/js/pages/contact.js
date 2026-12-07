@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             var btn = form.querySelector("button[type=submit]");
             btn.disabled = true;
-            btn.innerHTML = 'Đang gửi... <i class="bi bi-hourglass-split"></i>';
+            btn.innerHTML = wxT("Đang gửi...") + ' <i class="bi bi-hourglass-split"></i>';
         });
     }
 });

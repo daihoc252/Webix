@@ -1,0 +1,145 @@
+@* Bản tiếng Anh của Privacy.cshtml (hiện khi khách chọn English). Sửa chính sách thì sửa cả 2 file. *@
+@{
+    ViewData["Title"] = "Privacy Policy";
+    var toc = new (string id, string title)[]
+    {
+        ("thu-thap", "Information we collect"),
+        ("muc-dich", "How we use it"),
+        ("cookie", "Cookies & browser storage"),
+        ("ben-thu-ba", "Third-party services"),
+        ("bao-ve", "How we protect your data"),
+        ("thoi-gian", "How long we keep it"),
+        ("quyen", "Your rights"),
+        ("thay-doi", "Changes to this policy"),
+        ("lien-he", "Contact")
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/components/sections.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/legal.css" asp-append-version="true" />
+}
+
+<section class="wx-page-head">
+    <div class="wx-container">
+        <span class="wx-eyebrow"><i class="bi bi-shield-check"></i> Information</span>
+        <h1>Privacy Policy</h1>
+        <p>What information WEBIX collects, what we use it for and how we protect it. We only keep what we need to sell and deliver templates to you.</p>
+        <p class="wx-legal-updated">Last updated: 07/12/2026</p>
+    </div>
+</section>
+
+<div class="wx-container wx-legal">
+    <partial name="_LegalToc" model="toc" />
+
+    <article class="wx-legal-body">
+        <section id="thu-thap">
+            <h2>Information we collect</h2>
+            <dl class="wx-legal-table">
+                <div>
+                    <dt>Account</dt>
+                    <dd>Full name, email, password (stored only as a one-way hash), and your profile picture if you upload one.</dd>
+                </div>
+                <div>
+                    <dt>Google sign-in</dt>
+                    <dd>Your name, email and Google account ID. WEBIX <strong>never</strong> receives your Google password.</dd>
+                </div>
+                <div>
+                    <dt>Orders</dt>
+                    <dd>Recipient name, delivery email, phone number and notes (if any), the templates you bought, the license and the amount.</dd>
+                </div>
+                <div>
+                    <dt>Payments</dt>
+                    <dd>
+                        Incoming transaction details reported by the bank: amount, time, transaction ID and transfer note
+                        (the note may contain the sender's name). WEBIX does not store your card numbers or banking passwords.
+                    </dd>
+                </div>
+                <div>
+                    <dt>Chat &amp; contact</dt>
+                    <dd>The name and email you enter, your messages, images sent in the chat box and replies sent by email.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section id="muc-dich">
+            <h2>How we use it</h2>
+            <ul>
+                <li>To create and manage your account and confirm your email.</li>
+                <li>To process orders, confirm payments and send template download links.</li>
+                <li>To send emails about your orders and support conversations (WEBIX does not send marketing emails).</li>
+                <li>To answer your questions and help you install templates.</li>
+                <li>To detect and prevent fraud and unauthorized sharing of templates.</li>
+            </ul>
+            <p>WEBIX <strong>does not sell or rent</strong> your personal information to anyone.</p>
+        </section>
+
+        <section id="cookie">
+            <h2>Cookies &amp; browser storage</h2>
+            <p>WEBIX only uses cookies needed for the website to work. We do not use advertising or tracking cookies.</p>
+            <dl class="wx-legal-table">
+                <div><dt>Sign-in</dt><dd>Keeps you signed in.</dd></div>
+                <div><dt>Cart</dt><dd>Remembers the templates you added to your cart (cookie <code>wx-cart</code>).</dd></div>
+                <div><dt>Form security</dt><dd>Prevents forged form submissions from other websites.</dd></div>
+                <div><dt>Favorites &amp; chat</dt><dd>Your favorite templates while signed out (cookie <code>wx-wish</code>) and your chat session ID are stored in your browser.</dd></div>
+                <div><dt>Language</dt><dd>Remembers the language you chose, Tiếng Việt or English (cookie <code>wx-lang</code>).</dd></div>
+            </dl>
+        </section>
+
+        <section id="ben-thu-ba">
+            <h2>Third-party services</h2>
+            <p>WEBIX relies on a few external services. Each one only receives the information it needs for its job:</p>
+            <ul>
+                <li><strong>Google</strong>: sign-in with Google and sending/receiving email via Gmail.</li>
+                <li><strong>Banks &amp; SePay</strong>: notify WEBIX when money arrives in the shop's bank account.</li>
+                <li><strong>VietQR</strong>: generates the transfer QR code (containing the shop's account number, the amount and the order code).</li>
+            </ul>
+        </section>
+
+        <section id="bao-ve">
+            <h2>How we protect your data</h2>
+            <ul>
+                <li>Passwords are hashed one way; not even WEBIX staff can read them.</li>
+                <li>Template download links are signed for each order and only work once the order is completed.</li>
+                <li>Template files and order data are not stored in public folders.</li>
+                <li>Only authorized staff can view orders, customers and messages.</li>
+            </ul>
+        </section>
+
+        <section id="thoi-gian">
+            <h2>How long we keep it</h2>
+            <p>
+                Account information is kept until you ask us to delete it. Order and transaction records are kept longer
+                for payment reconciliation and so you can download your templates again when needed.
+            </p>
+        </section>
+
+        <section id="quyen">
+            <h2>Your rights</h2>
+            <ul>
+                <li>View and edit your name, profile picture and password in <a asp-controller="Account" asp-action="Profile">My account</a>.</li>
+                <li>See all your orders in <a asp-controller="Order" asp-action="Index">My orders</a>.</li>
+                <li>Ask WEBIX to delete your account and personal data (records of paid orders may be kept for reconciliation).</li>
+            </ul>
+        </section>
+
+        <section id="thay-doi">
+            <h2>Changes to this policy</h2>
+            <p>When this policy changes, the date at the top of the page is updated. Important changes are announced by email.</p>
+        </section>
+
+        <section id="lien-he">
+            <h2>Contact</h2>
+            <p>For any question about your personal data, please contact:</p>
+            <ul class="wx-legal-contact">
+                <li><i class="bi bi-envelope"></i> <a href="mailto:hotro@webix.vn">hotro@webix.vn</a></li>
+                <li><i class="bi bi-telephone"></i> <a href="tel:0900000000">0900 000 000</a></li>
+                <li><i class="bi bi-chat-dots"></i> <a asp-action="Contact">Contact page</a> or the chat box in the corner of the screen</li>
+            </ul>
+        </section>
+    </article>
+</div>
+
+@section Scripts {
+    <script src="~/js/pages/legal.js" asp-append-version="true"></script>
+}

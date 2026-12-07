@@ -13,7 +13,28 @@ DotNetEnv.Env.TraversePath().Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
+// Đa ngôn ngữ (Tiếng Việt / English): bản dịch ở Resources/en.json, xem Localization/JsonStringLocalizer.cs
+builder.Services.AddSingleton<Microsoft.Extensions.Localization.IStringLocalizerFactory, WEBIX.Localization.JsonStringLocalizerFactory>();
+builder.Services.AddLocalization();
+// Xuất chữ có dấu nguyên dạng (không đổi thành &#x...;) khi in @T[...] ra HTML
+builder.Services.Configure<Microsoft.Extensions.WebEncoders.WebEncoderOptions>(o =>
+    o.TextEncoderSettings = new System.Text.Encodings.Web.TextEncoderSettings(System.Text.Unicode.UnicodeRanges.All));
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization(Microsoft.AspNetCore.Mvc.Razor.LanguageViewLocationExpanderFormat.Suffix)   // Terms.en.cshtml = bản tiếng Anh của Terms.cshtml
+    .AddDataAnnotationsLocalization(o => o.DataAnnotationLocalizerProvider =
+        (_, factory) => factory.Create(typeof(WEBIX.Localization.SharedResource)));   // dịch ErrorMessage / Display(Name)
+builder.Services.Configure<RequestLocalizationOptions>(o =>
+{
+    // Định dạng số tiền, ngày tháng luôn theo kiểu Việt Nam (VNĐ); chỉ chữ hiển thị đổi theo ngôn ngữ
+    o.DefaultRequestCulture = new Microsoft.AspNetCore.Localization.RequestCulture("vi-VN", WEBIX.Localization.Languages.Default);
+    o.SupportedCultures = new[] { new System.Globalization.CultureInfo("vi-VN") };
+    o.SupportedUICultures = WEBIX.Localization.Languages.Supported.Select(c => new System.Globalization.CultureInfo(c)).ToList();
+    // Chỉ đổi ngôn ngữ khi khách tự chọn (cookie wx-lang), không tự đoán theo trình duyệt
+    o.RequestCultureProviders = new List<Microsoft.AspNetCore.Localization.IRequestCultureProvider>
+    {
+        new Microsoft.AspNetCore.Localization.CookieRequestCultureProvider { CookieName = WEBIX.Localization.Languages.CookieName },
+    };
+});
 
 // Chat trực tuyến (SignalR). ChatPresence: theo dõi nhân viên đang online, dùng chung toàn app.
 builder.Services.AddSignalR();
@@ -134,6 +155,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+app.UseRequestLocalization();   // đọc cookie ngôn ngữ
 app.UseRouting();
 
 app.UseAuthentication();

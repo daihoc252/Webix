@@ -1,3 +1,5 @@
+using WEBIX.Localization;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WEBIX.Helpers;
@@ -13,6 +15,9 @@ namespace WEBIX.Controllers
     /// </summary>
     public class DownloadController : Controller
     {
+        // Bộ dịch (Resources/en.json): chữ tiếng Việt → tiếng Anh khi khách chọn English
+        private IStringLocalizer _t => HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>();
+
         private readonly WebixdbContext _context;
         private readonly DownloadLinks _links;
         private readonly IWebHostEnvironment _env;
@@ -33,7 +38,7 @@ namespace WEBIX.Controllers
 
             if (order == null || !_links.Verify(order.Id, productId, t)) return NotFound();
             if (order.Status != OrderStatus.Completed)
-                return Content("Đơn hàng chưa hoàn tất nên chưa tải được template.", "text/plain; charset=utf-8");
+                return Content(_t["Đơn hàng chưa hoàn tất nên chưa tải được template."].Value, "text/plain; charset=utf-8");
 
             var product = order.OrderDetails.Select(d => d.Product).FirstOrDefault(p => p?.Id == productId);
             if (product == null) return NotFound();
@@ -44,7 +49,7 @@ namespace WEBIX.Controllers
 
             // Chưa có file tải lên nhưng có link ngoài (Google Drive...)
             if (!string.IsNullOrWhiteSpace(product.DownloadUrl)) return Redirect(product.DownloadUrl);
-            return Content("Template này chưa có file, nhân viên sẽ gửi riêng cho bạn.", "text/plain; charset=utf-8");
+            return Content(_t["Template này chưa có file, nhân viên sẽ gửi riêng cho bạn."].Value, "text/plain; charset=utf-8");
         }
     }
 }

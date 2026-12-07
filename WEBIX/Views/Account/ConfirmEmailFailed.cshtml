@@ -1,5 +1,5 @@
 @{
-    ViewData["Title"] = "Link xác nhận không hợp lệ";
+    ViewData["Title"] = T["Link xác nhận không hợp lệ"].Value;
 }
 
 @section Styles {
@@ -9,8 +9,8 @@
 <div class="wx-auth">
     <div class="wx-auth-card wx-auth-center">
         <div class="wx-auth-icon is-error"><i class="bi bi-envelope-x"></i></div>
-        <h1 class="wx-auth-title">Link không dùng được</h1>
-        <p class="wx-auth-sub">Link xác nhận đã quá 24 giờ hoặc không đúng. Đăng nhập bằng email của bạn để nhận link mới.</p>
-        <a asp-action="Login" class="wx-btn wx-btn-primary">Đến trang đăng nhập</a>
+        <h1 class="wx-auth-title">@T["Link không dùng được"]</h1>
+        <p class="wx-auth-sub">@T["Link xác nhận đã quá 24 giờ hoặc không đúng. Đăng nhập bằng email của bạn để nhận link mới."]</p>
+        <a asp-action="Login" class="wx-btn wx-btn-primary">@T["Đến trang đăng nhập"]</a>
     </div>
 </div>

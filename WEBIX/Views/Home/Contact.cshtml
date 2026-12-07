@@ -1,6 +1,6 @@
 @model WEBIX.ViewModel.ContactViewModel
 @{
-    ViewData["Title"] = "Liên hệ";
+    ViewData["Title"] = T["Liên hệ"].Value;
     var sentName = TempData["ContactSent"] as string;   // có giá trị = vừa gửi thành công
 }
 
@@ -12,11 +12,10 @@
 @* ============ 1. ĐẦU TRANG ============ *@
 <section class="wx-page-head">
     <div class="wx-container">
-        <span class="wx-eyebrow"><i class="bi bi-chat-dots"></i> Liên hệ</span>
-        <h1>Cần tư vấn?<br /><span>Chúng tôi trả lời trong ngày.</span></h1>
+        <span class="wx-eyebrow"><i class="bi bi-chat-dots"></i> @T["Liên hệ"]</span>
+        <h1>@T["Cần tư vấn?"]<br /><span>@T["Chúng tôi trả lời trong ngày."]</span></h1>
         <p>
-            Hỏi về template, cần hỗ trợ cài đặt, muốn hoàn tiền hay làm website theo yêu cầu,
-            hãy để lại lời nhắn. Đội tư vấn sẽ trả lời qua email của bạn.
+            @T["Hỏi về template, cần hỗ trợ cài đặt, muốn hoàn tiền hay làm website theo yêu cầu, hãy để lại lời nhắn. Đội tư vấn sẽ trả lời qua email của bạn."]
         </p>
     </div>
 </section>
@@ -25,7 +24,7 @@
     <div class="wx-container wx-contact">
 
         @* ============ 2. THÔNG TIN LIÊN HỆ ============ *@
-        <aside class="wx-contact-info" aria-label="Thông tin liên hệ">
+        <aside class="wx-contact-info" aria-label="@T["Thông tin liên hệ"]">
             @* Thông tin dưới đây là ví dụ, hãy thay bằng thông tin thật *@
             <ul class="wx-contact-list">
                 <li>
@@ -45,15 +44,15 @@
                 <li>
                     <i class="bi bi-geo-alt"></i>
                     <div>
-                        <span>Văn phòng</span>
-                        <strong>TP. Hồ Chí Minh, Việt Nam</strong>
+                        <span>@T["Văn phòng"]</span>
+                        <strong>@T["TP. Hồ Chí Minh, Việt Nam"]</strong>
                     </div>
                 </li>
                 <li>
                     <i class="bi bi-clock"></i>
                     <div>
-                        <span>Giờ làm việc</span>
-                        <strong>8:00 – 21:00, thứ 2 đến chủ nhật</strong>
+                        <span>@T["Giờ làm việc"]</span>
+                        <strong>@T["8:00 – 21:00, thứ 2 đến chủ nhật"]</strong>
                     </div>
                 </li>
             </ul>
@@ -61,8 +60,8 @@
             <div class="wx-contact-note">
                 <i class="bi bi-lightning-charge"></i>
                 <p>
-                    Câu hỏi về giấy phép, hoàn tiền, cách nhận file?
-                    <a asp-action="About" asp-fragment="faq">Xem hỏi đáp</a> để có câu trả lời ngay.
+                    @T["Câu hỏi về giấy phép, hoàn tiền, cách nhận file?"]
+                    <a asp-action="About" asp-fragment="faq">@T["Xem hỏi đáp"]</a> @T["để có câu trả lời ngay."]
                 </p>
             </div>
         </aside>
@@ -74,29 +73,29 @@
                 @* Gửi thành công (PRG: HomeController.Contact POST → redirect về đây) *@
                 <div class="wx-contact-success" role="status">
                     <span class="wx-contact-success-icon"><i class="bi bi-check-lg"></i></span>
-                    <h2>Đã gửi, cảm ơn @sentName!</h2>
-                    <p>Chúng tôi đã nhận được lời nhắn và sẽ trả lời qua email của bạn trong giờ làm việc.</p>
+                    <h2>@T["Đã gửi, cảm ơn {0}!", sentName ?? ""]</h2>
+                    <p>@T["Chúng tôi đã nhận được lời nhắn và sẽ trả lời qua email của bạn trong giờ làm việc."]</p>
                     <div class="wx-contact-success-actions">
                         <a asp-action="Index" asp-fragment="products" class="wx-btn wx-btn-primary">Xem template</a>
-                        <a asp-action="Contact" class="wx-btn wx-btn-ghost">Gửi tin khác</a>
+                        <a asp-action="Contact" class="wx-btn wx-btn-ghost">@T["Gửi tin khác"]</a>
                     </div>
                 </div>
             }
             else
             {
                 <form asp-action="Contact" method="post" novalidate data-contact-form>
-                    <h2>Gửi lời nhắn</h2>
+                    <h2>@T["Gửi lời nhắn"]</h2>
 
                     <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
 
                     @* Chủ đề: nút chọn dạng chip *@
                     <fieldset class="wx-topics">
-                        <legend class="form-label">Bạn cần hỗ trợ về</legend>
+                        <legend class="form-label">@T["Bạn cần hỗ trợ về"]</legend>
                         @foreach (var t in ContactTopic.All)
                         {
                             <label class="wx-topic">
                                 <input type="radio" asp-for="Topic" value="@t" />
-                                <span><i class="bi @ContactTopic.Icon(t)"></i> @ContactTopic.DisplayName(t)</span>
+                                <span><i class="bi @ContactTopic.Icon(t)"></i> @T[ContactTopic.DisplayName(t)]</span>
                             </label>
                         }
                         <span asp-validation-for="Topic" class="text-danger small d-block"></span>
@@ -104,7 +103,7 @@
 
                     <div class="wx-contact-fields">
                         <div>
-                            <label asp-for="Name" class="form-label">Họ tên *</label>
+                            <label asp-for="Name" class="form-label">@T["Họ tên *"]</label>
                             <input asp-for="Name" class="form-control" autocomplete="name" />
                             <span asp-validation-for="Name" class="text-danger small"></span>
                         </div>
@@ -114,14 +113,14 @@
                             <span asp-validation-for="Email" class="text-danger small"></span>
                         </div>
                         <div class="full">
-                            <label asp-for="Phone" class="form-label">Số điện thoại <small>(không bắt buộc)</small></label>
+                            <label asp-for="Phone" class="form-label">@T["Số điện thoại"] <small>@T["(không bắt buộc)"]</small></label>
                             <input asp-for="Phone" class="form-control" autocomplete="tel" inputmode="tel" />
                             <span asp-validation-for="Phone" class="text-danger small"></span>
                         </div>
                         <div class="full">
-                            <label asp-for="Message" class="form-label">Nội dung *</label>
+                            <label asp-for="Message" class="form-label">@T["Nội dung *"]</label>
                             <textarea asp-for="Message" class="form-control" rows="6" maxlength="2000"
-                                      placeholder="Ví dụ: Mình cần một template cho quán cà phê, có trang thực đơn và đặt bàn..."
+                                      placeholder="@T["Ví dụ: Mình cần một template cho quán cà phê, có trang thực đơn và đặt bàn..."]"
                                       data-char-count="#messageCount"></textarea>
                             <div class="wx-contact-meta">
                                 <span asp-validation-for="Message" class="text-danger small"></span>
@@ -131,7 +130,7 @@
                     </div>
 
                     <button type="submit" class="wx-btn wx-btn-primary wx-contact-submit">
-                        Gửi lời nhắn <i class="bi bi-send"></i>
+                        @T["Gửi lời nhắn"] <i class="bi bi-send"></i>
                     </button>
                 </form>
             }

@@ -1,3 +1,5 @@
+using WEBIX.Localization;
+using Microsoft.Extensions.Localization;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -16,6 +18,9 @@ namespace WEBIX.Controllers
     [Authorize]
     public class OrderController : Controller
     {
+        // Bộ dịch (Resources/en.json): chữ tiếng Việt → tiếng Anh khi khách chọn English
+        private IStringLocalizer _t => HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>();
+
         private readonly WebixdbContext _context;
         private readonly PaymentSettings _payment;
 
@@ -85,7 +90,7 @@ namespace WEBIX.Controllers
             }
             else
             {
-                TempData["OrderError"] = "Đơn đã thanh toán nên không tự hủy được, hãy nhắn Admin để được hỗ trợ.";
+                TempData["OrderError"] = _t["Đơn đã thanh toán nên không tự hủy được, hãy nhắn Admin để được hỗ trợ."].Value;
             }
 
             return RedirectToAction(nameof(Detail), new { id });
