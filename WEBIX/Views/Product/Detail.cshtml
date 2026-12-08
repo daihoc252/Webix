@@ -13,6 +13,12 @@
     // Demo nằm ngay trên web (wwwroot/demos/...) → nhúng trang demo chạy thật vào khung xem trước
     bool liveDemo = p.DemoUrl?.StartsWith("/demos/") == true;
     bool hasDemo = !string.IsNullOrEmpty(p.DemoUrl) && p.DemoUrl != "#";
+
+    // Tool (danh mục "Tool") và sản phẩm miễn phí hiển thị khác template: xem Helpers/ProductKind.cs
+    bool isTool = WEBIX.Helpers.ProductKind.IsTool(p);
+    bool isFree = WEBIX.Helpers.ProductKind.IsFree(p);
+    string summary = WEBIX.Helpers.ProductKind.Summary(p.Description);
+    var features = WEBIX.Helpers.ProductKind.Features(p.Description);
 }
 
 @section Styles {
@@ -79,21 +85,39 @@
 
             <section class="wx-tab-panel active" role="tabpanel" id="panel-desc" aria-labelledby="tab-desc">
                 <h2>@T["Giới thiệu"]</h2>
-                <p>@(string.IsNullOrWhiteSpace(p.Description) ? T["Template chưa có mô tả."].Value : p.Description)</p>
+                <p>@(string.IsNullOrWhiteSpace(summary) ? T["Template chưa có mô tả."].Value : summary)</p>
                 <p>
-                    @T.Html("<strong>{0}</strong> được thiết kế theo phong cách hiện đại, tối ưu cho tốc độ tải trang và trải nghiệm trên mọi thiết bị. Bạn chỉ cần thay nội dung, hình ảnh và màu sắc là có thể đưa website lên mạng ngay.", p.Name)
+                    @if (isTool)
+                    {
+                        @T.Html("<strong>{0}</strong> là tiện ích cho trình duyệt Chrome, Edge và Cốc Cốc. Tải file zip, giải nén rồi bấm “Load unpacked” trong trang chrome://extensions là dùng được ngay, không cần cài thêm phần mềm.", p.Name)
+                    }
+                    else
+                    {
+                        @T.Html("<strong>{0}</strong> được thiết kế theo phong cách hiện đại, tối ưu cho tốc độ tải trang và trải nghiệm trên mọi thiết bị. Bạn chỉ cần thay nội dung, hình ảnh và màu sắc là có thể đưa website lên mạng ngay.", p.Name)
+                    }
                 </p>
             </section>
 
             <section class="wx-tab-panel" role="tabpanel" id="panel-features" aria-labelledby="tab-features" hidden>
                 <h2>@T["Tính năng nổi bật"]</h2>
                 <ul class="wx-checklist">
+                    @if (features.Any())
+                    {
+                        @* Tính năng riêng lấy từ mô tả sản phẩm (các dòng bắt đầu bằng "- ") *@
+                        foreach (var f in features)
+                        {
+                            <li><i class="bi bi-check2"></i> @f</li>
+                        }
+                    }
+                    else
+                    {
                     <li><i class="bi bi-check2"></i> @T["Responsive trên điện thoại, máy tính bảng và desktop"]</li>
                     <li><i class="bi bi-check2"></i> @T["Code HTML/CSS chuẩn, có chú thích từng phần"]</li>
                     <li><i class="bi bi-check2"></i> @T["Dễ đổi màu chủ đạo bằng biến CSS"]</li>
                     <li><i class="bi bi-check2"></i> @T["Tối ưu SEO cơ bản: thẻ meta, heading, alt ảnh"]</li>
                     <li><i class="bi bi-check2"></i> @T["Tương thích Chrome, Edge, Firefox, Safari"]</li>
                     <li><i class="bi bi-check2"></i> @T["Kèm tài liệu hướng dẫn cài đặt"]</li>
+                    }
                 </ul>
             </section>
 
@@ -102,9 +126,16 @@
                 <dl class="wx-specs">
                     <div><dt>@T["Danh mục"]</dt><dd>@(p.Category?.Name ?? T["Chưa phân loại"])</dd></div>
                     <div><dt>@T["Công nghệ"]</dt><dd>@(p.Technology ?? "HTML/CSS")</dd></div>
-                    <div><dt>@T["Mã template"]</dt><dd>WX-@p.Id.ToString("D4")</dd></div>
-                    <div><dt>@T["Đã bán"]</dt><dd>@T["{0} lượt", p.Sold]</dd></div>
-                    <div><dt>Responsive</dt><dd>@T["Có"]</dd></div>
+                    <div><dt>@(isTool ? T["Mã sản phẩm"] : T["Mã template"])</dt><dd>WX-@p.Id.ToString("D4")</dd></div>
+                    <div><dt>@(isFree ? T["Lượt tải"] : T["Đã bán"])</dt><dd>@T["{0} lượt", p.Sold]</dd></div>
+                    @if (isTool)
+                    {
+                        <div><dt>@T["Trình duyệt"]</dt><dd>@T["Chrome, Edge, Cốc Cốc"]</dd></div>
+                    }
+                    else
+                    {
+                        <div><dt>Responsive</dt><dd>@T["Có"]</dd></div>
+                    }
                     <div><dt>@T["Định dạng tải về"]</dt><dd>.zip</dd></div>
                 </dl>
             </section>
@@ -120,7 +151,7 @@
         </div>
 
         @* ============ 3. CỘT PHẢI: MUA HÀNG ============ *@
-        <aside class="wx-buy" aria-label="Mua template">
+        <aside class="wx-buy" aria-label="@(isFree ? T["Tải về"] : T["Mua sản phẩm"])">
             <div class="wx-buy-tags">
                 @if (p.Category != null)
                 {
@@ -134,7 +165,7 @@
 
             <h1 class="wx-buy-title">@p.Name</h1>
             <p class="wx-buy-meta">
-                <span><i class="bi bi-bag-check"></i> @T["{0} lượt mua", p.Sold]</span>
+                <span><i class="bi @(isFree ? "bi-download" : "bi-bag-check")"></i> @(isFree ? T["{0} lượt tải", p.Sold] : T["{0} lượt mua", p.Sold])</span>
                 <span><i class="bi bi-arrow-repeat"></i> @T["Cập nhật miễn phí"]</span>
             </p>
 
@@ -148,54 +179,75 @@
                 </div>
             }
 
-            <form asp-controller="Cart" asp-action="Add" method="post" class="wx-buy-form" data-cart-add>
-                <input type="hidden" name="id" value="@p.Id" />
-
-                <fieldset class="wx-license">
-                    <legend>@T["Giấy phép"]</legend>
-
-                    <label class="wx-license-option">
-                        <input type="radio" name="license" value="personal" checked data-price="@personalPrice.ToString("0")" />
-                        <span class="wx-license-box">
-                            <span>
-                                <strong>@T["Cá nhân"]</strong>
-                                <small>@T["Dùng cho 1 website của bạn"]</small>
-                            </span>
-                            <b>@personalPrice.ToString("N0", vi) đ</b>
-                        </span>
-                    </label>
-
-                    <label class="wx-license-option">
-                        <input type="radio" name="license" value="commercial" data-price="@commercialPrice.ToString("0")" />
-                        <span class="wx-license-box">
-                            <span>
-                                <strong>@T["Thương mại"]</strong>
-                                <small>@T["Dùng cho website của khách hàng"]</small>
-                            </span>
-                            <b>@commercialPrice.ToString("N0", vi) đ</b>
-                        </span>
-                    </label>
-                </fieldset>
-
-                <div class="wx-total">
-                    <span>@T["Tổng cộng"]</span>
-                    <strong id="totalPrice">@personalPrice.ToString("N0", vi) đ</strong>
+            @if (isFree)
+            {
+                @* Sản phẩm 0đ: tải thẳng (DownloadController.Free), không cần giỏ hàng hay đăng nhập *@
+                <div class="wx-buy-form">
+                    <div class="wx-total">
+                        <span>@T["Giá"]</span>
+                        <strong>@T["Miễn phí"]</strong>
+                    </div>
+                    <div class="wx-buy-actions">
+                        <a href="/Download/Free/@p.Id" class="wx-btn wx-btn-primary">
+                            <i class="bi bi-download"></i> @T["Tải miễn phí"]
+                        </a>
+                    </div>
                 </div>
+            }
+            else
+            {
+                <form asp-controller="Cart" asp-action="Add" method="post" class="wx-buy-form" data-cart-add>
+                    <input type="hidden" name="id" value="@p.Id" />
 
-                <div class="wx-buy-actions">
-                    <button type="submit" class="wx-btn wx-btn-primary">
-                        <i class="bi bi-bag-plus"></i> @T["Thêm vào giỏ hàng"]
-                    </button>
-                    <button type="submit" name="buyNow" value="true" class="wx-btn wx-btn-ghost">
-                        Mua ngay
-                    </button>
-                </div>
-            </form>
+                    <fieldset class="wx-license">
+                        <legend>@T["Giấy phép"]</legend>
+
+                        <label class="wx-license-option">
+                            <input type="radio" name="license" value="personal" checked data-price="@personalPrice.ToString("0")" />
+                            <span class="wx-license-box">
+                                <span>
+                                    <strong>@T["Cá nhân"]</strong>
+                                    <small>@(isTool ? T["Dùng cho chính bạn"] : T["Dùng cho 1 website của bạn"])</small>
+                                </span>
+                                <b>@personalPrice.ToString("N0", vi) đ</b>
+                            </span>
+                        </label>
+
+                        <label class="wx-license-option">
+                            <input type="radio" name="license" value="commercial" data-price="@commercialPrice.ToString("0")" />
+                            <span class="wx-license-box">
+                                <span>
+                                    <strong>@T["Thương mại"]</strong>
+                                    <small>@(isTool ? T["Dùng cho công việc, doanh nghiệp"] : T["Dùng cho website của khách hàng"])</small>
+                                </span>
+                                <b>@commercialPrice.ToString("N0", vi) đ</b>
+                            </span>
+                        </label>
+                    </fieldset>
+
+                    <div class="wx-total">
+                        <span>@T["Tổng cộng"]</span>
+                        <strong id="totalPrice">@personalPrice.ToString("N0", vi) đ</strong>
+                    </div>
+
+                    <div class="wx-buy-actions">
+                        <button type="submit" class="wx-btn wx-btn-primary">
+                            <i class="bi bi-bag-plus"></i> @T["Thêm vào giỏ hàng"]
+                        </button>
+                        <button type="submit" name="buyNow" value="true" class="wx-btn wx-btn-ghost">
+                            @T["Mua ngay"]
+                        </button>
+                    </div>
+                </form>
+            }
 
             <div class="wx-buy-secondary">
-                <a href="@(string.IsNullOrEmpty(p.DemoUrl) ? "#" : p.DemoUrl)" target="_blank" rel="noopener">
-                    <i class="bi bi-box-arrow-up-right"></i> Xem demo
-                </a>
+                @if (hasDemo)
+                {
+                    <a href="@p.DemoUrl" target="_blank" rel="noopener">
+                        <i class="bi bi-box-arrow-up-right"></i> @T["Xem demo"]
+                    </a>
+                }
                 <button type="button" class="wx-wish wx-wish-inline" data-id="@p.Id" aria-label="@T["Thêm vào yêu thích"]">
                     <i class="bi bi-heart"></i> <span data-wish-label>@T["Yêu thích"]</span>
                 </button>
@@ -207,8 +259,16 @@
             <ul class="wx-buy-include">
                 <li><i class="bi bi-file-earmark-zip"></i> @T["Mã nguồn đầy đủ"]</li>
                 <li><i class="bi bi-journal-text"></i> @T["Tài liệu hướng dẫn"]</li>
-                <li><i class="bi bi-headset"></i> @T["Hỗ trợ 6 tháng"]</li>
-                <li><i class="bi bi-shield-check"></i> @T["Hoàn tiền trong 7 ngày"]</li>
+                @if (isFree)
+                {
+                    <li><i class="bi bi-person-check"></i> @T["Không cần tài khoản"]</li>
+                    <li><i class="bi bi-credit-card"></i> @T["Không cần thanh toán"]</li>
+                }
+                else
+                {
+                    <li><i class="bi bi-headset"></i> @T["Hỗ trợ 6 tháng"]</li>
+                    <li><i class="bi bi-shield-check"></i> @T["Hoàn tiền trong 7 ngày"]</li>
+                }
             </ul>
         </aside>
     </div>
@@ -218,7 +278,7 @@
     {
         <section class="wx-related">
             <div class="wx-related-head">
-                <h2>@T["Template tương tự"]</h2>
+                <h2>@(isTool ? T["Sản phẩm tương tự"] : T["Template tương tự"])</h2>
                 <a asp-controller="Home" asp-action="Index" asp-route-categoryId="@p.CategoryId" asp-fragment="products" class="wx-text-link">
                     @T["Xem thêm"] <i class="bi bi-arrow-right"></i>
                 </a>
@@ -238,9 +298,16 @@
 <div class="wx-mobile-buy">
     <div>
         <small>@p.Name</small>
-        <strong>@personalPrice.ToString("N0", vi) đ</strong>
+        <strong>@(isFree ? T["Miễn phí"].Value : personalPrice.ToString("N0", vi) + " đ")</strong>
     </div>
-    <a href="#" class="wx-btn wx-btn-primary wx-btn-sm" data-scroll-buy>Mua ngay</a>
+    @if (isFree)
+    {
+        <a href="/Download/Free/@p.Id" class="wx-btn wx-btn-primary wx-btn-sm">@T["Tải miễn phí"]</a>
+    }
+    else
+    {
+        <a href="#" class="wx-btn wx-btn-primary wx-btn-sm" data-scroll-buy>@T["Mua ngay"]</a>
+    }
 </div>
 
 @section Scripts {

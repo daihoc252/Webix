@@ -413,7 +413,6 @@
   "Nhập lại mật khẩu": "Confirm password",
   "Tối đa 500 ký tự": "Up to 500 characters",
   "Vui lòng chọn phương thức thanh toán": "Please choose a payment method",
-
   "Chờ thanh toán": "Awaiting payment",
   "Hoàn tất": "Completed",
   "Đã hủy": "Cancelled",
@@ -429,5 +428,24 @@
   "Sản phẩm, danh mục, đơn hàng, khách hàng": "Products, categories, orders, customers",
   "Thêm và sửa template, không được xóa": "Adds and edits templates, cannot delete",
   "Xử lý đơn hàng, xem khách hàng và sản phẩm": "Handles orders, views customers and products",
-  "Mua hàng trên website": "Shops on the website"
+  "Mua hàng trên website": "Shops on the website",
+  "<strong>{0}</strong> là tiện ích cho trình duyệt Chrome, Edge và Cốc Cốc. Tải file zip, giải nén rồi bấm “Load unpacked” trong trang chrome://extensions là dùng được ngay, không cần cài thêm phần mềm.": "<strong>{0}</strong> is an extension for Chrome, Edge and Cốc Cốc. Download the zip, extract it, then click “Load unpacked” on chrome://extensions and it is ready to use, with nothing else to install.",
+  "Mã sản phẩm": "Product code",
+  "Lượt tải": "Downloads",
+  "Trình duyệt": "Browsers",
+  "Mua sản phẩm": "Buy this product",
+  "{0} lượt tải": "{0} downloads",
+  "Giá": "Price",
+  "Miễn phí": "Free",
+  "Tải miễn phí": "Free download",
+  "Dùng cho chính bạn": "For your own use",
+  "Dùng cho công việc, doanh nghiệp": "For work or business use",
+  "Mua ngay": "Buy now",
+  "Xem demo": "View demo",
+  "Không cần tài khoản": "No account needed",
+  "Sản phẩm tương tự": "Similar products",
+  "Sản phẩm miễn phí, bấm “Tải miễn phí” để tải về.": "This product is free, click “Free download” to get it.",
+  "Sản phẩm này chưa có file tải về.": "This product has no download file yet.",
+  "Chrome, Edge, Cốc Cốc": "Chrome, Edge, Cốc Cốc",
+  "Không cần thanh toán": "No payment needed"
 }

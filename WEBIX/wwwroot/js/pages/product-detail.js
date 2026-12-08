@@ -116,7 +116,9 @@ document.addEventListener("DOMContentLoaded", function () {
             mobileBuy.classList.toggle("show", passed);
         }).observe(buyBox);
 
-        mobileBuy.querySelector("[data-scroll-buy]").addEventListener("click", function (e) {
+        // Sản phẩm miễn phí: nút là link tải thẳng, không có data-scroll-buy
+        var scrollBuy = mobileBuy.querySelector("[data-scroll-buy]");
+        if (scrollBuy) scrollBuy.addEventListener("click", function (e) {
             e.preventDefault();
             buyBox.scrollIntoView({ behavior: "smooth", block: "center" });
         });

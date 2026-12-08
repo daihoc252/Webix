@@ -39,11 +39,17 @@ namespace WEBIX.Controllers
         {
             var product = await _context.Products.AsNoTracking()
                 .Where(p => p.Id == id)
-                .Select(p => new { p.Id, p.Name })
+                .Select(p => new { p.Id, p.Name, p.Price })
                 .FirstOrDefaultAsync();
 
             if (product == null)
                 return IsAjax() ? NotFound(new { error = _t["Template không tồn tại."].Value }) : NotFound();
+
+            // Sản phẩm miễn phí không đi qua giỏ hàng: tải thẳng ở /Download/Free/{id}
+            if (product.Price <= 0)
+                return IsAjax()
+                    ? BadRequest(new { error = _t["Sản phẩm miễn phí, bấm “Tải miễn phí” để tải về."].Value })
+                    : RedirectToAction("Detail", "Product", new { id });
 
             var items = CartCookie.Read(Request);
             bool existed = items.Any(i => i.ProductId == id);

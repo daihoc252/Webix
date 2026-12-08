@@ -51,5 +51,27 @@ namespace WEBIX.Controllers
             if (!string.IsNullOrWhiteSpace(product.DownloadUrl)) return Redirect(product.DownloadUrl);
             return Content(_t["Template này chưa có file, nhân viên sẽ gửi riêng cho bạn."].Value, "text/plain; charset=utf-8");
         }
+
+        /// <summary>
+        /// Sản phẩm miễn phí (giá 0đ): GET /Download/Free/{id} tải thẳng, không cần đặt hàng hay đăng nhập.
+        /// Mỗi lần tải cộng 1 vào Products.Sold (hiện thành "lượt tải").
+        /// </summary>
+        [HttpGet("/Download/Free/{id:int}")]
+        public async Task<IActionResult> Free(int id)
+        {
+            var product = await _context.Products.FirstOrDefaultAsync(p => p.Id == id);
+            if (product == null || !ProductKind.IsFree(product)) return NotFound();
+
+            var path = TemplateFiles.PathOf(_env, product.DownloadFile);
+            if (path == null && string.IsNullOrWhiteSpace(product.DownloadUrl))
+                return Content(_t["Sản phẩm này chưa có file tải về."].Value, "text/plain; charset=utf-8");
+
+            product.Sold++;
+            await _context.SaveChangesAsync();
+
+            return path != null
+                ? PhysicalFile(path, "application/octet-stream", TemplateFiles.DownloadName(product.Name, product.DownloadFile!))
+                : Redirect(product.DownloadUrl!);
+        }
     }
 }

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Video Toolkit – Tiện ích video cho TikTok, YouTube, Facebook</title>
+<link rel="icon" href="icons/icon32.png">
+<style>
+  :root{--bg:#0d0f14;--card:#151922;--line:#262c38;--ink:#f2f4f8;--muted:#a3adbd;--pink:#fe2c55;--cyan:#25d9e0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+  header img{width:32px;height:32px;border-radius:8px}
+  header nav{margin-left:auto;display:flex;gap:22px;font-size:14px;color:var(--muted)}
+  header nav a:hover{color:var(--ink)}
+  .grad{color:var(--cyan)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:12px 20px;font-weight:600;font-size:15px}
+  .btn-main{background:var(--ink);color:#0d0f14}.btn-main:hover{background:#fff}
+  .btn-line{border:1px solid var(--line)}.btn-line:hover{border-color:var(--muted)}
+  .hero{padding:64px 0 48px}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-flex;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin-bottom:18px}
+  h1{font-size:46px;line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+  .lead{font-size:17px;color:var(--muted);margin-bottom:26px;max-width:500px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .sites{display:flex;gap:10px;margin-top:26px;font-size:13px;color:var(--muted)}
+  .sites span{border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+  /* Mock */
+  .stage{position:relative;height:440px}
+  .phone{position:absolute;left:30px;top:0;width:230px;height:420px;border-radius:22px;background:linear-gradient(160deg,#2b3446,#11151d);border:1px solid var(--line);overflow:hidden}
+  .phone .cap{position:absolute;left:14px;right:60px;bottom:16px;font-size:12px;color:#e2e8f0}
+  .phone .cap b{display:block;font-size:13px}
+  .phone .play{position:absolute;inset:0;display:grid;place-items:center;font-size:46px;color:rgba(255,255,255,.75)}
+  .phone .side{position:absolute;right:10px;bottom:70px;display:grid;gap:14px;font-size:11px;text-align:center;color:#e2e8f0}
+  .phone .side i{display:block;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);margin:0 auto 3px;font-style:normal;line-height:34px;font-size:15px}
+  .tool{position:absolute;left:8px;top:110px;display:grid;gap:6px;background:rgba(10,12,16,.82);border:1px solid #3a4252;border-radius:12px;padding:6px}
+  .tool span{width:34px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700;background:#1d2330}
+  .tool span.on{background:var(--pink);color:#fff}
+  .popup{position:absolute;right:0;top:30px;width:290px;background:#f5f5f7;color:#1c1c1e;border-radius:14px;padding:14px;box-shadow:0 24px 50px -20px rgba(0,0,0,.6);font-size:12.5px}
+  .popup .head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .popup .head img{width:24px;height:24px;border-radius:6px}
+  .popup .head small{display:block;color:#6e6e73;font-size:11px}
+  .popup h5{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#6e6e73;margin:10px 0 6px}
+  .row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:9px;padding:7px 10px;margin-bottom:4px}
+  .sw{width:30px;height:18px;border-radius:999px;background:#34c759;position:relative}
+  .sw:after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+  .sw.off{background:#e3e3e8}.sw.off:after{right:auto;left:2px}
+  .spd{display:flex;gap:6px;align-items:center}.spd b{background:#e3e3e8;border-radius:6px;width:20px;text-align:center}
+  kbd{font-family:inherit;font-size:10.5px;border:1px solid #c7c7cc;border-bottom-width:2px;border-radius:5px;padding:0 4px;background:#fff;color:#3a3a3c}
+  .dl{background:var(--pink);color:#fff;border-radius:9px;padding:8px;text-align:center;font-weight:600;margin-top:4px}
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:30px;letter-spacing:-.01em;margin-bottom:10px}
+  .sub{color:var(--muted);margin-bottom:32px;max-width:640px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:14.5px}
+  th,td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+  td:not(:first-child),th:not(:first-child){text-align:center}
+  .y{color:#4ade80}.n{color:#9aa4b4}.w{color:#fbbf24}
+  .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .key{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14px;color:var(--muted)}
+  .key kbd{background:#0d0f14;color:var(--ink);border-color:#3a4252;font-size:13px;padding:2px 7px;margin-right:4px}
+  .key b{display:block;color:var(--ink);margin-top:8px;font-weight:600}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;font-size:14px;color:var(--muted)}
+  .step:before{counter-increment:s;content:"0" counter(s);display:block;font-size:22px;font-weight:700;color:var(--ink);margin-bottom:8px}
+  .step b{color:var(--ink)}
+  code{background:#0d0f14;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12.5px;color:var(--ink)}
+  .warn{background:#1c1a12;border:1px solid #4a3f17;border-radius:12px;padding:18px;color:#e7dcae;font-size:14px;margin-top:24px}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px}
+  @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.keys,.steps{grid-template-columns:1fr 1fr}h1{font-size:36px}header nav{display:none}.stage{height:460px}}
+  @media (max-width:560px){.keys,.steps{grid-template-columns:1fr}.popup{display:none}.phone{left:50%;transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="icons/icon48.png" alt="">
+    <b>Social Video Toolkit</b>
+    <nav><a href="#tinh-nang">Tính năng</a><a href="#phim-tat">Phím tắt</a><a href="#cai-dat">Cài đặt</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Chrome Extension · Manifest V3</span>
+      <h1>Xem video mạng xã hội <span class="grad">theo cách của bạn</span></h1>
+      <p class="lead">Tải video TikTok không logo, tự động lướt Shorts và Reels, chỉnh tốc độ, âm lượng, ẩn bớt giao diện rối mắt và thu thập dữ liệu video ra file CSV. Tất cả trong một tiện ích nhẹ.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="#cai-dat">⬇ Cài đặt</a>
+        <a class="btn btn-line" href="#tinh-nang">Xem tính năng</a>
+      </div>
+      <div class="sites"><span>TikTok</span><span>YouTube</span><span>Facebook</span></div>
+    </div>
+
+    <div class="stage" aria-label="Minh họa giao diện tiện ích">
+      <div class="phone">
+        <div class="play">▶</div>
+        <div class="tool"><span class="on">1.5x</span><span>⇣</span><span>⟳</span><span>⬇</span><span>▤</span></div>
+        <div class="side"><div><i>♥</i>128K</div><div><i>💬</i>2.4K</div><div><i>↗</i>Chia sẻ</div></div>
+        <div class="cap"><b>@webix.studio</b>Dựng landing page trong 60 giây ⚡ #webdesign</div>
+      </div>
+      <div class="popup">
+        <div class="head"><img src="icons/icon32.png" alt=""><div><b>Social Video Toolkit</b><small>Đang ở TikTok</small></div><span class="sw" style="margin-left:auto"></span></div>
+        <h5>Điều khiển</h5>
+        <div class="row"><span>Tự động lướt <kbd>Shift+A</kbd></span><span class="sw"></span></div>
+        <div class="row"><span>Tốc độ phát <kbd>[</kbd> <kbd>]</kbd></span><span class="spd"><b>−</b>1.5x<b>+</b></span></div>
+        <div class="row"><span>Thanh công cụ trên video</span><span class="sw"></span></div>
+        <h5>Tải video</h5>
+        <div class="dl">Tải video đang xem <kbd>Shift+D</kbd></div>
+        <h5>Thu thập dữ liệu</h5>
+        <div class="row"><span>Đã lưu 37 video</span><span>Xuất CSV</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="tinh-nang">
+  <div class="wrap">
+    <h2>Một tiện ích, ba nền tảng</h2>
+    <p class="sub">Rê chuột vào video để hiện thanh công cụ dọc ở mép trái: đổi tốc độ, bật tự lướt, tải video và thu thập dữ liệu chỉ với một cú bấm.</p>
+    <table>
+      <thead><tr><th>Tính năng</th><th>TikTok</th><th>YouTube</th><th>Facebook</th></tr></thead>
+      <tbody>
+        <tr><td>Tải video không logo</td><td class="y">✔</td><td class="n">—</td><td class="n">—</td></tr>
+        <tr><td>Tự động lướt sang video kế</td><td class="y">✔ Feed</td><td class="y">✔ Shorts</td><td class="y">✔ Reels</td></tr>
+        <tr><td>Chỉnh tốc độ phát</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
+        <tr><td>Thanh âm lượng cho Stories / Reels</td><td class="n">—</td><td class="n">—</td><td class="y">✔</td></tr>
+        <tr><td>Ẩn thành phần giao diện, CSS tùy chỉnh</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
+        <tr><td>Thu thập dữ liệu → CSV</td><td class="y">✔ Video, trang cá nhân</td><td class="y">✔ Video, Shorts, danh sách</td><td class="w">URL + tiêu đề</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="phim-tat">
+  <div class="wrap">
+    <h2>Phím tắt</h2>
+    <p class="sub">Điều khiển nhanh mà không cần rời tay khỏi bàn phím. Có thể tắt phím tắt trong popup.</p>
+    <div class="keys">
+      <div class="key"><kbd>Shift</kbd><kbd>A</kbd><b>Bật/tắt tự động lướt</b></div>
+      <div class="key"><kbd>Shift</kbd><kbd>D</kbd><b>Tải video đang xem</b></div>
+      <div class="key"><kbd>Shift</kbd><kbd>C</kbd><b>Thu thập dữ liệu</b></div>
+      <div class="key"><kbd>[</kbd><kbd>]</kbd><kbd>\</kbd><b>Giảm, tăng, về tốc độ 1x</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="cai-dat">
+  <div class="wrap">
+    <h2>Cài đặt</h2>
+    <p class="sub">Dùng được trên Google Chrome, Microsoft Edge, Cốc Cốc và các trình duyệt nhân Chromium.</p>
+    <div class="steps">
+      <div class="step">Tải file <code>.zip</code> sau khi mua trên WEBIX và <b>giải nén</b> ra một thư mục.</div>
+      <div class="step">Mở <code>chrome://extensions</code>, bật <b>Developer mode</b> ở góc trên bên phải.</div>
+      <div class="step">Bấm <b>Load unpacked</b> và chọn thư mục có file <code>manifest.json</code>.</div>
+      <div class="step">Tải lại (F5) các tab TikTok, YouTube, Facebook đang mở là dùng được.</div>
+    </div>
+    <div class="warn">⚠️ YouTube và Facebook phát video dạng luồng phân đoạn nên không tải trực tiếp được. Các nền tảng đổi giao diện thường xuyên, khi một tính năng ngừng hoạt động bạn sẽ nhận bản cập nhật miễn phí. Chỉ tải và thu thập nội dung bạn có quyền sử dụng, tôn trọng điều khoản của từng nền tảng.</div>
+  </div>
+</section>
+
+<footer><div class="wrap">© 2026 Social Video Toolkit · Phân phối bởi WEBIX</div></footer>
+</body>
+</html>

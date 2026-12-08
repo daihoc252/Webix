@@ -3,6 +3,8 @@
     // Card của một template. Dùng lại ở phần "Bán chạy" và lưới sản phẩm.
     bool isBestSeller = ViewData["BestSeller"] as bool? ?? false;
     string price = Model.Price.ToString("N0", new System.Globalization.CultureInfo("vi-VN"));
+    bool isFree = WEBIX.Helpers.ProductKind.IsFree(Model);
+    bool hasDemo = !string.IsNullOrEmpty(Model.DemoUrl) && Model.DemoUrl != "#";
 }
 
 <article class="wx-card" data-id="@Model.Id">
@@ -29,30 +31,43 @@
             <h3 class="wx-title">
                 <a asp-controller="Product" asp-action="Detail" asp-route-id="@Model.Id">@Model.Name</a>
             </h3>
-            <span class="wx-price">@price đ</span>
+            <span class="wx-price">@(isFree ? T["Miễn phí"].Value : price + " đ")</span>
         </div>
 
-        <p class="wx-desc">@Model.Description</p>
+        <p class="wx-desc">@WEBIX.Helpers.ProductKind.Summary(Model.Description)</p>
 
         <div class="wx-meta">
             @if (!string.IsNullOrEmpty(Model.Technology))
             {
                 <span><i class="bi bi-code-slash"></i> @Model.Technology</span>
             }
-            <span><i class="bi bi-bag-check"></i> @T["{0} đã bán", Model.Sold]</span>
+            <span><i class="bi @(isFree ? "bi-download" : "bi-bag-check")"></i> @(isFree ? T["{0} lượt tải", Model.Sold] : T["{0} đã bán", Model.Sold])</span>
         </div>
 
         <div class="wx-actions">
-            <a href="@(string.IsNullOrEmpty(Model.DemoUrl) ? "#" : Model.DemoUrl)" target="_blank" rel="noopener" class="wx-btn wx-btn-ghost">
-                <i class="bi bi-eye"></i> Demo
-            </a>
-            @* Thêm vào giỏ (giấy phép cá nhân). js/site.js gửi ngầm, không tải lại trang *@
-            <form asp-controller="Cart" asp-action="Add" method="post" class="wx-card-cart" data-cart-add>
-                <input type="hidden" name="id" value="@Model.Id" />
-                <button type="submit" class="wx-btn wx-btn-primary">
-                    <i class="bi bi-bag-plus"></i> @T["Thêm vào giỏ"]
-                </button>
-            </form>
+            @if (hasDemo)
+            {
+                <a href="@Model.DemoUrl" target="_blank" rel="noopener" class="wx-btn wx-btn-ghost">
+                    <i class="bi bi-eye"></i> Demo
+                </a>
+            }
+            @if (isFree)
+            {
+                @* Sản phẩm 0đ: tải thẳng, không qua giỏ hàng (DownloadController.Free) *@
+                <a href="/Download/Free/@Model.Id" class="wx-btn wx-btn-primary wx-card-cart">
+                    <i class="bi bi-download"></i> @T["Tải miễn phí"]
+                </a>
+            }
+            else
+            {
+                @* Thêm vào giỏ (giấy phép cá nhân). js/site.js gửi ngầm, không tải lại trang *@
+                <form asp-controller="Cart" asp-action="Add" method="post" class="wx-card-cart" data-cart-add>
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <button type="submit" class="wx-btn wx-btn-primary">
+                        <i class="bi bi-bag-plus"></i> @T["Thêm vào giỏ"]
+                    </button>
+                </form>
+            }
         </div>
     </div>
 </article>
