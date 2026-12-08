@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="wa" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#DCD0FF"/><stop offset="1" stop-color="#7656FF"/></linearGradient>
+    <linearGradient id="wb" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#4A30E6"/><stop offset="1" stop-color="#2B1BA6"/></linearGradient>
+    <linearGradient id="wc" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#5A3CF5"/><stop offset="1" stop-color="#8466FF"/></linearGradient>
+    <linearGradient id="wd" x1="1" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#5B3DF2"/><stop offset="1" stop-color="#EEE8FF"/></linearGradient>
+  </defs>
+  <g transform="translate(-0.9 0)" stroke-linejoin="round" stroke-width="3">
+    <path d="M27.7 21 H38.2 L27.4 51 H16.9 Z" fill="url(#wb)" stroke="url(#wb)"/>
+    <path d="M2.5 11 H13.0 L27.4 51 H16.9 Z" fill="url(#wa)" stroke="url(#wa)"/>
+    <path d="M27.7 21 H38.2 L49.0 51 H38.5 Z" fill="url(#wc)" stroke="url(#wc)"/>
+    <path d="M52.9 11 H63.4 L49.0 51 H38.5 Z" fill="url(#wd)" stroke="url(#wd)"/>
+  </g>
+</svg>

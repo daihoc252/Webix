@@ -68,6 +68,18 @@
         color: var(--white);
     }
 
+/* Logo chữ WEBIX (wwwroot/images/brand/webix-logo.svg) */
+.wx-brand-logo {
+    display: block;
+    width: auto;
+    height: 46px;
+}
+
+.wx-footer-brand .wx-brand-logo {
+    height: 54px;
+    margin-left: -6px;
+}
+
 
 /* NAVIGATION LINKS */
 

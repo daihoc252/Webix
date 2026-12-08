@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <title>@ViewData["Title"] - WEBIX Admin</title>
+    <link rel="icon" href="~/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="~/apple-touch-icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,7 +49,7 @@
     @* ============ SIDEBAR ============ *@
     <aside class="wx-side" id="adminSidebar">
         <a class="wx-side-brand" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
-            WEBIX<span>.</span> <small>Admin</small>
+            <img class="wx-brand-logo" src="~/images/brand/webix-logo.svg" alt="WEBIX" width="300" height="92" /> <small>Admin</small>
         </a>
 
         <nav class="wx-side-nav" aria-label="Menu quản trị">

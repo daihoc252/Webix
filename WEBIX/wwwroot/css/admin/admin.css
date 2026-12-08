@@ -57,6 +57,13 @@
         color: var(--accent);
     }
 
+    .wx-side-brand .wx-brand-logo {
+        display: block;
+        width: auto;
+        height: 40px;
+        margin-left: -6px;
+    }
+
     .wx-side-brand small {
         margin-left: 4px;
         padding: 2px 7px;

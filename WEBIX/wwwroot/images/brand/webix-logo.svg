@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -26 300 92" width="300" height="92" role="img" aria-label="WEBIX">
+  <defs>
+    <linearGradient id="wxX" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A48BFF"/><stop offset="1" stop-color="#5B4BF0"/></linearGradient>
+    <linearGradient id="wxO" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#9F86FF"/></linearGradient>
+  </defs>
+  <ellipse cx="120" cy="22" rx="134" ry="27" transform="rotate(-11 120 22)" fill="none" stroke="url(#wxO)" stroke-width="3.6" stroke-linecap="round" pathLength="100" stroke-dasharray="21 17 30.5 31.5" stroke-dashoffset="-31"/>
+  <path d="M0 0 H12.5 L21.5 26 L29 0 H41 L48.5 26 L57.5 0 H70 L55.5 40 H43.5 L35 14.5 L26.5 40 H14.5 Z M79 0 H115 V9 H90 V15.5 H112 V24.5 H90 V31 H115 V40 H79 Z M124 0 H151 C159.5 0 163 4.5 163 10.5 C163 15 160.5 18.2 156.5 19.4 C161.5 20.4 165 24.2 165 29.6 C165 36.3 160.5 40 151.5 40 H124 Z M135 8.6 V15.8 H149.5 C152 15.8 153 14.6 153 12.2 C153 9.8 152 8.6 149.5 8.6 Z M135 24.2 V31.4 H150.5 C153 31.4 154.2 30.1 154.2 27.8 C154.2 25.5 153 24.2 150.5 24.2 Z M174 0 H185 V40 H174 Z" fill="#F7F5FF" fill-rule="evenodd"/>
+  <path d="M194 0 H207 L217.5 13.5 L228 0 H241 L224.5 20 L241 40 H228 L217.5 26.5 L207 40 H194 L210.5 20 Z" fill="url(#wxX)"/>
+  <path d="M262 -18 C263 -9 265 -7 274 -6 C265 -5 263 -3 262 6 C261 -3 259 -5 250 -6 C259 -7 261 -9 262 -18 Z" fill="#A48BFF"/>
+</svg>
